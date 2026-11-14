@@ -127,6 +127,38 @@
         }
       }, 300);
     };
+    // Suggestions stay ordinary links, with a keyboard path from the search field.
+    input.addEventListener('keydown', (event) => {
+      if (event.isComposing || event.keyCode === 229 || event.key !== 'ArrowDown') return;
+      const first = !results.hidden && results.querySelector('a[href]');
+      if (first) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    results.addEventListener('keydown', (event) => {
+      if (
+        event.isComposing ||
+        event.keyCode === 229 ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+      )
+        return;
+      const links = [...results.querySelectorAll('a[href]')];
+      const index = links.indexOf(document.activeElement);
+      if (index < 0) return;
+      if (event.key === 'Escape' || (event.key === 'ArrowUp' && index === 0)) {
+        event.preventDefault();
+        input.focus();
+      } else if (event.key === 'ArrowDown' && links[index + 1]) {
+        event.preventDefault();
+        links[index + 1].focus();
+      } else if (event.key === 'ArrowUp' && links[index - 1]) {
+        event.preventDefault();
+        links[index - 1].focus();
+      }
+    });
     input.addEventListener('input', (event) => {
       if (!event.isComposing) update();
     });

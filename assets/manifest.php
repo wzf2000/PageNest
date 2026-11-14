@@ -1,6 +1,6 @@
 <?php
 return [
-    'css' => 'layout-b6711448531b.css',
+    'css' => 'layout-ed82396ee5f1.css',
     'editorial' => 'editorial-f7c9e71c9230.css',
     'admin_design' => 'admin-design-da1a3fa343c2.css',
     'customizer_design' => 'customizer-design-a81ec6944311.css',
@@ -12,7 +12,7 @@ return [
     'reader_preferences_css' => 'reader-preferences-21775ba3d14d.css',
     'reader_preferences_js' => 'reader-preferences-74f7639754e2.js',
     'discovery_css' => 'discovery-e3b7b65cda6d.css',
-    'discovery_js' => 'discovery-dc8e3af3470c.js',
+    'discovery_js' => 'discovery-eb61a70a820e.js',
     'js' => 'navigation-9ca7de42e791.js',
     'overlays_js' => 'overlays-d6ec1080b976.js',
     'header_reading_js' => 'header-reading-d7a6e15cf8ea.js',

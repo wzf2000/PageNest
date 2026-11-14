@@ -73,6 +73,13 @@ for (const width of [1440, 390]) {
       '<img src=x onerror=alert(1)>',
     );
     await expect(form.locator('.pagenest-search-suggestions img')).toHaveCount(0);
+    await form.locator('[name="s"]').press('ArrowDown');
+    await expect(form.locator('.pagenest-search-suggestions a').first()).toBeFocused();
+    await page.keyboard.press('ArrowUp');
+    await expect(form.locator('[name="s"]')).toBeFocused();
+    await form.locator('[name="s"]').press('ArrowDown');
+    await page.keyboard.press('Escape');
+    await expect(form.locator('[name="s"]')).toBeFocused();
     await form.locator('[name="s"]').fill('empty');
     await expect(form.locator('.pagenest-search-status')).toContainText('没有匹配建议');
     await expect(form.locator('.pagenest-search-suggestions')).toBeHidden();
