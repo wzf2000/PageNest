@@ -2455,3 +2455,16 @@ summary {
 .pagenest-article:has(.pagenest-content-resources) .pagenest-article-body {
   font-family: var(--pagenest-body-font, sans-serif);
 }
+
+/* Keep directory search and its first destinations within a phone viewport. */
+.pagenest-site .pagenest-article:has(.pagenest-content-resources) .pagenest-article-header {
+  padding-top: 16px;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+.pagenest-site .pagenest-article:has(.pagenest-content-resources) .pagenest-article-body {
+  padding-top: 0;
+}
+.pagenest-site .pagenest-article:has(.pagenest-content-resources) .pagenest-article-header h1 {
+  margin-block: 4px 8px;
+}

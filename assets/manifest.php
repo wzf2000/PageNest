@@ -1,6 +1,6 @@
 <?php
 return [
-    'css' => 'layout-ed82396ee5f1.css',
+    'css' => 'layout-c64a39087750.css',
     'editorial' => 'editorial-f7c9e71c9230.css',
     'admin_design' => 'admin-design-da1a3fa343c2.css',
     'customizer_design' => 'customizer-design-a81ec6944311.css',
