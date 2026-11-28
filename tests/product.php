@@ -174,6 +174,7 @@ function product_rejected($callback, $expected)
 }
 require __DIR__ . '/../appearance.php';
 require __DIR__ . '/../presentation.php';
+require __DIR__ . '/../browsing.php';
 require __DIR__ . '/../product.php';
 require __DIR__ . '/../regions.php';
 foreach (['blog', 'archive', 'search'] as $context) {

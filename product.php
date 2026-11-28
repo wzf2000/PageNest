@@ -20,15 +20,18 @@ function pagenest_product_schema()
     }
     $schema['pagenest_header_layout'] = ['type' => 'enum', 'choices' => ['standard', 'two-row']];
     $schema['pagenest_footer_layout'] = ['type' => 'enum', 'choices' => ['standard', 'stacked']];
-    $schema['pagenest_list_style'] = ['type' => 'enum', 'choices' => ['standard', 'compact']];
+    $schema['pagenest_list_style'] = [
+        'type' => 'enum',
+        'choices' => array_keys(pagenest_list_style_choices()),
+    ];
     foreach (['blog', 'archive', 'search'] as $context) {
         $schema['pagenest_listing_' . $context . '_layout'] = [
             'type' => 'enum',
-            'choices' => ['inherit', 'standard', 'compact', 'grid-2', 'grid-3'],
+            'choices' => array_keys(pagenest_listing_layout_choices()),
         ];
         $schema['pagenest_listing_' . $context . '_sidebar'] = [
             'type' => 'enum',
-            'choices' => ['inherit', 'show', 'hide'],
+            'choices' => array_keys(pagenest_listing_sidebar_choices()),
         ];
     }
     return $schema;

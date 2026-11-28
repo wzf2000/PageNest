@@ -40,9 +40,32 @@ function pagenest_browsing_id($value): int
 {
     return is_scalar($value) && preg_match('/^[0-9]+$/D', (string) $value) ? absint($value) : 0;
 }
+function pagenest_list_style_choices(): array
+{
+    return [
+        'standard' => __('Standard cards', 'pagenest'),
+        'compact' => __('Compact list', 'pagenest'),
+    ];
+}
+function pagenest_listing_layout_choices(?string $inherit_label = null): array
+{
+    return ['inherit' => $inherit_label ?? __('Inherit list style', 'pagenest')] +
+        pagenest_list_style_choices() + [
+            'grid-2' => __('Two-column grid', 'pagenest'),
+            'grid-3' => __('Three-column grid', 'pagenest'),
+        ];
+}
+function pagenest_listing_sidebar_choices(?string $inherit_label = null): array
+{
+    return [
+        'inherit' => $inherit_label ?? __('Inherit (show sidebar)', 'pagenest'),
+        'show' => __('Show sidebar', 'pagenest'),
+        'hide' => __('Hide sidebar', 'pagenest'),
+    ];
+}
 function pagenest_list_style($value): string
 {
-    return in_array($value, ['standard', 'compact'], true) ? $value : 'standard';
+    return is_string($value) && isset(pagenest_list_style_choices()[$value]) ? $value : 'standard';
 }
 /** Only native listing contexts may override the existing global list style. */
 function pagenest_listing_context(): string
@@ -60,13 +83,15 @@ function pagenest_listing_context(): string
 }
 function pagenest_listing_layout($value): string
 {
-    return in_array($value, ['inherit', 'standard', 'compact', 'grid-2', 'grid-3'], true)
+    return is_string($value) && isset(pagenest_listing_layout_choices()[$value])
         ? $value
         : 'inherit';
 }
 function pagenest_listing_sidebar($value): string
 {
-    return in_array($value, ['inherit', 'show', 'hide'], true) ? $value : 'inherit';
+    return is_string($value) && isset(pagenest_listing_sidebar_choices()[$value])
+        ? $value
+        : 'inherit';
 }
 function pagenest_listing_presentation(): array
 {
@@ -122,21 +147,11 @@ function pagenest_category_listing_fields($term): void
         [
             'layout' => [
                 __('List layout', 'pagenest'),
-                [
-                    'inherit' => __('Inherit archive layout', 'pagenest'),
-                    'standard' => __('Standard cards', 'pagenest'),
-                    'compact' => __('Compact list', 'pagenest'),
-                    'grid-2' => __('Two-column grid', 'pagenest'),
-                    'grid-3' => __('Three-column grid', 'pagenest'),
-                ],
+                pagenest_listing_layout_choices(__('Inherit archive layout', 'pagenest')),
             ],
             'sidebar' => [
                 __('Sidebar', 'pagenest'),
-                [
-                    'inherit' => __('Inherit archive sidebar', 'pagenest'),
-                    'show' => __('Show sidebar', 'pagenest'),
-                    'hide' => __('Hide sidebar', 'pagenest'),
-                ],
+                pagenest_listing_sidebar_choices(__('Inherit archive sidebar', 'pagenest')),
             ],
         ]
         as $key => [$label, $choices]
@@ -477,12 +492,7 @@ add_action('customize_register', static function ($customizer): void {
         'standard',
         'pagenest_list_style',
         'pagenest_browsing',
-        [
-            'choices' => [
-                'standard' => __('Standard cards', 'pagenest'),
-                'compact' => __('Compact list', 'pagenest'),
-            ],
-        ],
+        ['choices' => pagenest_list_style_choices()],
     );
     foreach (
         [
@@ -499,15 +509,7 @@ add_action('customize_register', static function ($customizer): void {
             'inherit',
             'pagenest_listing_layout',
             'pagenest_browsing',
-            [
-                'choices' => [
-                    'inherit' => __('Inherit list style', 'pagenest'),
-                    'standard' => __('Standard cards', 'pagenest'),
-                    'compact' => __('Compact list', 'pagenest'),
-                    'grid-2' => __('Two-column grid', 'pagenest'),
-                    'grid-3' => __('Three-column grid', 'pagenest'),
-                ],
-            ],
+            ['choices' => pagenest_listing_layout_choices()],
         );
         $register(
             'pagenest_listing_' . $context . '_sidebar',
@@ -516,13 +518,7 @@ add_action('customize_register', static function ($customizer): void {
             'inherit',
             'pagenest_listing_sidebar',
             'pagenest_browsing',
-            [
-                'choices' => [
-                    'inherit' => __('Inherit (show sidebar)', 'pagenest'),
-                    'show' => __('Show sidebar', 'pagenest'),
-                    'hide' => __('Hide sidebar', 'pagenest'),
-                ],
-            ],
+            ['choices' => pagenest_listing_sidebar_choices()],
         );
     }
     foreach (

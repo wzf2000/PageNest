@@ -2,7 +2,7 @@
 msgid ""
 msgstr "Project-Id-Version: PageNest\nPO-Revision-Date: 2026-10-13 00:00+0000\nLast-Translator: PageNest Contributors\nLanguage-Team: PageNest Contributors\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: pagenest\n"
 
-#: browsing.php:430
+#: browsing.php:445
 #, php-format
 msgid "%1$s · Slot %2$d"
 msgstr ""
@@ -28,12 +28,12 @@ msgid_plural "%s views"
 msgstr[0] ""
 msgstr[1] ""
 
-#: browsing.php:497
+#: browsing.php:507
 #, php-format
 msgid "%s · Layout"
 msgstr ""
 
-#: browsing.php:398
+#: browsing.php:413
 #, php-format
 msgid "%s · Order"
 msgstr ""
@@ -43,7 +43,7 @@ msgstr ""
 msgid "%s · Show on"
 msgstr ""
 
-#: browsing.php:514
+#: browsing.php:516
 #, php-format
 msgid "%s · Sidebar"
 msgstr ""
@@ -53,15 +53,15 @@ msgstr ""
 msgid "%s · Source page"
 msgstr ""
 
-#: product.php:477 product.php:688
+#: product.php:480 product.php:691
 msgid "1. Build the foundations"
 msgstr ""
 
-#: product.php:479 product.php:695
+#: product.php:482 product.php:698
 msgid "2. Work through an example"
 msgstr ""
 
-#: product.php:481 product.php:702
+#: product.php:484 product.php:705
 msgid "3. Review and continue"
 msgstr ""
 
@@ -73,15 +73,15 @@ msgstr ""
 msgid "A home for knowledge and ideas"
 msgstr ""
 
-#: product.php:273
+#: product.php:276
 msgid "A place for thoughtful reading"
 msgstr ""
 
-#: product.php:63 product.php:71 product.php:82 product.php:97
+#: product.php:100 product.php:66 product.php:74 product.php:85
 msgid "A setting value is outside the allowed range."
 msgstr ""
 
-#: product.php:681
+#: product.php:684
 msgid "A three-step reading path"
 msgstr ""
 
@@ -89,7 +89,7 @@ msgstr ""
 msgid "About"
 msgstr ""
 
-#: browsing.php:298
+#: browsing.php:313
 #, php-format
 msgid "About %s minute to read"
 msgid_plural "About %s minutes to read"
@@ -108,7 +108,7 @@ msgstr ""
 msgid "Adjacent articles"
 msgstr ""
 
-#: product.php:508
+#: product.php:511
 msgid "Advanced · saved visual values only"
 msgstr ""
 
@@ -116,7 +116,7 @@ msgstr ""
 msgid "After the header"
 msgstr ""
 
-#: browsing.php:328
+#: browsing.php:343
 msgid "All articles →"
 msgstr ""
 
@@ -140,7 +140,7 @@ msgstr ""
 msgid "Appearance preference saved in this browser."
 msgstr ""
 
-#: product.php:281
+#: product.php:284
 msgid "Appearance settings imported."
 msgstr ""
 
@@ -152,7 +152,7 @@ msgstr ""
 msgid "Archive"
 msgstr ""
 
-#: customizer.php:17 product.php:399
+#: customizer.php:17 product.php:402
 msgid "Archive and about links"
 msgstr ""
 
@@ -164,11 +164,11 @@ msgstr ""
 msgid "Archive link label"
 msgstr ""
 
-#: browsing.php:490 regions.php:469
+#: browsing.php:500 regions.php:469
 msgid "Archives"
 msgstr ""
 
-#: product.php:348
+#: product.php:351
 msgid "Arrange and enable modules using existing public articles and pages."
 msgstr ""
 
@@ -200,7 +200,7 @@ msgstr ""
 msgid "Article navigation"
 msgstr ""
 
-#: product.php:463 product.php:633
+#: product.php:466 product.php:636
 msgid "Article outline"
 msgstr ""
 
@@ -220,15 +220,15 @@ msgstr ""
 msgid "Articles and notes"
 msgstr ""
 
-#: product.php:561
+#: product.php:564
 msgid "Asset hash verified"
 msgstr ""
 
-#: product.php:562
+#: product.php:565
 msgid "Asset missing or hash mismatch"
 msgstr ""
 
-#: product.php:560
+#: product.php:563
 #, php-format
 msgid "Asset: %s"
 msgstr ""
@@ -271,7 +271,7 @@ msgstr ""
 msgid "Background"
 msgstr ""
 
-#: product.php:415
+#: product.php:418
 msgid "Background and notice. Authentication is handled by WordPress and optional plugins."
 msgstr ""
 
@@ -287,7 +287,7 @@ msgstr ""
 msgid "Before the footer"
 msgstr ""
 
-#: browsing.php:489 regions.php:468
+#: browsing.php:499 regions.php:468
 msgid "Blog listing"
 msgstr ""
 
@@ -307,7 +307,7 @@ msgstr ""
 msgid "Browse related content →"
 msgstr ""
 
-#: browsing.php:467
+#: browsing.php:482
 msgid "By default, listings inherit the list style and show the sidebar. Grids adapt to the available width and use one column on narrow screens."
 msgstr ""
 
@@ -327,7 +327,7 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: product.php:534
+#: product.php:537
 msgid "Check versions, asset files and local interfaces only, without network requests or repairs. An available interface does not mean its module is enabled."
 msgstr ""
 
@@ -339,7 +339,7 @@ msgstr ""
 msgid "Choose a public, password-free page and maintain its content in the block editor. Regions support static blocks and are visible to everyone on the selected page types."
 msgstr ""
 
-#: browsing.php:446
+#: browsing.php:461
 msgid "Choose a public, unprotected page as a series, topic or tool entry. Its title and manual excerpt are used without copying content."
 msgstr ""
 
@@ -359,19 +359,19 @@ msgstr ""
 msgid "Choose an installed local Font Library family. Missing files fall back to system fonts. Install and manage fonts in WordPress; the theme never downloads fonts."
 msgstr ""
 
-#: product.php:392
+#: product.php:395
 msgid "Choose layouts and maintain public static regions with ordinary pages."
 msgstr ""
 
-#: product.php:371
+#: product.php:374
 msgid "Choose the authors to display and edit their introduction."
 msgstr ""
 
-#: customizer.php:191 product.php:361
+#: customizer.php:191 product.php:364
 msgid "Choose your own media; clear it for a text-focused introduction."
 msgstr ""
 
-#: product.php:323
+#: product.php:326
 msgid "Clear type. A quieter page."
 msgstr ""
 
@@ -405,7 +405,7 @@ msgstr ""
 msgid "Comments (%s)"
 msgstr ""
 
-#: customizer.php:21 product.php:409
+#: customizer.php:21 product.php:412
 msgid "Community"
 msgstr ""
 
@@ -433,7 +433,7 @@ msgstr ""
 msgid "Compact"
 msgstr ""
 
-#: browsing.php:128 browsing.php:483 browsing.php:506
+#: browsing.php:47
 msgid "Compact list"
 msgstr ""
 
@@ -441,27 +441,27 @@ msgstr ""
 msgid "Compact tool"
 msgstr ""
 
-#: product.php:548
+#: product.php:551
 msgid "Companion comments interface"
 msgstr ""
 
-#: product.php:549
+#: product.php:552
 msgid "Companion content interface"
 msgstr ""
 
-#: product.php:551
+#: product.php:554
 msgid "Companion search interface"
 msgstr ""
 
-#: product.php:550
+#: product.php:553
 msgid "Companion tools interface"
 msgstr ""
 
-#: product.php:336
+#: product.php:339
 msgid "Compose the home page"
 msgstr ""
 
-#: product.php:366
+#: product.php:369
 msgid "Configure home topic cards, descriptions and status labels."
 msgstr ""
 
@@ -469,7 +469,7 @@ msgstr ""
 msgid "Contains the current reading position"
 msgstr ""
 
-#: browsing.php:25 browsing.php:319
+#: browsing.php:25 browsing.php:334
 msgid "Content guide"
 msgstr ""
 
@@ -481,11 +481,11 @@ msgstr ""
 msgid "Contents"
 msgstr ""
 
-#: product.php:472
+#: product.php:475
 msgid "Continue with examples and further reading."
 msgstr ""
 
-#: browsing.php:317
+#: browsing.php:332
 msgid "Continuously updated"
 msgstr ""
 
@@ -493,11 +493,11 @@ msgstr ""
 msgid "Copyright owner"
 msgstr ""
 
-#: product.php:325
+#: product.php:328
 msgid "Current palette:"
 msgstr ""
 
-#: product.php:313 product.php:315
+#: product.php:316 product.php:318
 msgid "Current reading palette"
 msgstr ""
 
@@ -525,19 +525,19 @@ msgstr ""
 msgid "Default site color mode"
 msgstr ""
 
-#: product.php:636
+#: product.php:639
 msgid "Describe the problem, assumptions and background readers will need."
 msgstr ""
 
-#: product.php:448 product.php:452 product.php:623 product.php:628
+#: product.php:451 product.php:455 product.php:626 product.php:631
 msgid "Describe this resource and add your own link using the editor."
 msgstr ""
 
-#: product.php:659
+#: product.php:662
 msgid "Describe who this topic is for and what readers can learn. Replace the groups below with your own themes and add links in the editor."
 msgstr ""
 
-#: product.php:642
+#: product.php:645
 msgid "Describe your method and add your own examples."
 msgstr ""
 
@@ -561,7 +561,7 @@ msgstr ""
 msgid "Discussion and comments"
 msgstr ""
 
-#: product.php:520
+#: product.php:523
 msgid "Download appearance JSON"
 msgstr ""
 
@@ -577,19 +577,19 @@ msgstr ""
 msgid "Edit source page"
 msgstr ""
 
-#: product.php:356
+#: product.php:359
 msgid "Edit the home page introduction; leave empty to hide."
 msgstr ""
 
-#: product.php:426
+#: product.php:429
 msgid "Editable block examples"
 msgstr ""
 
-#: product.php:436 product.php:609
+#: product.php:439 product.php:612
 msgid "Enter a topic title"
 msgstr ""
 
-#: browsing.php:456
+#: browsing.php:471
 msgid "Enter the ID after post= in the edit URL to select older content; 0 hides this slot. Only public, unprotected content of the correct type is eligible."
 msgstr ""
 
@@ -602,11 +602,11 @@ msgstr ""
 msgid "Expand or collapse: %s"
 msgstr ""
 
-#: product.php:496 product.php:727
+#: product.php:499 product.php:730
 msgid "Explain the suggested pace, exercises and how to choose the next step."
 msgstr ""
 
-#: browsing.php:319
+#: browsing.php:334
 msgid "Explore by topic"
 msgstr ""
 
@@ -614,11 +614,11 @@ msgstr ""
 msgid "Explore topics"
 msgstr ""
 
-#: browsing.php:342
+#: browsing.php:357
 msgid "Explore →"
 msgstr ""
 
-#: product.php:510
+#: product.php:513
 msgid "Export only saved palettes, colors and dimensions. Articles, media IDs, links, accounts and plugin settings are excluded. Import replaces only the listed values; omitted settings and empty values retain their meaning."
 msgstr ""
 
@@ -626,11 +626,11 @@ msgstr ""
 msgid "F Y"
 msgstr ""
 
-#: browsing.php:284 inc.php:165 inc.php:187 reading.php:233
+#: browsing.php:299 inc.php:165 inc.php:187 reading.php:233
 msgid "F j, Y"
 msgstr ""
 
-#: browsing.php:15 browsing.php:318
+#: browsing.php:15 browsing.php:333
 msgid "Featured articles"
 msgstr ""
 
@@ -638,7 +638,7 @@ msgstr ""
 msgid "Find content"
 msgstr ""
 
-#: product.php:387
+#: product.php:390
 msgid "Finish the site details"
 msgstr ""
 
@@ -654,7 +654,7 @@ msgstr ""
 msgid "Font size"
 msgstr ""
 
-#: customizer.php:13 product.php:404
+#: customizer.php:13 product.php:407
 msgid "Footer information"
 msgstr ""
 
@@ -674,11 +674,11 @@ msgstr ""
 msgid "Forest"
 msgstr ""
 
-#: product.php:466 product.php:665
+#: product.php:469 product.php:668
 msgid "Foundations"
 msgstr ""
 
-#: product.php:501 product.php:712
+#: product.php:504 product.php:715
 msgid "Frequently asked questions"
 msgstr ""
 
@@ -690,11 +690,11 @@ msgstr ""
 msgid "Full archive →"
 msgstr ""
 
-#: product.php:672
+#: product.php:675
 msgid "Group practical examples and further reading, then add your own links."
 msgstr ""
 
-#: product.php:338
+#: product.php:341
 msgid "Guide readers from an introduction to your topics and latest writing."
 msgstr ""
 
@@ -702,7 +702,7 @@ msgstr ""
 msgid "Header layout"
 msgstr ""
 
-#: product.php:391 regions.php:402
+#: product.php:394 regions.php:402
 msgid "Header, footer and public regions"
 msgstr ""
 
@@ -710,11 +710,11 @@ msgstr ""
 msgid "Heading font"
 msgstr ""
 
-#: browsing.php:407
+#: browsing.php:422
 msgid "Hidden"
 msgstr ""
 
-#: browsing.php:138 browsing.php:523
+#: browsing.php:63
 msgid "Hide sidebar"
 msgstr ""
 
@@ -722,11 +722,11 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: customizer.php:235 product.php:370
+#: customizer.php:235 product.php:373
 msgid "Home authors"
 msgstr ""
 
-#: customizer.php:180 product.php:360
+#: customizer.php:180 product.php:363
 msgid "Home background"
 msgstr ""
 
@@ -734,15 +734,15 @@ msgstr ""
 msgid "Home eyebrow"
 msgstr ""
 
-#: customizer.php:152 customizer.php:158 product.php:355
+#: customizer.php:152 customizer.php:158 product.php:358
 msgid "Home introduction"
 msgstr ""
 
-#: product.php:347
+#: product.php:350
 msgid "Home modules"
 msgstr ""
 
-#: customizer.php:200 product.php:365
+#: customizer.php:200 product.php:368
 msgid "Home topics"
 msgstr ""
 
@@ -750,51 +750,51 @@ msgstr ""
 msgid "Horizontally scrollable table"
 msgstr ""
 
-#: product.php:494 product.php:724
+#: product.php:497 product.php:727
 msgid "How should I use this guide?"
 msgstr ""
 
-#: product.php:528
+#: product.php:531
 msgid "Import and save appearance"
 msgstr ""
 
-#: product.php:428
+#: product.php:431
 msgid "In the block editor, open Patterns → PageNest and choose an example below. Replace the placeholders; content is created only when you insert and save it."
 msgstr ""
 
-#: browsing.php:521
+#: browsing.php:61
 msgid "Inherit (show sidebar)"
 msgstr ""
 
-#: browsing.php:126
+#: browsing.php:150
 msgid "Inherit archive layout"
 msgstr ""
 
-#: browsing.php:136
+#: browsing.php:154
 msgid "Inherit archive sidebar"
 msgstr ""
 
-#: browsing.php:504
+#: browsing.php:52
 msgid "Inherit list style"
 msgstr ""
 
-#: product.php:556
+#: product.php:559
 msgid "Interface available"
 msgstr ""
 
-#: product.php:557
+#: product.php:560
 msgid "Interface unavailable"
 msgstr ""
 
-#: product.php:667
+#: product.php:670
 msgid "Introduce the essential concepts and link to a useful starting point."
 msgstr ""
 
-#: product.php:438 product.php:611
+#: product.php:441 product.php:614
 msgid "Introduce the topic, intended audience and suggested reading order. Replace this text with your own content."
 msgstr ""
 
-#: product.php:147 product.php:47
+#: product.php:150 product.php:50
 msgid "Invalid appearance settings file."
 msgstr ""
 
@@ -802,11 +802,11 @@ msgstr ""
 msgid "Join the discussion →"
 msgstr ""
 
-#: product.php:517
+#: product.php:520
 msgid "Keep a copy"
 msgstr ""
 
-#: browsing.php:316 browsing.php:9
+#: browsing.php:331 browsing.php:9
 msgid "Latest articles"
 msgstr ""
 
@@ -838,23 +838,23 @@ msgstr ""
 msgid "Links"
 msgstr ""
 
-#: product.php:384
+#: product.php:387
 msgid "List density, covers, updated dates and estimated reading time."
 msgstr ""
 
-#: browsing.php:124
+#: browsing.php:149
 msgid "List layout"
 msgstr ""
 
-#: browsing.php:475
+#: browsing.php:490
 msgid "List style"
 msgstr ""
 
-#: browsing.php:466 product.php:383
+#: browsing.php:481 product.php:386
 msgid "Lists and articles"
 msgstr ""
 
-#: product.php:530
+#: product.php:533
 msgid "Local read-only diagnostics"
 msgstr ""
 
@@ -866,15 +866,15 @@ msgstr ""
 msgid "Log in to reply"
 msgstr ""
 
-#: customizer.php:115 product.php:414
+#: customizer.php:115 product.php:417
 msgid "Login and registration"
 msgstr ""
 
-#: product.php:379
+#: product.php:382
 msgid "Make reading comfortable"
 msgstr ""
 
-#: fonts.php:275 product.php:309
+#: fonts.php:275 product.php:312
 msgid "Manage installed fonts"
 msgstr ""
 
@@ -890,11 +890,11 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
-#: product.php:459 product.php:641
+#: product.php:462 product.php:644
 msgid "Method and examples"
 msgstr ""
 
-#: browsing.php:361
+#: browsing.php:376
 msgid "Modules and content order"
 msgstr ""
 
@@ -918,11 +918,11 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: product.php:697
+#: product.php:700
 msgid "Name a practical reading and suggest one task readers can try themselves."
 msgstr ""
 
-#: product.php:690
+#: product.php:693
 msgid "Name the first reading and explain the concepts to understand before continuing."
 msgstr ""
 
@@ -946,7 +946,7 @@ msgstr ""
 msgid "No content found"
 msgstr ""
 
-#: browsing.php:346
+#: browsing.php:361
 msgid "No public articles yet."
 msgstr ""
 
@@ -962,19 +962,19 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
-#: browsing.php:165
+#: browsing.php:180
 msgid "Only this category archive changes. Inherit uses the archive settings; child categories keep their own settings. Content and ordering are unchanged."
 msgstr ""
 
-#: product.php:576
+#: product.php:579
 msgid "Open Companion settings"
 msgstr ""
 
-#: product.php:287
+#: product.php:290
 msgid "Open the WordPress Customizer to preview and save settings. Installing the theme does not create articles, pages or media."
 msgstr ""
 
-#: presentation.php:147 product.php:299
+#: presentation.php:147 product.php:302
 msgid "Page layouts"
 msgstr ""
 
@@ -990,7 +990,7 @@ msgstr ""
 msgid "PageNest design"
 msgstr ""
 
-#: browsing.php:118
+#: browsing.php:143
 msgid "PageNest display"
 msgstr ""
 
@@ -1006,11 +1006,11 @@ msgstr ""
 msgid "Pages"
 msgstr ""
 
-#: product.php:295
+#: product.php:298
 msgid "Palettes, colors and reading dimensions shared with the editor preview."
 msgstr ""
 
-#: product.php:526
+#: product.php:529
 msgid "Paste appearance JSON"
 msgstr ""
 
@@ -1030,11 +1030,11 @@ msgstr ""
 msgid "Powered by WordPress"
 msgstr ""
 
-#: product.php:470 product.php:670
+#: product.php:473 product.php:673
 msgid "Practice and exploration"
 msgstr ""
 
-#: presentation.php:148 product.php:300
+#: presentation.php:148 product.php:303
 msgid "Presets change presentation only. Existing content, tool permissions and reading controls are preserved."
 msgstr ""
 
@@ -1054,11 +1054,11 @@ msgstr ""
 msgid "Private"
 msgstr ""
 
-#: product.php:457 product.php:634
+#: product.php:460 product.php:637
 msgid "Problem and background"
 msgstr ""
 
-#: product.php:713
+#: product.php:716
 msgid "Questions before you begin"
 msgstr ""
 
@@ -1082,19 +1082,19 @@ msgstr ""
 msgid "Reading settings"
 msgstr ""
 
-#: product.php:483 product.php:680
+#: product.php:486 product.php:683
 msgid "Reading steps"
 msgstr ""
 
-#: browsing.php:316
+#: browsing.php:331
 msgid "Recent entries"
 msgstr ""
 
-#: browsing.php:20 browsing.php:317 searchform.php:79
+#: browsing.php:20 browsing.php:332 searchform.php:79
 msgid "Recently updated"
 msgstr ""
 
-#: browsing.php:318
+#: browsing.php:333
 msgid "Recommended reading"
 msgstr ""
 
@@ -1118,11 +1118,11 @@ msgstr ""
 msgid "Relevance"
 msgstr ""
 
-#: product.php:683
+#: product.php:686
 msgid "Replace these steps with your own reading order. Add article links and any prerequisites using the editor."
 msgstr ""
 
-#: product.php:489 product.php:718
+#: product.php:492 product.php:721
 msgid "Replace this answer with the prerequisites and any helpful introductory reading."
 msgstr ""
 
@@ -1135,15 +1135,15 @@ msgstr ""
 msgid "Reply to %s"
 msgstr ""
 
-#: product.php:454 product.php:618
+#: product.php:457 product.php:621
 msgid "Resource cards"
 msgstr ""
 
-#: product.php:446 product.php:621
+#: product.php:449 product.php:624
 msgid "Resource one"
 msgstr ""
 
-#: product.php:450 product.php:626
+#: product.php:453 product.php:629
 msgid "Resource two"
 msgstr ""
 
@@ -1155,7 +1155,7 @@ msgstr ""
 msgid "Return to contents"
 msgstr ""
 
-#: product.php:321
+#: product.php:324
 msgid "Room for your next idea"
 msgstr ""
 
@@ -1163,7 +1163,7 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: browsing.php:491
+#: browsing.php:501
 msgid "Search results"
 msgstr ""
 
@@ -1192,19 +1192,19 @@ msgstr ""
 msgid "Series contents"
 msgstr ""
 
-#: product.php:400
+#: product.php:403
 msgid "Set archive and about links."
 msgstr ""
 
-#: product.php:410
+#: product.php:413
 msgid "Set the community description and links."
 msgstr ""
 
-#: product.php:160
+#: product.php:163
 msgid "Settings could not be saved. Please try again."
 msgstr ""
 
-#: product.php:277
+#: product.php:280
 msgid "Shape your site, one detail at a time."
 msgstr ""
 
@@ -1228,20 +1228,20 @@ msgstr ""
 msgid "Shared stories"
 msgstr ""
 
-#: browsing.php:390
+#: browsing.php:405
 #, php-format
 msgid "Show %s"
 msgstr ""
 
-#: browsing.php:531
+#: browsing.php:527
 msgid "Show article cover"
 msgstr ""
 
-#: browsing.php:533
+#: browsing.php:529
 msgid "Show estimated reading time"
 msgstr ""
 
-#: browsing.php:530
+#: browsing.php:526
 msgid "Show list covers"
 msgstr ""
 
@@ -1249,11 +1249,11 @@ msgstr ""
 msgid "Show navigation"
 msgstr ""
 
-#: browsing.php:137 browsing.php:522
+#: browsing.php:62
 msgid "Show sidebar"
 msgstr ""
 
-#: browsing.php:532
+#: browsing.php:528
 msgid "Show updated date"
 msgstr ""
 
@@ -1261,11 +1261,11 @@ msgstr ""
 msgid "Shown above login, registration and password reset forms; leave empty to hide."
 msgstr ""
 
-#: browsing.php:134
+#: browsing.php:153
 msgid "Sidebar"
 msgstr ""
 
-#: appearance.php:206 product.php:285 product.php:294
+#: appearance.php:206 product.php:288 product.php:297
 msgid "Site appearance"
 msgstr ""
 
@@ -1293,7 +1293,7 @@ msgstr ""
 msgid "Skip to main content"
 msgstr ""
 
-#: browsing.php:455
+#: browsing.php:470
 #, php-format
 msgid "Slot %d · Content ID (optional)"
 msgstr ""
@@ -1318,11 +1318,11 @@ msgstr ""
 msgid "Standard"
 msgstr ""
 
-#: browsing.php:127 browsing.php:482 browsing.php:505
+#: browsing.php:46
 msgid "Standard cards"
 msgstr ""
 
-#: product.php:657
+#: product.php:660
 msgid "Start exploring this topic"
 msgstr ""
 
@@ -1330,7 +1330,7 @@ msgstr ""
 msgid "Start with a topic that interests you"
 msgstr ""
 
-#: product.php:468
+#: product.php:471
 msgid "Start with the essential concepts."
 msgstr ""
 
@@ -1342,7 +1342,7 @@ msgstr ""
 msgid "Status (optional)"
 msgstr ""
 
-#: product.php:127
+#: product.php:130
 msgid "Submit the form from the settings page."
 msgstr ""
 
@@ -1354,7 +1354,7 @@ msgstr ""
 msgid "Subscribe via RSS"
 msgstr ""
 
-#: product.php:704
+#: product.php:707
 msgid "Suggest how readers can check their understanding and choose the next reading."
 msgstr ""
 
@@ -1367,11 +1367,11 @@ msgstr ""
 msgid "Suggestions: %s. Submit your search for all results."
 msgstr ""
 
-#: product.php:645
+#: product.php:648
 msgid "Summarize the conclusions, limitations and suggested further reading."
 msgstr ""
 
-#: product.php:461 product.php:643
+#: product.php:464 product.php:646
 msgid "Summary and next steps"
 msgstr ""
 
@@ -1392,7 +1392,7 @@ msgstr ""
 msgid "Table of contents"
 msgstr ""
 
-#: product.php:405
+#: product.php:408
 msgid "Tagline, copyright owner and optional registration number."
 msgstr ""
 
@@ -1400,19 +1400,19 @@ msgstr ""
 msgid "Text color"
 msgstr ""
 
-#: browsing.php:442
+#: browsing.php:457
 msgid "The 100 most recently updated public, unprotected articles, plus current selections."
 msgstr ""
 
-#: product.php:55
+#: product.php:58
 msgid "The file contains unsupported settings."
 msgstr ""
 
-#: product.php:137
+#: product.php:140
 msgid "The settings file is too large or invalid."
 msgstr ""
 
-#: browsing.php:363
+#: browsing.php:378
 msgid "The site introduction is always shown. Lower order numbers appear first; ties keep the default order. Disabling a module hides it while preserving settings and content."
 msgstr ""
 
@@ -1432,7 +1432,7 @@ msgstr ""
 msgid "The source page or one of its parents is unavailable."
 msgstr ""
 
-#: product.php:275
+#: product.php:278
 msgid "Theme settings"
 msgstr ""
 
@@ -1448,7 +1448,7 @@ msgstr ""
 msgid "This region layout is not supported. Use default groups, rows or stacks with alignment and wrapping, or grids with automatic columns or 1–12 columns. Custom widths, child positioning and responsive overrides are not supported."
 msgstr ""
 
-#: browsing.php:130 browsing.php:508
+#: browsing.php:55
 msgid "Three-column grid"
 msgstr ""
 
@@ -1469,11 +1469,11 @@ msgstr ""
 msgid "Topic %1$d · %2$s"
 msgstr ""
 
-#: product.php:474 product.php:656
+#: product.php:477 product.php:659
 msgid "Topic guide"
 msgstr ""
 
-#: product.php:434 product.php:443 product.php:608
+#: product.php:437 product.php:446 product.php:611
 msgid "Topic introduction"
 msgstr ""
 
@@ -1497,7 +1497,7 @@ msgstr ""
 msgid "Topics are being organized. Browse the latest articles for now."
 msgstr ""
 
-#: product.php:506
+#: product.php:509
 msgid "Transfer appearance settings"
 msgstr ""
 
@@ -1505,7 +1505,7 @@ msgstr ""
 msgid "Try another keyword or return to the home page to keep browsing."
 msgstr ""
 
-#: browsing.php:129 browsing.php:507
+#: browsing.php:54
 msgid "Two-column grid"
 msgstr ""
 
@@ -1521,7 +1521,7 @@ msgstr ""
 msgid "Up to six topics. Leave a name or link empty to hide the entry."
 msgstr ""
 
-#: browsing.php:280
+#: browsing.php:295
 msgid "Updated on "
 msgstr ""
 
@@ -1537,7 +1537,7 @@ msgstr ""
 msgid "Use site layout default"
 msgstr ""
 
-#: product.php:532
+#: product.php:535
 msgid "Versions, interfaces and asset integrity"
 msgstr ""
 
@@ -1553,7 +1553,7 @@ msgstr ""
 msgid "Welcome. You can register with your email address. Contact the site administrator if you need help."
 msgstr ""
 
-#: product.php:487 product.php:715
+#: product.php:490 product.php:718
 msgid "What should I know first?"
 msgstr ""
 
@@ -1577,7 +1577,7 @@ msgstr ""
 msgid "Write · Share · Explore"
 msgstr ""
 
-#: product.php:122 product.php:258
+#: product.php:125 product.php:261
 msgid "You do not have permission to manage theme settings."
 msgstr ""
 
