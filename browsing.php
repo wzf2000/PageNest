@@ -40,32 +40,46 @@ function pagenest_browsing_id($value): int
 {
     return is_scalar($value) && preg_match('/^[0-9]+$/D', (string) $value) ? absint($value) : 0;
 }
+/** Stable option IDs are shared by validation, import and translated controls. */
+function pagenest_list_style_keys(): array
+{
+    return ['standard', 'compact'];
+}
+function pagenest_listing_layout_keys(): array
+{
+    return array_merge(['inherit'], pagenest_list_style_keys(), ['grid-2', 'grid-3']);
+}
+function pagenest_listing_sidebar_keys(): array
+{
+    return ['inherit', 'show', 'hide'];
+}
 function pagenest_list_style_choices(): array
 {
-    return [
-        'standard' => __('Standard cards', 'pagenest'),
-        'compact' => __('Compact list', 'pagenest'),
-    ];
+    return array_combine(pagenest_list_style_keys(), [
+        __('Standard cards', 'pagenest'),
+        __('Compact list', 'pagenest'),
+    ]);
 }
 function pagenest_listing_layout_choices(?string $inherit_label = null): array
 {
-    return ['inherit' => $inherit_label ?? __('Inherit list style', 'pagenest')] +
-        pagenest_list_style_choices() + [
-            'grid-2' => __('Two-column grid', 'pagenest'),
-            'grid-3' => __('Three-column grid', 'pagenest'),
-        ];
+    return array_combine(pagenest_listing_layout_keys(), [
+        $inherit_label ?? __('Inherit list style', 'pagenest'),
+        ...array_values(pagenest_list_style_choices()),
+        __('Two-column grid', 'pagenest'),
+        __('Three-column grid', 'pagenest'),
+    ]);
 }
 function pagenest_listing_sidebar_choices(?string $inherit_label = null): array
 {
-    return [
-        'inherit' => $inherit_label ?? __('Inherit (show sidebar)', 'pagenest'),
-        'show' => __('Show sidebar', 'pagenest'),
-        'hide' => __('Hide sidebar', 'pagenest'),
-    ];
+    return array_combine(pagenest_listing_sidebar_keys(), [
+        $inherit_label ?? __('Inherit (show sidebar)', 'pagenest'),
+        __('Show sidebar', 'pagenest'),
+        __('Hide sidebar', 'pagenest'),
+    ]);
 }
 function pagenest_list_style($value): string
 {
-    return is_string($value) && isset(pagenest_list_style_choices()[$value]) ? $value : 'standard';
+    return in_array($value, pagenest_list_style_keys(), true) ? $value : 'standard';
 }
 /** Only native listing contexts may override the existing global list style. */
 function pagenest_listing_context(): string
@@ -83,15 +97,11 @@ function pagenest_listing_context(): string
 }
 function pagenest_listing_layout($value): string
 {
-    return is_string($value) && isset(pagenest_listing_layout_choices()[$value])
-        ? $value
-        : 'inherit';
+    return in_array($value, pagenest_listing_layout_keys(), true) ? $value : 'inherit';
 }
 function pagenest_listing_sidebar($value): string
 {
-    return is_string($value) && isset(pagenest_listing_sidebar_choices()[$value])
-        ? $value
-        : 'inherit';
+    return in_array($value, pagenest_listing_sidebar_keys(), true) ? $value : 'inherit';
 }
 function pagenest_listing_presentation(): array
 {

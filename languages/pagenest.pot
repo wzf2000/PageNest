@@ -2,7 +2,7 @@
 msgid ""
 msgstr "Project-Id-Version: PageNest\nPO-Revision-Date: 2026-10-13 00:00+0000\nLast-Translator: PageNest Contributors\nLanguage-Team: PageNest Contributors\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: pagenest\n"
 
-#: browsing.php:445
+#: browsing.php:455
 #, php-format
 msgid "%1$s · Slot %2$d"
 msgstr ""
@@ -28,12 +28,12 @@ msgid_plural "%s views"
 msgstr[0] ""
 msgstr[1] ""
 
-#: browsing.php:507
+#: browsing.php:517
 #, php-format
 msgid "%s · Layout"
 msgstr ""
 
-#: browsing.php:413
+#: browsing.php:423
 #, php-format
 msgid "%s · Order"
 msgstr ""
@@ -43,7 +43,7 @@ msgstr ""
 msgid "%s · Show on"
 msgstr ""
 
-#: browsing.php:516
+#: browsing.php:526
 #, php-format
 msgid "%s · Sidebar"
 msgstr ""
@@ -89,7 +89,7 @@ msgstr ""
 msgid "About"
 msgstr ""
 
-#: browsing.php:313
+#: browsing.php:323
 #, php-format
 msgid "About %s minute to read"
 msgid_plural "About %s minutes to read"
@@ -116,7 +116,7 @@ msgstr ""
 msgid "After the header"
 msgstr ""
 
-#: browsing.php:343
+#: browsing.php:353
 msgid "All articles →"
 msgstr ""
 
@@ -164,7 +164,7 @@ msgstr ""
 msgid "Archive link label"
 msgstr ""
 
-#: browsing.php:500 regions.php:469
+#: browsing.php:510 regions.php:469
 msgid "Archives"
 msgstr ""
 
@@ -287,7 +287,7 @@ msgstr ""
 msgid "Before the footer"
 msgstr ""
 
-#: browsing.php:499 regions.php:468
+#: browsing.php:509 regions.php:468
 msgid "Blog listing"
 msgstr ""
 
@@ -307,7 +307,7 @@ msgstr ""
 msgid "Browse related content →"
 msgstr ""
 
-#: browsing.php:482
+#: browsing.php:492
 msgid "By default, listings inherit the list style and show the sidebar. Grids adapt to the available width and use one column on narrow screens."
 msgstr ""
 
@@ -339,7 +339,7 @@ msgstr ""
 msgid "Choose a public, password-free page and maintain its content in the block editor. Regions support static blocks and are visible to everyone on the selected page types."
 msgstr ""
 
-#: browsing.php:461
+#: browsing.php:471
 msgid "Choose a public, unprotected page as a series, topic or tool entry. Its title and manual excerpt are used without copying content."
 msgstr ""
 
@@ -433,7 +433,7 @@ msgstr ""
 msgid "Compact"
 msgstr ""
 
-#: browsing.php:47
+#: browsing.php:60
 msgid "Compact list"
 msgstr ""
 
@@ -469,7 +469,7 @@ msgstr ""
 msgid "Contains the current reading position"
 msgstr ""
 
-#: browsing.php:25 browsing.php:334
+#: browsing.php:25 browsing.php:344
 msgid "Content guide"
 msgstr ""
 
@@ -485,7 +485,7 @@ msgstr ""
 msgid "Continue with examples and further reading."
 msgstr ""
 
-#: browsing.php:332
+#: browsing.php:342
 msgid "Continuously updated"
 msgstr ""
 
@@ -589,7 +589,7 @@ msgstr ""
 msgid "Enter a topic title"
 msgstr ""
 
-#: browsing.php:471
+#: browsing.php:481
 msgid "Enter the ID after post= in the edit URL to select older content; 0 hides this slot. Only public, unprotected content of the correct type is eligible."
 msgstr ""
 
@@ -606,7 +606,7 @@ msgstr ""
 msgid "Explain the suggested pace, exercises and how to choose the next step."
 msgstr ""
 
-#: browsing.php:334
+#: browsing.php:344
 msgid "Explore by topic"
 msgstr ""
 
@@ -614,7 +614,7 @@ msgstr ""
 msgid "Explore topics"
 msgstr ""
 
-#: browsing.php:357
+#: browsing.php:367
 msgid "Explore →"
 msgstr ""
 
@@ -626,11 +626,11 @@ msgstr ""
 msgid "F Y"
 msgstr ""
 
-#: browsing.php:299 inc.php:165 inc.php:187 reading.php:233
+#: browsing.php:309 inc.php:165 inc.php:187 reading.php:233
 msgid "F j, Y"
 msgstr ""
 
-#: browsing.php:15 browsing.php:333
+#: browsing.php:15 browsing.php:343
 msgid "Featured articles"
 msgstr ""
 
@@ -710,11 +710,11 @@ msgstr ""
 msgid "Heading font"
 msgstr ""
 
-#: browsing.php:422
+#: browsing.php:432
 msgid "Hidden"
 msgstr ""
 
-#: browsing.php:63
+#: browsing.php:77
 msgid "Hide sidebar"
 msgstr ""
 
@@ -762,19 +762,19 @@ msgstr ""
 msgid "In the block editor, open Patterns → PageNest and choose an example below. Replace the placeholders; content is created only when you insert and save it."
 msgstr ""
 
-#: browsing.php:61
+#: browsing.php:75
 msgid "Inherit (show sidebar)"
 msgstr ""
 
-#: browsing.php:150
+#: browsing.php:160
 msgid "Inherit archive layout"
 msgstr ""
 
-#: browsing.php:154
+#: browsing.php:164
 msgid "Inherit archive sidebar"
 msgstr ""
 
-#: browsing.php:52
+#: browsing.php:66
 msgid "Inherit list style"
 msgstr ""
 
@@ -806,7 +806,7 @@ msgstr ""
 msgid "Keep a copy"
 msgstr ""
 
-#: browsing.php:331 browsing.php:9
+#: browsing.php:341 browsing.php:9
 msgid "Latest articles"
 msgstr ""
 
@@ -842,15 +842,15 @@ msgstr ""
 msgid "List density, covers, updated dates and estimated reading time."
 msgstr ""
 
-#: browsing.php:149
+#: browsing.php:159
 msgid "List layout"
 msgstr ""
 
-#: browsing.php:490
+#: browsing.php:500
 msgid "List style"
 msgstr ""
 
-#: browsing.php:481 product.php:386
+#: browsing.php:491 product.php:386
 msgid "Lists and articles"
 msgstr ""
 
@@ -894,7 +894,7 @@ msgstr ""
 msgid "Method and examples"
 msgstr ""
 
-#: browsing.php:376
+#: browsing.php:386
 msgid "Modules and content order"
 msgstr ""
 
@@ -946,7 +946,7 @@ msgstr ""
 msgid "No content found"
 msgstr ""
 
-#: browsing.php:361
+#: browsing.php:371
 msgid "No public articles yet."
 msgstr ""
 
@@ -962,7 +962,7 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
-#: browsing.php:180
+#: browsing.php:190
 msgid "Only this category archive changes. Inherit uses the archive settings; child categories keep their own settings. Content and ordering are unchanged."
 msgstr ""
 
@@ -990,7 +990,7 @@ msgstr ""
 msgid "PageNest design"
 msgstr ""
 
-#: browsing.php:143
+#: browsing.php:153
 msgid "PageNest display"
 msgstr ""
 
@@ -1086,15 +1086,15 @@ msgstr ""
 msgid "Reading steps"
 msgstr ""
 
-#: browsing.php:331
+#: browsing.php:341
 msgid "Recent entries"
 msgstr ""
 
-#: browsing.php:20 browsing.php:332 searchform.php:79
+#: browsing.php:20 browsing.php:342 searchform.php:79
 msgid "Recently updated"
 msgstr ""
 
-#: browsing.php:333
+#: browsing.php:343
 msgid "Recommended reading"
 msgstr ""
 
@@ -1163,7 +1163,7 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: browsing.php:501
+#: browsing.php:511
 msgid "Search results"
 msgstr ""
 
@@ -1228,20 +1228,20 @@ msgstr ""
 msgid "Shared stories"
 msgstr ""
 
-#: browsing.php:405
+#: browsing.php:415
 #, php-format
 msgid "Show %s"
 msgstr ""
 
-#: browsing.php:527
+#: browsing.php:537
 msgid "Show article cover"
 msgstr ""
 
-#: browsing.php:529
+#: browsing.php:539
 msgid "Show estimated reading time"
 msgstr ""
 
-#: browsing.php:526
+#: browsing.php:536
 msgid "Show list covers"
 msgstr ""
 
@@ -1249,11 +1249,11 @@ msgstr ""
 msgid "Show navigation"
 msgstr ""
 
-#: browsing.php:62
+#: browsing.php:76
 msgid "Show sidebar"
 msgstr ""
 
-#: browsing.php:528
+#: browsing.php:538
 msgid "Show updated date"
 msgstr ""
 
@@ -1261,7 +1261,7 @@ msgstr ""
 msgid "Shown above login, registration and password reset forms; leave empty to hide."
 msgstr ""
 
-#: browsing.php:153
+#: browsing.php:163
 msgid "Sidebar"
 msgstr ""
 
@@ -1293,7 +1293,7 @@ msgstr ""
 msgid "Skip to main content"
 msgstr ""
 
-#: browsing.php:470
+#: browsing.php:480
 #, php-format
 msgid "Slot %d · Content ID (optional)"
 msgstr ""
@@ -1318,7 +1318,7 @@ msgstr ""
 msgid "Standard"
 msgstr ""
 
-#: browsing.php:46
+#: browsing.php:59
 msgid "Standard cards"
 msgstr ""
 
@@ -1400,7 +1400,7 @@ msgstr ""
 msgid "Text color"
 msgstr ""
 
-#: browsing.php:457
+#: browsing.php:467
 msgid "The 100 most recently updated public, unprotected articles, plus current selections."
 msgstr ""
 
@@ -1412,7 +1412,7 @@ msgstr ""
 msgid "The settings file is too large or invalid."
 msgstr ""
 
-#: browsing.php:378
+#: browsing.php:388
 msgid "The site introduction is always shown. Lower order numbers appear first; ties keep the default order. Disabling a module hides it while preserving settings and content."
 msgstr ""
 
@@ -1448,7 +1448,7 @@ msgstr ""
 msgid "This region layout is not supported. Use default groups, rows or stacks with alignment and wrapping, or grids with automatic columns or 1–12 columns. Custom widths, child positioning and responsive overrides are not supported."
 msgstr ""
 
-#: browsing.php:55
+#: browsing.php:69
 msgid "Three-column grid"
 msgstr ""
 
@@ -1505,7 +1505,7 @@ msgstr ""
 msgid "Try another keyword or return to the home page to keep browsing."
 msgstr ""
 
-#: browsing.php:54
+#: browsing.php:68
 msgid "Two-column grid"
 msgstr ""
 
@@ -1521,7 +1521,7 @@ msgstr ""
 msgid "Up to six topics. Leave a name or link empty to hide the entry."
 msgstr ""
 
-#: browsing.php:295
+#: browsing.php:305
 msgid "Updated on "
 msgstr ""
 

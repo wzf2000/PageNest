@@ -22,16 +22,16 @@ function pagenest_product_schema()
     $schema['pagenest_footer_layout'] = ['type' => 'enum', 'choices' => ['standard', 'stacked']];
     $schema['pagenest_list_style'] = [
         'type' => 'enum',
-        'choices' => array_keys(pagenest_list_style_choices()),
+        'choices' => pagenest_list_style_keys(),
     ];
     foreach (['blog', 'archive', 'search'] as $context) {
         $schema['pagenest_listing_' . $context . '_layout'] = [
             'type' => 'enum',
-            'choices' => array_keys(pagenest_listing_layout_choices()),
+            'choices' => pagenest_listing_layout_keys(),
         ];
         $schema['pagenest_listing_' . $context . '_sidebar'] = [
             'type' => 'enum',
-            'choices' => array_keys(pagenest_listing_sidebar_choices()),
+            'choices' => pagenest_listing_sidebar_keys(),
         ];
     }
     return $schema;
