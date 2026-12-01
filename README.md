@@ -10,7 +10,7 @@
 
 <p align="center"><a href="#开始使用">开始使用</a> · <a href="docs/SHOWCASE.md">效果与设计</a> · <a href="docs/index.md">文档</a> · <a href="docs/USAGE.md">安装指南</a> · <a href="CHANGELOG.md">更新记录</a></p>
 
-> 文档随源码维护，当前源码版本为 **1.8.4-rc.1**；本版更新见 [更新记录](CHANGELOG.md)。此候选版仅供本机验证，尚未公开发行；正式安装包与发行状态以仓库 **Releases** 为准。
+> 文档随源码维护，当前源码版本为 **1.8.4-rc.2**；本版更新见 [更新记录](CHANGELOG.md)。此候选版仅供本机验证，尚未公开发行；正式安装包与发行状态以仓库 **Releases** 为准。
 
 Companion 提供统一系列目录关系，阅读侧栏显示明确的目录入口；已有章节顶部返回入口时保留其位置。
 
@@ -71,3 +71,11 @@ _合成内容的首页预览。更多阅读界面、明暗模式与设计说明�
 - [发行指南与问题反馈](docs/RELEASING.md)：CI、安装包、Release 和反馈所需信息。
 
 采用 **[GPL-2.0-or-later](LICENSE)**。代码与随附合成演示图版权归 PageNest Contributors（2026）所有；使用者上传的站点图片与媒体不随主题分发。
+
+### 工具栏图标资源
+
+随附图标源自 WordPress 7.1.4 的 Dashicons，沿用 GPL-2.0-or-later 许可。
+
+显示原生工具栏的已登录前台使用随主题附带的图标样式：14 个原生工具栏字形内嵌，其他图标按需读取完整 WOFF；原生图标类、EOT 和 TTF 后备源保持。只有原生压缩样式 URL 与已核验的 WordPress 7.1.4 CSS 摘要同时匹配时启用；核心更新、调试样式或第三方替换时自动沿用 WordPress 样式。资源跟随主题 URL，兼容独立安装目录与自定义内容目录。
+
+普通构建、安装与资源校验不依赖本仓库外的 WordPress 或 FontTools。维护者可运行 `python3 tools/toolbar-icons.py` 校验已生成资源；一次性更新使用安装了 FontTools 的 Python 执行 `python3 tools/toolbar-icons.py --update /path/to/wordpress`。更新入口从指定核心 CSS 提取完整 WOFF 和全部类声明，从 `admin-bar.css` 提取码点，并复制该核心的 EOT/TTF；核心摘要或工具栏字形数变化会停止，需先审查后更新脚本固定值。提交新的内容哈希资源时保留旧资源供既有页面读取，不修改核心文件。

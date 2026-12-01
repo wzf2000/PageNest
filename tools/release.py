@@ -78,6 +78,10 @@ def installation_name(name):
             or name in {"README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md"}
             or (SLUG == "pagenest" and name in {"style.css", "theme.json", "screenshot.png"})
         )
+    if path.parts[:2] == ("assets", "toolbar-icons") and path.suffix in {".woff", ".eot", ".ttf"}:
+        return len(path.parts) == 3 and bool(
+            re.fullmatch(r"dashicons-[a-f0-9]{12}\.(woff|eot|ttf)", path.name)
+        )
     return (
         (path.parts[0] == "languages" and path.suffix in {".pot", ".po", ".mo"})
         or (path.parts[0] == "modules" and path.suffix == ".php")

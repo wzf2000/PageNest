@@ -11,6 +11,7 @@ require_once __DIR__ . '/account-navigation.php';
 require_once __DIR__ . '/reading-tools.php';
 require_once __DIR__ . '/appearance.php';
 require_once __DIR__ . '/fonts.php';
+require_once __DIR__ . '/toolbar-icons.php';
 require_once __DIR__ . '/discovery.php';
 require_once __DIR__ . '/browsing.php';
 require_once __DIR__ . '/home-sections.php';

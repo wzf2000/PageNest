@@ -6,7 +6,7 @@ const prettier = require('prettier');
 const beautify = require('js-beautify').html;
 const root = path.resolve(__dirname, '..');
 const write = process.argv.includes('--write');
-const generated = /assets\/[^/]+-[a-f0-9]{12}\.(css|js)$/;
+const generated = /assets\/(?:toolbar-icons\/)?[^/]+-[a-f0-9]{12}\.(css|js)$/;
 const htmlOptions = {
   indent_size: 4,
   wrap_line_length: 0,
