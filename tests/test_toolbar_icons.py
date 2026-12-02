@@ -30,7 +30,7 @@ class ToolbarIcons(unittest.TestCase):
         )
         # rc.2 recalculated stored glyf bounds: outlines looked equal but WebKit shifted icons.
         previous = subset((assets / "dashicons-270a9f583927.css").read_text())
-        with self.assertRaisesRegex(AssertionError, "Glyph U\+F100"):
+        with self.assertRaisesRegex(AssertionError, r"Glyph U\+F100"):
             helper["verify_glyph_bytes"](original, previous, points)
 
     def test_font_package_allowlist_is_local_and_named(self):
