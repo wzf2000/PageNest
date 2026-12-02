@@ -20,14 +20,19 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def glyph_bytes(data, points):
-    """Read pinned WOFF TrueType glyph bytes and hmtx using only the standard library."""
+def woff_tables(data):
+    """Decode pinned WOFF tables without a build-time font dependency."""
     assert data[:4] == b"wOFF"
     tables = {}
     for index in range(struct.unpack_from(">H", data, 12)[0]):
         tag, offset, length, original, _ = struct.unpack_from(">4sIIII", data, 44 + index * 20)
         value = data[offset : offset + length]
         tables[tag] = zlib.decompress(value) if length < original else value
+    return tables
+
+
+def cmap_mapping(tables):
+    """Read the pinned font's BMP Unicode mappings, including all aliases."""
     cmap = tables[b"cmap"]
     mapping = {}
     for index in range(struct.unpack_from(">H", cmap, 2)[0]):
@@ -39,23 +44,31 @@ def glyph_bytes(data, points):
         start = end + count * 2 + 2
         delta = start + count * 2
         ranges = delta + count * 2
-        for point in points:
-            for segment in range(count):
-                low = struct.unpack_from(">H", cmap, start + segment * 2)[0]
-                high = struct.unpack_from(">H", cmap, end + segment * 2)[0]
-                if not low <= point <= high:
-                    continue
-                shift = struct.unpack_from(">h", cmap, delta + segment * 2)[0]
-                address = ranges + segment * 2
-                relative = struct.unpack_from(">H", cmap, address)[0]
+        for segment in range(count):
+            low = struct.unpack_from(">H", cmap, start + segment * 2)[0]
+            high = struct.unpack_from(">H", cmap, end + segment * 2)[0]
+            shift = struct.unpack_from(">h", cmap, delta + segment * 2)[0]
+            address = ranges + segment * 2
+            relative = struct.unpack_from(">H", cmap, address)[0]
+            for point in range(low, min(high, 0xFFFE) + 1):
                 glyph = point
                 if relative:
                     glyph = struct.unpack_from(">H", cmap, address + relative + 2 * (point - low))[
                         0
                     ]
-                mapping[point] = (glyph + shift) % 65536 if glyph else 0
-                break
-    assert set(mapping) == set(points), "Missing pinned glyphs"
+                glyph = (glyph + shift) % 65536 if glyph else 0
+                if glyph:
+                    assert point not in mapping or mapping[point] == glyph
+                    mapping[point] = glyph
+    return mapping
+
+
+def glyph_bytes(data, points):
+    """Read pinned TrueType glyph bytes and horizontal metrics using only stdlib."""
+    tables = woff_tables(data)
+    mapping = cmap_mapping(tables)
+    assert set(points) <= set(mapping), "Missing pinned glyphs"
+    mapping = {point: mapping[point] for point in points}
     long_loca = struct.unpack_from(">h", tables[b"head"], 50)[0]
     metrics = struct.unpack_from(">H", tables[b"hhea"], 34)[0]
     signatures = {}
@@ -99,6 +112,42 @@ def verify_glyphs(original, generated, points):
     print(f"Original bounds, outlines and horizontal metrics retained: {len(points)} glyphs")
 
 
+def unicode_ranges(points):
+    runs = []
+    for point in sorted(points):
+        if runs and point == runs[-1][1] + 1:
+            runs[-1][1] = point
+        else:
+            runs.append([point, point])
+    return ",".join(
+        f"U+{low:04X}" if low == high else f"U+{low:04X}-{high:04X}" for low, high in runs
+    )
+
+
+def expand_ranges(value):
+    points = set()
+    for run in value.split(","):
+        low, _, high = run.removeprefix("U+").partition("-")
+        points.update(range(int(low, 16), int(high or low, 16) + 1))
+    return points
+
+
+def verify_ranges(full, small, full_range, small_range):
+    complete = set(cmap_mapping(woff_tables(full)))
+    inline = set(cmap_mapping(woff_tables(small)))
+    inline_range = expand_ranges(small_range)
+    external_range = expand_ranges(full_range)
+    # Chromium uses the family's space face for line metrics even without a cmap glyph.
+    # Keep that probe inline; never let ordinary spaces request the external font.
+    assert inline_range == inline | {0x20}, "Inline range must include metric space"
+    assert external_range == complete - inline, "External range differs from remaining cmap"
+    assert not inline_range & external_range
+    assert len(complete) == 342 and len(inline) == 14
+    assert not {0x20, 0xFFFD} & complete
+    assert not {0x20, 0xFFFD} & external_range
+    return complete
+
+
 def update(core):
     from fontTools import subset
     from fontTools.ttLib import TTFont
@@ -115,7 +164,15 @@ def update(core):
     woff = base64.b64decode(encoded[1], validate=True)
     assert digest(woff) == WOFF_SHA
     font = TTFont(io.BytesIO(woff), recalcTimestamp=False, recalcBBoxes=False)
-    assert set(points) <= set(font.getBestCmap()), "Missing toolbar glyph"
+    full_points = set(font.getBestCmap())
+    assert full_points == set(cmap_mapping(woff_tables(woff)))
+    assert set(points) <= full_points, "Missing toolbar glyph"
+    full_ranges = unicode_ranges(full_points - set(points))
+    text = text.replace(
+        "font-weight:400;font-style:normal}",
+        "font-weight:400;font-style:normal;unicode-range:" + full_ranges + "}",
+        1,
+    )
     options = subset.Options()
     options.recalc_timestamp = False
     worker = subset.Subsetter(options=options)
@@ -139,8 +196,8 @@ def update(core):
     for ext in ("eot", "ttf"):
         name = save((core / f"wp-includes/fonts/dashicons.{ext}").read_bytes(), ext)
         text = text.replace(f"../fonts/dashicons.{ext}", name)
-    ranges = ",".join(f"U+{n:04X}" for n in points)
-    # Last matching face wins only for these glyphs. All original classes stay byte-identical.
+    ranges = "U+0020," + ",".join(f"U+{n:04X}" for n in points)
+    # Disjoint ranges keep text probes out of the external face; original classes stay intact.
     text += (
         '\n@font-face{font-family:dashicons;src:url("data:application/x-font-woff;charset=utf-8;base64,'
         + base64.b64encode(small).decode()
@@ -155,6 +212,8 @@ def update(core):
         css=name,
         woff=full,
         unicode_range=ranges,
+        full_unicode_range=full_ranges,
+        inline_metric_range="U+0020",
         subset_bytes=len(small),
         files=files,
     )
@@ -184,13 +243,23 @@ def check():
     assert "../fonts/" not in css
     assert len(base64.b64decode(re.search(r"base64,([^\"]+)", css)[1])) == metadata["subset_bytes"]
     assert metadata["subset_bytes"] < 5000
-    points = [int(value.removeprefix("U+"), 16) for value in metadata["unicode_range"].split(",")]
+    verify_ranges(
+        (OUT / metadata["woff"]).read_bytes(),
+        base64.b64decode(re.search(r"base64,([^\"]+)", css)[1]),
+        metadata["full_unicode_range"],
+        metadata["unicode_range"],
+    )
+    assert metadata["inline_metric_range"] == "U+0020"
+    points = sorted(
+        cmap_mapping(woff_tables(base64.b64decode(re.search(r"base64,([^\"]+)", css)[1])))
+    )
     verify_glyph_bytes(
         (OUT / metadata["woff"]).read_bytes(),
         base64.b64decode(re.search(r"base64,([^\"]+)", css)[1]),
         points,
     )
     original = css.rsplit("\n@font-face", 1)[0]
+    original = original.replace(";unicode-range:" + metadata["full_unicode_range"], "", 1)
     original = original.replace(
         metadata["woff"],
         "data:application/x-font-woff;charset=utf-8;base64,"
