@@ -662,7 +662,7 @@ msgstr ""
 msgid "Footer layout"
 msgstr ""
 
-#: footer.php:18 functions.php:46
+#: footer.php:18 functions.php:47
 msgid "Footer navigation"
 msgstr ""
 
@@ -1281,7 +1281,7 @@ msgstr ""
 msgid "Site defaults restored; browser storage is unavailable."
 msgstr ""
 
-#: functions.php:45
+#: functions.php:46
 msgid "Site navigation"
 msgstr ""
 
