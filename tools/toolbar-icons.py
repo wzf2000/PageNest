@@ -7,6 +7,8 @@ import io
 import json
 from pathlib import Path
 import re
+import struct
+import zlib
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets/toolbar-icons"
@@ -16,6 +18,85 @@ WOFF_SHA = "6db83b2803fed3f9b574567755102b18c401904a374c8acf4c9a2e9b0159cb4f"
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def glyph_bytes(data, points):
+    """Read pinned WOFF TrueType glyph bytes and hmtx using only the standard library."""
+    assert data[:4] == b"wOFF"
+    tables = {}
+    for index in range(struct.unpack_from(">H", data, 12)[0]):
+        tag, offset, length, original, _ = struct.unpack_from(">4sIIII", data, 44 + index * 20)
+        value = data[offset : offset + length]
+        tables[tag] = zlib.decompress(value) if length < original else value
+    cmap = tables[b"cmap"]
+    mapping = {}
+    for index in range(struct.unpack_from(">H", cmap, 2)[0]):
+        offset = struct.unpack_from(">I", cmap, 8 + index * 8)[0]
+        if struct.unpack_from(">H", cmap, offset)[0] != 4:
+            continue
+        count = struct.unpack_from(">H", cmap, offset + 6)[0] // 2
+        end = offset + 14
+        start = end + count * 2 + 2
+        delta = start + count * 2
+        ranges = delta + count * 2
+        for point in points:
+            for segment in range(count):
+                low = struct.unpack_from(">H", cmap, start + segment * 2)[0]
+                high = struct.unpack_from(">H", cmap, end + segment * 2)[0]
+                if not low <= point <= high:
+                    continue
+                shift = struct.unpack_from(">h", cmap, delta + segment * 2)[0]
+                address = ranges + segment * 2
+                relative = struct.unpack_from(">H", cmap, address)[0]
+                glyph = point
+                if relative:
+                    glyph = struct.unpack_from(">H", cmap, address + relative + 2 * (point - low))[
+                        0
+                    ]
+                mapping[point] = (glyph + shift) % 65536 if glyph else 0
+                break
+    assert set(mapping) == set(points), "Missing pinned glyphs"
+    long_loca = struct.unpack_from(">h", tables[b"head"], 50)[0]
+    metrics = struct.unpack_from(">H", tables[b"hhea"], 34)[0]
+    signatures = {}
+    for point, glyph in mapping.items():
+        width = 4 if long_loca else 2
+        offsets = struct.unpack_from(">II" if long_loca else ">HH", tables[b"loca"], glyph * width)
+        begin, end = offsets if long_loca else tuple(value * 2 for value in offsets)
+        raw = tables[b"glyf"][begin:end].rstrip(b"\0")
+        # These reviewed toolbar glyphs are simple; composite indexes need separate review.
+        assert struct.unpack_from(">h", raw)[0] >= 0
+        advance = struct.unpack_from(">H", tables[b"hmtx"], min(glyph, metrics - 1) * 4)[0]
+        bearing_at = glyph * 4 + 2 if glyph < metrics else metrics * 4 + (glyph - metrics) * 2
+        bearing = struct.unpack_from(">h", tables[b"hmtx"], bearing_at)[0]
+        signatures[point] = (raw, advance, bearing)
+    return signatures
+
+
+def verify_glyph_bytes(original, generated, points):
+    before, after = (glyph_bytes(data, points) for data in (original, generated))
+    for point in points:
+        assert before[point] == after[point], f"Glyph U+{point:04X} bytes or metrics changed"
+
+
+def verify_glyphs(original, generated, points):
+    """FontTools must retain stored bounds as well as outlines and horizontal metrics."""
+    from fontTools.ttLib import TTFont
+
+    fonts = [TTFont(io.BytesIO(data), recalcBBoxes=False) for data in (original, generated)]
+    assert set(fonts[1].getBestCmap()) == set(points)
+    for point in points:
+        signatures = []
+        for font in fonts:
+            name = font.getBestCmap()[point]
+            glyph = font["glyf"][name]
+            bounds = tuple(getattr(glyph, key) for key in ("xMin", "yMin", "xMax", "yMax"))
+            coordinates, endpoints, flags = glyph.getCoordinates(font["glyf"])
+            signatures.append(
+                (bounds, list(coordinates), list(endpoints), list(flags), font["hmtx"][name])
+            )
+        assert signatures[0] == signatures[1], f"Glyph U+{point:04X} changed"
+    print(f"Original bounds, outlines and horizontal metrics retained: {len(points)} glyphs")
 
 
 def update(core):
@@ -33,7 +114,7 @@ def update(core):
     encoded = re.search(r'data:application/x-font-woff;charset=utf-8;base64,([^"\)]+)', text)
     woff = base64.b64decode(encoded[1], validate=True)
     assert digest(woff) == WOFF_SHA
-    font = TTFont(io.BytesIO(woff), recalcTimestamp=False)
+    font = TTFont(io.BytesIO(woff), recalcTimestamp=False, recalcBBoxes=False)
     assert set(points) <= set(font.getBestCmap()), "Missing toolbar glyph"
     options = subset.Options()
     options.recalc_timestamp = False
@@ -43,7 +124,7 @@ def update(core):
     output = io.BytesIO()
     font.save(output)
     small = output.getvalue()
-    assert set(TTFont(io.BytesIO(small)).getBestCmap()) == set(points)
+    verify_glyphs(woff, small, points)
     OUT.mkdir(exist_ok=True)
     files = {}
 
@@ -103,6 +184,12 @@ def check():
     assert "../fonts/" not in css
     assert len(base64.b64decode(re.search(r"base64,([^\"]+)", css)[1])) == metadata["subset_bytes"]
     assert metadata["subset_bytes"] < 5000
+    points = [int(value.removeprefix("U+"), 16) for value in metadata["unicode_range"].split(",")]
+    verify_glyph_bytes(
+        (OUT / metadata["woff"]).read_bytes(),
+        base64.b64decode(re.search(r"base64,([^\"]+)", css)[1]),
+        points,
+    )
     original = css.rsplit("\n@font-face", 1)[0]
     original = original.replace(
         metadata["woff"],

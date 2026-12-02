@@ -1,14 +1,14 @@
 {
   "core_sha256": "26a7e7b9d4bb9948771c126085b99fba6546af4399e6263e8a69a3e33f6271cb",
   "admin_sha256": "bd78a3878dd7eae38b4b22aafa6a334a38533d3f326035881b4f119c132a075d",
-  "css": "dashicons-270a9f583927.css",
+  "css": "dashicons-a52ed251b63c.css",
   "woff": "dashicons-6db83b2803fe.woff",
   "unicode_range": "U+F100,U+F101,U+F102,U+F110,U+F120,U+F132,U+F139,U+F141,U+F179,U+F226,U+F463,U+F464,U+F540,U+F541",
-  "subset_bytes": 2008,
+  "subset_bytes": 2000,
   "files": {
     "dashicons-6db83b2803fe.woff": "6db83b2803fed3f9b574567755102b18c401904a374c8acf4c9a2e9b0159cb4f",
     "dashicons-c04a6545ea1a.eot": "c04a6545ea1a3860f6c8eb4b9eed8191d857dbf2716b812c816cae8e40bbea7a",
     "dashicons-cacd900a2587.ttf": "cacd900a2587c234c53e9d0108fc51ff6c61420c4f89a1731014b673a7b9a1a8",
-    "dashicons-270a9f583927.css": "270a9f583927b1559fed3bf4536df65169be55a3789a806dc7e4a6b790fef644"
+    "dashicons-a52ed251b63c.css": "a52ed251b63c98f3d6fc142eafa4c07fb1a01bf483653c54b409636fe36d6c0f"
   }
 }
