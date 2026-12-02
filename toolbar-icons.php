@@ -4,6 +4,16 @@ if (!defined('ABSPATH')) {
     exit();
 }
 
+function pagenest_toolbar_icons_font_sources($manifest)
+{
+    $woff = get_template_directory_uri() . '/assets/toolbar-icons/' . $manifest['woff'];
+    $ttf = includes_url('fonts/dashicons.ttf');
+    if (!is_string($ttf) || $ttf === '' || preg_match('/[\x00-\x20\x7f"<>\\\\]/', $woff . $ttf)) {
+        return null;
+    }
+    return [$woff, $ttf];
+}
+
 function pagenest_toolbar_icons_src($src, $handle)
 {
     if (
@@ -32,7 +42,9 @@ function pagenest_toolbar_icons_src($src, $handle)
     if (!is_readable($core_file) || hash_file('sha256', $core_file) !== $manifest['core_sha256']) {
         return $src;
     }
-    $asset = '/assets/toolbar-icons/' . $manifest['css'];
+    $base = '/assets/toolbar-icons/';
+    $standalone = pagenest_toolbar_icons_font_sources($manifest) === null;
+    $asset = $base . ($standalone ? $manifest['standalone_css'] : $manifest['css']);
     if (!is_readable(__DIR__ . $asset)) {
         return $src;
     }
@@ -51,11 +63,11 @@ function pagenest_toolbar_icons_font_fallback($tag, $handle, $href, $media)
         return $tag;
     }
     // A page can open a submenu for the first time after a rollback removed this theme's WOFF.
-    $woff = $assets . $manifest['woff'];
-    $ttf = includes_url('fonts/dashicons.ttf');
-    if (preg_match('/[\x00-\x20\x7f"<>\\\\]/', $woff . $ttf)) {
+    $sources = pagenest_toolbar_icons_font_sources($manifest);
+    if ($sources === null) {
         return $tag;
     }
+    [$woff, $ttf] = $sources;
     $rule =
         '@font-face{font-family:dashicons;src:url("' .
         $woff .
@@ -64,11 +76,11 @@ function pagenest_toolbar_icons_font_fallback($tag, $handle, $href, $media)
         '") format("truetype");font-weight:400;font-style:normal;unicode-range:' .
         $manifest['full_unicode_range'] .
         '}';
-    return $tag .
-        '<style id="pagenest-toolbar-font" media="' .
+    return '<style id="pagenest-toolbar-font" media="' .
         esc_attr($media) .
         '">' .
         $rule .
-        "</style>\n";
+        "</style>\n" .
+        $tag;
 }
 add_filter('style_loader_tag', 'pagenest_toolbar_icons_font_fallback', PHP_INT_MAX, 4);

@@ -15,6 +15,7 @@ file_put_contents(
             [
                 'core_sha256' => hash('sha256', $native),
                 'css' => 'dashicons-fixture.css',
+                'standalone_css' => 'dashicons-standalone.css',
                 'woff' => 'dashicons-fixture.woff',
                 'full_unicode_range' => 'U+F306',
             ],
@@ -23,6 +24,7 @@ file_put_contents(
         ';',
 );
 file_put_contents($root . '/assets/toolbar-icons/dashicons-fixture.css', 'fixture');
+file_put_contents($root . '/assets/toolbar-icons/dashicons-standalone.css', 'complete fixture');
 copy(dirname(__DIR__) . '/toolbar-icons.php', $root . '/toolbar-icons.php');
 $admin = false;
 $logged = $showing = true;
@@ -62,7 +64,7 @@ function add_filter($hook, $callback, $priority, $args)
 }
 function includes_url($path)
 {
-    return site_url() . '/wp-includes/' . $path;
+    return ($GLOBALS['fixture_core_font_base'] ?? (site_url() . '/wp-includes/')) . $path;
 }
 function esc_attr($text)
 {
@@ -86,7 +88,7 @@ toolbar_check(
 $link = '<link rel="stylesheet">';
 $tag = pagenest_toolbar_icons_font_fallback($link, 'dashicons', $target, 'screen');
 toolbar_check(
-    str_starts_with($tag, $link) &&
+    str_ends_with($tag, $link) &&
         str_contains($tag, 'media="screen"') &&
         str_contains(
             $tag,
@@ -108,6 +110,13 @@ toolbar_check(
     pagenest_toolbar_icons_font_fallback('', 'dashicons', $target, 'all') === '',
     'Suppressed tag retained',
 );
+$fixture_core_font_base = 'https://example.test/unencoded path/';
+toolbar_check(
+    str_contains(pagenest_toolbar_icons_src($src, 'dashicons'), 'dashicons-standalone.css') &&
+        pagenest_toolbar_icons_font_fallback($link, 'dashicons', $target, 'all') === $link,
+    'A non-embeddable URL uses the self-contained stylesheet',
+);
+unset($fixture_core_font_base);
 foreach (['admin', 'logged', 'showing'] as $state) {
     $GLOBALS[$state] = !$GLOBALS[$state];
     toolbar_check(pagenest_toolbar_icons_src($src, 'dashicons') === $src, $state . ' fallback');

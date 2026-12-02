@@ -58,8 +58,10 @@ class ToolbarIcons(unittest.TestCase):
                 metadata["unicode_range"].removeprefix("U+0020,"),
             )
         faces = re.findall(r"@font-face\{([^}]+)\}", css)
-        self.assertIn("unicode-range:" + metadata["full_unicode_range"], faces[0])
-        self.assertIn("unicode-range:" + metadata["unicode_range"], faces[1])
+        self.assertEqual(len(faces), 1)
+        self.assertIn("unicode-range:" + metadata["unicode_range"], faces[0])
+        standalone = (assets / metadata["standalone_css"]).read_text()
+        self.assertIn("unicode-range:" + metadata["full_unicode_range"], standalone)
         for extra in (",U+0020", ",U+FFFD", ",U+F100"):
             with self.assertRaisesRegex(AssertionError, "External range"):
                 helper["verify_ranges"](
