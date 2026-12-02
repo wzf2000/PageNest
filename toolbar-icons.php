@@ -39,3 +39,36 @@ function pagenest_toolbar_icons_src($src, $handle)
     return get_template_directory_uri() . $asset . substr($src, $end);
 }
 add_filter('style_loader_src', 'pagenest_toolbar_icons_src', PHP_INT_MAX, 2);
+
+function pagenest_toolbar_icons_font_fallback($tag, $handle, $href, $media)
+{
+    if ($handle !== 'dashicons' || $tag === '') {
+        return $tag;
+    }
+    $manifest = require __DIR__ . '/assets/toolbar-icons/manifest.php';
+    $assets = get_template_directory_uri() . '/assets/toolbar-icons/';
+    if (substr($href, 0, strcspn($href, '?#')) !== $assets . $manifest['css']) {
+        return $tag;
+    }
+    // A page can open a submenu for the first time after a rollback removed this theme's WOFF.
+    $woff = $assets . $manifest['woff'];
+    $ttf = includes_url('fonts/dashicons.ttf');
+    if (preg_match('/[\x00-\x20\x7f"<>\\\\]/', $woff . $ttf)) {
+        return $tag;
+    }
+    $rule =
+        '@font-face{font-family:dashicons;src:url("' .
+        $woff .
+        '") format("woff"),url("' .
+        $ttf .
+        '") format("truetype");font-weight:400;font-style:normal;unicode-range:' .
+        $manifest['full_unicode_range'] .
+        '}';
+    return $tag .
+        '<style id="pagenest-toolbar-font" media="' .
+        esc_attr($media) .
+        '">' .
+        $rule .
+        "</style>\n";
+}
+add_filter('style_loader_tag', 'pagenest_toolbar_icons_font_fallback', PHP_INT_MAX, 4);

@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./keyboard-fixture.cjs');
 const path = require('node:path');
 const fs = require('node:fs');
 const root = path.resolve(__dirname, '..');
@@ -7,6 +7,7 @@ const markup = (language = 'zh') =>
 for (const width of [320, 390]) {
   test(`login keeps credentials, validation and submit ahead of optional accounts at ${width}px`, async ({
     page,
+    fullTab,
   }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.setContent(markup());
@@ -31,13 +32,13 @@ for (const width of [320, 390]) {
     await expect(page.locator('[data-synthetic-captcha]')).toHaveCount(1);
     await expect(page.locator('[name=redirect_to]')).toHaveValue('/account');
     await page.locator('#user_pass').focus();
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(fullTab);
     await expect(page.getByRole('button', { name: 'Validate' })).toBeFocused();
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(fullTab);
     await expect(page.locator('#rememberme')).toBeFocused();
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(fullTab);
     await expect(page.locator('#wp-submit')).toBeFocused();
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(fullTab);
     await expect(page.locator('.pagenest-social-provider').first()).toBeFocused();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,

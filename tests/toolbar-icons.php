@@ -15,6 +15,8 @@ file_put_contents(
             [
                 'core_sha256' => hash('sha256', $native),
                 'css' => 'dashicons-fixture.css',
+                'woff' => 'dashicons-fixture.woff',
+                'full_unicode_range' => 'U+F306',
             ],
             true,
         ) .
@@ -53,9 +55,18 @@ function get_template_directory_uri()
 }
 function add_filter($hook, $callback, $priority, $args)
 {
-    if ($hook !== 'style_loader_src' || $priority !== PHP_INT_MAX || $args !== 2) {
+    $accepted = ['style_loader_src' => 2, 'style_loader_tag' => 4];
+    if (($accepted[$hook] ?? null) !== $args || $priority !== PHP_INT_MAX) {
         throw new RuntimeException('Filter contract changed');
     }
+}
+function includes_url($path)
+{
+    return site_url() . '/wp-includes/' . $path;
+}
+function esc_attr($text)
+{
+    return htmlspecialchars($text, ENT_QUOTES);
 }
 function toolbar_check($condition, $message)
 {
@@ -71,6 +82,31 @@ $target =
 toolbar_check(
     pagenest_toolbar_icons_src($src, 'dashicons') === $target,
     'Native URL and query preserved',
+);
+$link = '<link rel="stylesheet">';
+$tag = pagenest_toolbar_icons_font_fallback($link, 'dashicons', $target, 'screen');
+toolbar_check(
+    str_starts_with($tag, $link) &&
+        str_contains($tag, 'media="screen"') &&
+        str_contains(
+            $tag,
+            get_template_directory_uri() . '/assets/toolbar-icons/dashicons-fixture.woff',
+        ) &&
+        str_contains($tag, includes_url('fonts/dashicons.ttf')) &&
+        str_contains($tag, 'unicode-range:U+F306'),
+    'Extension icons can use the native font across theme and WordPress origins',
+);
+toolbar_check(
+    pagenest_toolbar_icons_font_fallback($link, 'dashicons', $src, 'all') === $link,
+    'Core tag retained',
+);
+toolbar_check(
+    pagenest_toolbar_icons_font_fallback($link, 'other', $target, 'all') === $link,
+    'Other handle retained',
+);
+toolbar_check(
+    pagenest_toolbar_icons_font_fallback('', 'dashicons', $target, 'all') === '',
+    'Suppressed tag retained',
 );
 foreach (['admin', 'logged', 'showing'] as $state) {
     $GLOBALS[$state] = !$GLOBALS[$state];

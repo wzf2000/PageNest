@@ -12,6 +12,7 @@
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('pagenest-nav-open', open);
+    if (open) toggle.focus({ preventScroll: true });
   });
   document.addEventListener('keydown', (e) => {
     if (

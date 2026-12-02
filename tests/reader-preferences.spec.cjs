@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./keyboard-fixture.cjs');
 const storageKey = 'pagenest-reader-preferences-v1';
 const controls = '[data-pagenest-reader-preferences]';
 const article = '.pagenest-reading-grid .pagenest-article';
@@ -162,18 +162,19 @@ for (const width of [1440, 390]) {
 
 test('keyboard controls and responsive placement preserve selection and anchors', async ({
   page,
+  fullTab,
 }) => {
   await page.goto('/article-public.html');
   const summary = page.locator(`${controls} summary`);
   await summary.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator(controls)).toHaveAttribute('open', '');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(fullTab);
   await expect(page.locator('[data-reader-preference="size"][value="default"]')).toBeFocused();
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(fullTab);
   await expect(page.locator(body)).toHaveCSS('font-size', '22px');
   await page.setViewportSize({ width: 390, height: 900 });
   await expect(

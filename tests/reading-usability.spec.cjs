@@ -61,6 +61,15 @@ test('long desktop directory follows the article without taking over manual scro
   await expect
     .poll(() =>
       page.evaluate(() => {
+        const target = [...document.querySelectorAll('.pagenest-article-body h3')].at(-1);
+        const active = document.querySelector('.pagenest-toc a[aria-current]');
+        return active && decodeURIComponent(new URL(active.href).hash.slice(1)) === target.id;
+      }),
+    )
+    .toBe(true);
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
         const rail = document.querySelector('.pagenest-reading-rail').getBoundingClientRect();
         const link = document
           .querySelector('.pagenest-toc a[aria-current]')

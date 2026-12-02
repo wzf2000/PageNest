@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./keyboard-fixture.cjs');
 test.beforeEach(async ({ page }) => {
   await page.route('**/*', (route) => {
     const host = new URL(route.request().url()).hostname;
@@ -39,6 +39,7 @@ test('header keeps original links and native search usable without JavaScript', 
 for (const direction of ['ltr', 'rtl']) {
   test(`two-row header keeps visible and keyboard order aligned without Companion in ${direction}`, async ({
     page,
+    fullTab,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/regions-article.html');
@@ -56,9 +57,9 @@ for (const direction of ['ltr', 'rtl']) {
     ).toBeLessThan(4);
     await expect(header.locator('.pagenest-account-menu')).toHaveCount(0);
     await nav.locator('.pagenest-account-direct').focus();
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(fullTab);
     await expect(search).toBeFocused();
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(fullTab);
     await expect(header.locator('[data-pagenest-cycle-mode]')).toBeFocused();
   });
   test(`appearance cycle preserves three modes and system icon in ${direction}`, async ({
