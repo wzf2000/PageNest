@@ -64,7 +64,7 @@ function add_filter($hook, $callback, $priority, $args)
 }
 function includes_url($path)
 {
-    return ($GLOBALS['fixture_core_font_base'] ?? (site_url() . '/wp-includes/')) . $path;
+    return ($GLOBALS['fixture_core_font_base'] ?? site_url() . '/wp-includes/') . $path;
 }
 function esc_attr($text)
 {
