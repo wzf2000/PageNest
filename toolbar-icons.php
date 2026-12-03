@@ -4,11 +4,16 @@ if (!defined('ABSPATH')) {
     exit();
 }
 
+function pagenest_toolbar_icons_usable_url($url)
+{
+    return is_string($url) && $url !== '' && !preg_match('/[\x00-\x20\x7f"<>\\\\]/', $url);
+}
+
 function pagenest_toolbar_icons_font_sources($manifest)
 {
     $woff = get_template_directory_uri() . '/assets/toolbar-icons/' . $manifest['woff'];
     $ttf = includes_url('fonts/dashicons.ttf');
-    if (!is_string($ttf) || $ttf === '' || preg_match('/[\x00-\x20\x7f"<>\\\\]/', $woff . $ttf)) {
+    if (!pagenest_toolbar_icons_usable_url($woff) || !pagenest_toolbar_icons_usable_url($ttf)) {
         return null;
     }
     return [$woff, $ttf];
@@ -62,18 +67,29 @@ function pagenest_toolbar_icons_font_fallback($tag, $handle, $href, $media)
     if (substr($href, 0, strcspn($href, '?#')) !== $assets . $manifest['css']) {
         return $tag;
     }
-    // A page can open a submenu for the first time after a rollback removed this theme's WOFF.
     $sources = pagenest_toolbar_icons_font_sources($manifest);
     if ($sources === null) {
         return $tag;
     }
     [$woff, $ttf] = $sources;
+    // A retained tab may first open a submenu after rollback removed the theme font.
+    // Only prefer the core WOFF2 whose complete glyph set was checked at build time.
+    $fonts = 'url("' . $woff . '") format("woff"),url("' . $ttf . '") format("truetype")';
+    $file = ABSPATH . WPINC . '/fonts/dashicons.woff2';
+    if (
+        is_file($file) &&
+        is_readable($file) &&
+        hash_file('sha256', $file) === ($manifest['core_woff2_sha256'] ?? null)
+    ) {
+        $woff2 = includes_url('fonts/dashicons.woff2');
+        if (pagenest_toolbar_icons_usable_url($woff2)) {
+            $fonts = 'url("' . $woff2 . '") format("woff2"),' . $fonts;
+        }
+    }
     $rule =
-        '@font-face{font-family:dashicons;src:url("' .
-        $woff .
-        '") format("woff"),url("' .
-        $ttf .
-        '") format("truetype");font-weight:400;font-style:normal;unicode-range:' .
+        '@font-face{font-family:dashicons;src:' .
+        $fonts .
+        ';font-weight:400;font-style:normal;unicode-range:' .
         $manifest['full_unicode_range'] .
         '}';
     return '<style id="pagenest-toolbar-font" media="' .

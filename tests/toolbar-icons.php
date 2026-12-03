@@ -14,6 +14,7 @@ file_put_contents(
         var_export(
             [
                 'core_sha256' => hash('sha256', $native),
+                'core_woff2_sha256' => hash('sha256', 'verified core woff2'),
                 'css' => 'dashicons-fixture.css',
                 'standalone_css' => 'dashicons-standalone.css',
                 'woff' => 'dashicons-fixture.woff',
@@ -64,6 +65,9 @@ function add_filter($hook, $callback, $priority, $args)
 }
 function includes_url($path)
 {
+    if ($path === 'fonts/dashicons.woff2' && isset($GLOBALS['fixture_woff2_url'])) {
+        return $GLOBALS['fixture_woff2_url'];
+    }
     return ($GLOBALS['fixture_core_font_base'] ?? site_url() . '/wp-includes/') . $path;
 }
 function esc_attr($text)
@@ -97,6 +101,27 @@ toolbar_check(
         str_contains($tag, includes_url('fonts/dashicons.ttf')) &&
         str_contains($tag, 'unicode-range:U+F306'),
     'Extension icons can use the native font across theme and WordPress origins',
+);
+toolbar_check(!str_contains($tag, 'woff2'), 'Missing optional core font');
+mkdir($root . '/wp-includes/fonts');
+$core_font = $root . '/wp-includes/fonts/dashicons.woff2';
+file_put_contents($core_font, 'verified core woff2');
+$preferred = 'url("' . includes_url('fonts/dashicons.woff2') . '") format("woff2"),';
+toolbar_check(
+    pagenest_toolbar_icons_font_fallback($link, 'dashicons', $target, 'screen') ===
+        str_replace('src:', 'src:' . $preferred, $tag),
+    'Verified core WOFF2 precedes the theme WOFF and core TTF',
+);
+$fixture_woff2_url = 'https://example.test/unencoded path/dashicons.woff2';
+toolbar_check(
+    pagenest_toolbar_icons_font_fallback($link, 'dashicons', $target, 'screen') === $tag,
+    'An invalid optional URL preserves both fallbacks',
+);
+unset($fixture_woff2_url);
+file_put_contents($core_font, 'other core version');
+toolbar_check(
+    pagenest_toolbar_icons_font_fallback($link, 'dashicons', $target, 'screen') === $tag,
+    'An unknown core font preserves both fallbacks',
 );
 toolbar_check(
     pagenest_toolbar_icons_font_fallback($link, 'dashicons', $src, 'all') === $link,
