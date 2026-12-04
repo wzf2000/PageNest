@@ -1,7 +1,6 @@
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
-const crypto = require('node:crypto');
 const prettier = require('prettier');
 const beautify = require('js-beautify').html;
 const root = path.resolve(__dirname, '..');
@@ -57,51 +56,8 @@ async function format() {
   if (!write && changed.length) throw new Error(`Run npm run format for:\n${changed.join('\n')}`);
   for (const file of python)
     run('python3', ['-m', 'black', '--workers', '1', ...(write ? [] : ['--check']), file]);
-  if (write && fs.existsSync(path.join(root, 'build-assets.py')))
-    run('python3', ['build-assets.py']);
-  if (!fs.existsSync(path.join(root, 'assets/manifest.php'))) {
-    throw new Error('Missing generated asset manifest: run npm run build');
-  }
-  const assets = path.join(root, 'assets');
-  const manifest = JSON.parse(
-    execFileSync(
-      'php',
-      ['-r', 'echo json_encode(include $argv[1]);', path.join(assets, 'manifest.php')],
-      { cwd: root },
-    ),
-  );
-  for (const [key, name] of Object.entries({
-    css: 'layout.css',
-    editorial: 'editorial.css',
-    admin_design: 'admin-design.css',
-    customizer_design: 'customizer-design.css',
-    customizer_design_js: 'customizer-design.js',
-    js: 'navigation.js',
-    overlays_js: 'overlays.js',
-    header_reading_js: 'header-reading.js',
-    header_reading_css: 'header-reading.css',
-    reading_tools_js: 'reading-tools.js',
-    reading_tools_css: 'reading-tools.css',
-    reading: 'reading.js',
-    login: 'login.css',
-    login_js: 'login.js',
-    content: 'content.css',
-    content_js: 'content.js',
-    appearance: 'appearance.css',
-    browsing: 'browsing.css',
-    presentation_css: 'presentation.css',
-    presentation_js: 'presentation.js',
-    reader_preferences_css: 'reader-preferences.css',
-    reader_preferences_js: 'reader-preferences.js',
-    discovery_css: 'discovery.css',
-    discovery_js: 'discovery.js',
-  })) {
-    const content = fs.readFileSync(path.join(assets, name));
-    const hash = crypto.createHash('sha256').update(content).digest('hex').slice(0, 12);
-    const expected = `${path.parse(name).name}-${hash}${path.extname(name)}`;
-    if (manifest[key] !== expected || !content.equals(fs.readFileSync(path.join(assets, expected))))
-      throw new Error(`Rebuild assets: ${name}`);
-  }
+  if (write) run('python3', ['build-assets.py']);
+  run('python3', ['build-assets.py', '--check']);
   console.log(
     `${web.length} web files checked; ${changed.length} ${write ? 'formatted' : 'need formatting'}; generated assets verified.`,
   );

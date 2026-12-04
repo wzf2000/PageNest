@@ -10,7 +10,7 @@
 
 <p align="center"><a href="#开始使用">开始使用</a> · <a href="docs/SHOWCASE.md">效果与设计</a> · <a href="docs/index.md">文档</a> · <a href="docs/USAGE.md">安装指南</a> · <a href="CHANGELOG.md">更新记录</a></p>
 
-> 当前源码版本为 **1.8.7-rc.1**。本版更新见 [更新记录](CHANGELOG.md)。公开发行状态和可下载的版本见仓库 **Releases**。
+> 当前源码版本为 **1.8.7-rc.2**。本版更新见 [更新记录](CHANGELOG.md)。公开发行状态和可下载的版本见仓库 **Releases**。
 
 Companion 提供统一系列目录关系，阅读侧栏显示明确的目录入口；已有章节顶部返回入口时保留其位置。
 

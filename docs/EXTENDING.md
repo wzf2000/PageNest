@@ -82,7 +82,7 @@
 
 视觉迁移格式固定为 `{"format":"pagenest-appearance","version":1,"settings":{}}`。白名单由 `pagenest_product_schema()` 从现有视觉定义派生，包含配色、background/text/accent、六项数值、全站明暗与既有文章／专题／工具布局，以及全局列表样式和下述列表展示枚举。导入先完整校验，再单次更新当前 stylesheet 的 theme mods option；保留所有未知既有 theme mods，不运行重置或迁移。纯 JSON 校验和写入函数只用于已鉴权后台处理器，不是公开 API；扩展不得跳过权限与 nonce 检查。
 
-资源诊断仅检查包内固定清单键，不接受请求提供的路径；要求哈希文件存在、文件名哈希匹配并与相应资源源文件一致。失败显示诊断状态，不自动修改资源。Companion 接口只通过 `function_exists()` 探测，不读取其私有配置。
+资源诊断按 `assets/integrity.php` 逐项核对源文件和发布文件的完整摘要，并检查 `assets/manifest.php` 中的文件名。修改源文件后运行 `npm run build` 同步两份清单。失败显示诊断状态，不自动修改资源。Companion 接口只通过 `function_exists()` 探测，不读取其私有配置。
 
 主题翻译放在 `languages/`，PHP 与脚本均使用 WordPress 翻译机制；新增界面文案使用 `pagenest` 文本域并在输出处转义。不要翻译持久设置键、API 路径、事件名称或内容锚点。
 

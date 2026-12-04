@@ -191,60 +191,50 @@ add_action('admin_post_pagenest_appearance_import', static function () {
 
 function pagenest_product_diagnostics($root = null)
 {
-    $root = $root ?? __DIR__;
-    $assets = [];
-    $sources = [
-        'css' => 'layout.css',
-        'editorial' => 'editorial.css',
-        'admin_design' => 'admin-design.css',
-        'customizer_design' => 'customizer-design.css',
-        'customizer_design_js' => 'customizer-design.js',
-        'js' => 'navigation.js',
-        'reading' => 'reading.js',
-        'login' => 'login.css',
-        'login_js' => 'login.js',
-        'content' => 'content.css',
-        'content_js' => 'content.js',
-        'appearance' => 'appearance.css',
-        'browsing' => 'browsing.css',
-        'reader_preferences_css' => 'reader-preferences.css',
-        'reader_preferences_js' => 'reader-preferences.js',
-        'discovery_css' => 'discovery.css',
-        'discovery_js' => 'discovery.js',
-    ];
+    $directory = ($root ?? __DIR__) . '/assets/';
+    $manifest = [];
+    $integrity = [];
     try {
-        $manifest = is_readable($root . '/assets/manifest.php')
-            ? require $root . '/assets/manifest.php'
-            : [];
+        if (is_readable($directory . 'integrity.php')) {
+            $integrity = require $directory . 'integrity.php';
+        }
+        if (is_readable($directory . 'manifest.php')) {
+            $manifest = require $directory . 'manifest.php';
+        }
     } catch (Throwable $error) {
         $manifest = [];
     }
-    foreach ($sources as $key => $source) {
-        $name = is_array($manifest) ? $manifest[$key] ?? '' : '';
-        $stem = pathinfo($source, PATHINFO_FILENAME);
-        $extension = pathinfo($source, PATHINFO_EXTENSION);
-        $valid =
-            is_string($name) &&
-            preg_match(
-                '/^' . preg_quote($stem, '/') . '-([a-f0-9]{12})\.' . $extension . '$/D',
-                $name,
-                $matches,
-            );
-        $exists =
-            $valid && is_file($root . '/assets/' . $name) && !is_link($root . '/assets/' . $name);
-        $assetHash =
-            $exists && is_readable($root . '/assets/' . $name)
-                ? @hash_file('sha256', $root . '/assets/' . $name)
-                : false;
-        $sourceHash =
-            is_readable($root . '/assets/' . $source) && !is_link($root . '/assets/' . $source)
-                ? @hash_file('sha256', $root . '/assets/' . $source)
-                : false;
+    if (!is_array($integrity) || !$integrity) {
+        return ['integrity' => false];
+    }
+    if (!is_array($manifest)) {
+        $manifest = [];
+    }
+    $assets = array_fill_keys(array_keys($manifest), false);
+    foreach ($integrity as $key => $entry) {
+        $assets[$key] = false;
+        if (!is_array($entry)) {
+            continue;
+        }
+        [$source, $sourceHash, $assetHash] = $entry + [null, null, null];
+        if (
+            !is_string($source) ||
+            !preg_match('/^([a-z0-9-]+)\.(css|js)$/D', $source, $parts) ||
+            !is_string($assetHash) ||
+            !preg_match('/^[a-f0-9]{64}$/D', $assetHash)
+        ) {
+            continue;
+        }
+        $name = $parts[1] . '-' . substr($assetHash, 0, 12) . '.' . $parts[2];
         $assets[$key] =
-            $assetHash &&
-            $sourceHash &&
-            $assetHash === $sourceHash &&
-            substr($assetHash, 0, 12) === $matches[1];
+            ($manifest[$key] ?? null) === $name &&
+            is_string($sourceHash) &&
+            is_file($directory . $source) &&
+            !is_link($directory . $source) &&
+            @hash_file('sha256', $directory . $source) === $sourceHash &&
+            is_file($directory . $name) &&
+            !is_link($directory . $name) &&
+            @hash_file('sha256', $directory . $name) === $assetHash;
     }
     return $assets;
 }

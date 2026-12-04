@@ -365,6 +365,21 @@ pagenest_product_patterns();
 product_check(!in_array(false, pagenest_product_diagnostics(), true), 'manifest hashes valid');
 $temp = sys_get_temp_dir() . '/pagenest-product-' . getmypid();
 mkdir($temp . '/assets', 0700, true);
+$real = __DIR__ . '/../assets/';
+$files = require $real . 'manifest.php';
+copy($real . 'manifest.php', $temp . '/assets/manifest.php');
+copy($real . 'layout.css', $temp . '/assets/layout.css');
+$published = $temp . '/assets/' . $files['css'];
+copy($real . $files['css'], $published);
+product_check(pagenest_product_diagnostics($temp)['integrity'] === false, 'missing checksums');
+copy($real . 'integrity.php', $temp . '/assets/integrity.php');
+product_check(pagenest_product_diagnostics($temp)['css'], 'compact stylesheet verified');
+file_put_contents($temp . '/assets/layout.css', 'edited');
+product_check(!pagenest_product_diagnostics($temp)['css'], 'edited source rejected');
+copy($real . 'layout.css', $temp . '/assets/layout.css');
+file_put_contents($published, 'edited');
+product_check(!pagenest_product_diagnostics($temp)['css'], 'edited output rejected');
+unlink($published);
 file_put_contents(
     $temp . '/assets/manifest.php',
     '<?php return ["css"=>"layout-000000000000.css","js"=>"../../private.js"];',
@@ -392,6 +407,7 @@ unlink($temp . '/assets/layout-' . $staleHash . '.css');
 unlink($temp . '/assets/layout.css');
 unlink($temp . '/assets/layout-000000000000.css');
 unlink($temp . '/assets/manifest.php');
+unlink($temp . '/assets/integrity.php');
 rmdir($temp . '/assets');
 rmdir($temp);
 ob_start();

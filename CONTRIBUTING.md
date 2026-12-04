@@ -22,7 +22,7 @@ npm run package:check
 
 PHP 使用 4 空格和 PER-CS 式括号规则，JS/CSS/JSON/YAML 使用 2 空格，目标 100 列。仓库中的 Markdown 文档由格式命令补齐中英文/数字间空格，同时保留代码块、行内代码和链接地址。
 
-修改 `assets/` 中的原始 CSS/JS 后运行 `npm run build`；格式命令也会构建。生成文件名含内容哈希，不要手工修改生成副本。部署时先上传新资源，最后更新 `assets/manifest.php`；旧哈希文件可能仍被缓存页面引用。
+修改 `assets/` 中的原始 CSS/JS 后运行 `npm run build`。格式命令也会构建。新增入口时在 `build-assets.py` 的资源清单中登记一次。构建会压缩 CSS 空白，按输出内容生成文件名。用 `python3 build-assets.py --check` 核对生成文件和清单。部署时先上传新资源，最后更新 `assets/manifest.php`。旧页面可能仍会引用旧文件。
 
 ## 测试边界
 
