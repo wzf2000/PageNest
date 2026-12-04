@@ -65,6 +65,13 @@ body.pagenest-site {
 .admin-bar .pagenest-header {
   top: 32px;
 }
+/* Leave room for the text and both paging controls on short landscape screens. */
+@media (orientation: landscape) and (max-height: 500px) {
+  body:has(.pn-novel[data-novel-mounted] [data-reader]:not([hidden])) .pagenest-header {
+    position: relative;
+    top: auto;
+  }
+}
 .pagenest-nav-inner {
   max-width: var(--pagenest-container, 1240px);
   margin: auto;
