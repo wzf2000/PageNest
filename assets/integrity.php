@@ -77,8 +77,8 @@ return [
     ],
     'header_reading_js' => [
         'header-reading.js',
-        'd7a6e15cf8ea9e2807a701c91cf94ee452cd83dbeae59afd6e6dca12120bec01',
-        'd7a6e15cf8ea9e2807a701c91cf94ee452cd83dbeae59afd6e6dca12120bec01',
+        'd94e04be3db4859f632c6578a89b73ead65ce35e295236135fc3630e2848c758',
+        'd94e04be3db4859f632c6578a89b73ead65ce35e295236135fc3630e2848c758',
     ],
     'header_reading_css' => [
         'header-reading.css',

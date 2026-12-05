@@ -153,7 +153,10 @@
       { passive: true },
     );
   };
-  if (document.readyState === 'loading')
+  // At the theme footer the article and the usual wp_body_open toolbar are ready.
+  // A late toolbar supplied by wp_footer still needs the original document wait.
+  const ready = document.querySelector('.pagenest-footer') && document.getElementById('wpadminbar');
+  if (!ready && document.readyState === 'loading')
     document.addEventListener('DOMContentLoaded', initialize, { once: true });
   else initialize();
 })();

@@ -101,12 +101,14 @@ add_filter('wp_preload_resources', static function ($resources) {
     }
     return $resources;
 });
-// Initialize dropdowns and image fallbacks before large footer payloads can stall.
+// Keep header controls usable if a later footer payload is interrupted.
 add_action(
     'wp_footer',
     static function () {
-        if (wp_script_is('pagenest', 'enqueued') && !wp_script_is('pagenest', 'done')) {
-            wp_scripts()->do_items(['pagenest']);
+        foreach (['pagenest', 'pagenest-presentation', 'pagenest-header-reading'] as $handle) {
+            if (wp_script_is($handle, 'enqueued') && !wp_script_is($handle, 'done')) {
+                wp_scripts()->do_items([$handle]);
+            }
         }
     },
     2,
