@@ -81,6 +81,27 @@ add_action('wp_enqueue_scripts', static function () {
         );
     }
 });
+// Fetch navigation while the page arrives. Only hint the theme's unversioned script URL.
+add_filter('wp_preload_resources', static function ($resources) {
+    $script = wp_scripts()->registered['pagenest'] ?? null;
+    if ($script?->src && $script->ver === null && wp_script_is('pagenest', 'enqueued')) {
+        $resources[] = [
+            'href' => apply_filters('script_loader_src', $script->src, 'pagenest'),
+            'as' => 'script',
+        ];
+    }
+    return $resources;
+});
+// Bind the menu before large footer payloads can stall or truncate the document.
+add_action(
+    'wp_footer',
+    static function () {
+        if (wp_script_is('pagenest', 'enqueued') && !wp_script_is('pagenest', 'done')) {
+            wp_scripts()->do_items(['pagenest']);
+        }
+    },
+    2,
+);
 // Prevent logged-in variants being reused as an anonymous page.
 add_action('template_redirect', static function () {
     if (is_user_logged_in()) {
