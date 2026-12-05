@@ -26,6 +26,44 @@ test('late tool layout keeps the active field, selection and open dialog connect
   await expect(tool.locator('.pagenest-tool-guide p')).toHaveText('Guide');
 });
 
+test('MarkBridge tools stay connected while the guide keeps its markup and handlers', async ({
+  page,
+}) => {
+  await page.goto('/editorial-article.html');
+  const script = await page.locator('script[src*="/content-"]').getAttribute('src');
+  const body = page.locator('.pagenest-article-body');
+  await body.evaluate((article) => {
+    article.closest('article').classList.add('pagenest-tool-page');
+    article.innerHTML = `<p>Start</p><div class="mbb-document tex2jax_ignore" data-mbb-content-view>
+      <button>Guide</button><div class="pagenest-tool-host" id="one"><dialog><input value="chapter"></dialog></div>
+      <style id="inline"></style><div class="pagenest-tool-host" id="two"></div><p>End</p>
+    </div><div class="pagenest-tool-host" id="three"></div>`;
+    const button = article.querySelector('button');
+    button.addEventListener('click', () => {
+      button.textContent = 'Read';
+    });
+    article.querySelector('dialog').showModal();
+    article.querySelector('input').setSelectionRange(1, 4);
+  });
+  await page.addScriptTag({ url: script });
+  await expect(body.locator('dialog:modal')).toBeVisible();
+  await expect(body.locator('input')).toBeFocused();
+  await page.keyboard.type('X');
+  await expect(body.locator('input')).toHaveValue('cXter');
+  await page.keyboard.press('Escape');
+  expect(
+    await body.locator('.pagenest-tool-host').evaluateAll((nodes) => nodes.map((node) => node.id)),
+  ).toEqual(['one', 'two', 'three']);
+  await expect(body.locator('[data-mbb-content-view] .pagenest-tool-host')).toHaveCount(0);
+  await expect(body.locator(':scope > #inline')).toHaveCount(1);
+  const guide = body.locator('details.pagenest-tool-guide');
+  await guide.locator('summary').click();
+  await expect(guide.locator('p')).toHaveText(['Start', 'End']);
+  const button = guide.locator('.mbb-document.tex2jax_ignore[data-mbb-content-view] button');
+  await button.click();
+  await expect(button).toHaveText('Read');
+});
+
 test('mixed tool roots keep their order, resources and an outside search focus', async ({
   page,
 }) => {

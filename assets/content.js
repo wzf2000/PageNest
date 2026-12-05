@@ -39,12 +39,35 @@
 document.querySelectorAll('.pagenest-tool-page .pagenest-article-body').forEach((body) => {
   const hosts = [...body.querySelectorAll('.pagenest-tool-host')];
   if (!hosts.length) return;
+  const isResource = (node) => ['LINK', 'STYLE', 'SCRIPT'].includes(node.nodeName);
+  // WebKit can close a live dialog even when moving its host just one level.
+  // Leave MarkBridge's tool container in place and move the article markup instead.
+  const containers = new Set();
+  for (const wrapper of body.querySelectorAll(':scope > div.mbb-document[data-mbb-content-view]')) {
+    const tools = [...wrapper.querySelectorAll('.pagenest-tool-host')];
+    if (!tools.length || tools.some((tool) => tool.parentNode !== wrapper)) continue;
+    const guide = document.createElement('div');
+    guide.className = wrapper.className;
+    guide.dataset.mbbContentView = wrapper.dataset.mbbContentView;
+    wrapper.classList.remove('mbb-document', 'tex2jax_ignore');
+    delete wrapper.dataset.mbbContentView;
+    wrapper.before(guide);
+    for (const node of [...wrapper.childNodes]) {
+      if (tools.includes(node)) continue;
+      if (isResource(node)) wrapper.before(node);
+      else guide.append(node);
+    }
+    containers.add(wrapper);
+  }
+  const roots = [
+    ...new Set(hosts.map((host) => (containers.has(host.parentNode) ? host.parentNode : host))),
+  ];
   // Older pages can wrap a shortcode in other markup. Lift only those hosts,
   // working backwards so the following host is already a direct child.
-  for (let i = hosts.length - 1; i >= 0; i--) {
-    const host = hosts[i];
+  for (let i = roots.length - 1; i >= 0; i--) {
+    const host = roots[i];
     if (host.parentNode === body) continue;
-    const next = hosts[i + 1] || null;
+    const next = roots[i + 1] || null;
     if (body.moveBefore) body.moveBefore(host, next);
     else body.insertBefore(host, next);
   }
@@ -55,10 +78,9 @@ document.querySelectorAll('.pagenest-tool-page .pagenest-article-body').forEach(
   summary.textContent = '使用说明与规则';
   details.append(summary);
   [...body.childNodes].forEach((node) => {
-    if (hosts.includes(node)) return;
+    if (roots.includes(node)) return;
     // Shortcode resources belong to the tool, even when there is no guide text.
-    if (node.nodeType === Node.ELEMENT_NODE && ['LINK', 'STYLE', 'SCRIPT'].includes(node.tagName))
-      resources.append(node);
+    if (isResource(node)) resources.append(node);
     else details.append(node);
   });
   body.append(resources);
