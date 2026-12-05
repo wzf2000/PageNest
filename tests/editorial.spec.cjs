@@ -2,6 +2,56 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
 const previews = path.resolve(__dirname, '../.runtime/previews');
+
+test('late tool layout keeps the active field, selection and open dialog connected', async ({
+  page,
+}) => {
+  await page.goto('/editorial-article.html');
+  const script = await page.locator('script[src*="/content-"]').getAttribute('src');
+  await page.locator('.pagenest-article-body').evaluate((body) => {
+    body.closest('article').classList.add('pagenest-tool-page');
+    body.innerHTML = `<p>Guide</p><div class="pagenest-tool-host">
+      <section data-tool-layout="studio"><dialog><input value="chapter"></dialog></section>
+    </div>`;
+    body.querySelector('dialog').showModal();
+    body.querySelector('input').setSelectionRange(1, 4);
+  });
+  await page.addScriptTag({ url: script });
+  const tool = page.locator('.pagenest-tool-body');
+  await expect(tool.locator('dialog:modal')).toBeVisible();
+  const field = tool.locator('input');
+  await expect(field).toBeFocused();
+  await page.keyboard.type('X');
+  await expect(field).toHaveValue('cXter');
+  await expect(tool.locator('.pagenest-tool-guide p')).toHaveText('Guide');
+});
+
+test('mixed tool roots keep their order, resources and an outside search focus', async ({
+  page,
+}) => {
+  await page.goto('/editorial-article.html');
+  const script = await page.locator('script[src*="/content-"]').getAttribute('src');
+  const body = page.locator('.pagenest-article-body');
+  await body.evaluate((article) => {
+    article.closest('article').classList.add('pagenest-tool-page');
+    article.innerHTML = `<section>First<div class="pagenest-tool-host" id="one"></div></section>
+      <style id="style"></style><div class="pagenest-tool-host" id="two"></div>
+      <div>Last<div class="pagenest-tool-host" id="three"></div></div><script id="script"></script>`;
+    const search = document.createElement('input');
+    search.type = 'search';
+    search.id = 'outside-search';
+    article.before(search);
+    search.focus();
+  });
+  await page.addScriptTag({ url: script });
+  await expect(page.locator('#outside-search')).toBeFocused();
+  expect(
+    await body.evaluate((el) => [...el.children].map((child) => child.id || child.tagName)),
+  ).toEqual(['one', 'two', 'three', 'style', 'script', 'DETAILS']);
+  await expect(body.locator('details section')).toHaveText('First');
+  await expect(body.locator('details div')).toHaveText('Last');
+});
+
 for (const width of [320, 390, 768, 1280, 1440]) {
   test(`editorial templates preserve responsive reading at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });

@@ -23,5 +23,5 @@ return [
     'login' => 'login-ae27a72b7d22.css',
     'login_js' => 'login-50c1325cbbb6.js',
     'content' => 'content-2caa78964fc5.css',
-    'content_js' => 'content-b938eaa694aa.js',
+    'content_js' => 'content-26b58a8df3f9.js',
 ];

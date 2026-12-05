@@ -117,7 +117,7 @@ return [
     ],
     'content_js' => [
         'content.js',
-        'b938eaa694aa56c1b3378d060c7488e1d69572ad6f8975fa3d4607a5052da596',
-        'b938eaa694aa56c1b3378d060c7488e1d69572ad6f8975fa3d4607a5052da596',
+        '26b58a8df3f9fa720ab843a523f94120e75f5e8048030506fdc33639db7d9d31',
+        '26b58a8df3f9fa720ab843a523f94120e75f5e8048030506fdc33639db7d9d31',
     ],
 ];

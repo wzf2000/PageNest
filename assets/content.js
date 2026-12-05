@@ -35,24 +35,33 @@
     new MutationObserver(wrap).observe(document.body, { childList: true, subtree: true });
 })();
 
-// Move trusted host roots, preserving the existing nodes and their listeners.
+// Keep mounted tools connected so late layout cannot drop focus or close dialogs.
 document.querySelectorAll('.pagenest-tool-page .pagenest-article-body').forEach((body) => {
   const hosts = [...body.querySelectorAll('.pagenest-tool-host')];
   if (!hosts.length) return;
-  const fragment = document.createDocumentFragment();
-  hosts.forEach((host) => fragment.append(host));
+  // Older pages can wrap a shortcode in other markup. Lift only those hosts,
+  // working backwards so the following host is already a direct child.
+  for (let i = hosts.length - 1; i >= 0; i--) {
+    const host = hosts[i];
+    if (host.parentNode === body) continue;
+    const next = hosts[i + 1] || null;
+    if (body.moveBefore) body.moveBefore(host, next);
+    else body.insertBefore(host, next);
+  }
+  const resources = document.createDocumentFragment();
   const details = document.createElement('details');
   details.className = 'pagenest-tool-guide';
   const summary = document.createElement('summary');
   summary.textContent = '使用说明与规则';
   details.append(summary);
   [...body.childNodes].forEach((node) => {
+    if (hosts.includes(node)) return;
     // Shortcode resources belong to the tool, even when there is no guide text.
     if (node.nodeType === Node.ELEMENT_NODE && ['LINK', 'STYLE', 'SCRIPT'].includes(node.tagName))
-      fragment.append(node);
+      resources.append(node);
     else details.append(node);
   });
-  body.append(fragment);
+  body.append(resources);
   if (
     details.textContent.replace(summary.textContent, '').trim() ||
     details.querySelector('img,video,iframe')
