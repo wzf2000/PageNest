@@ -544,8 +544,13 @@ function wp_json_encode($value)
 {
     return json_encode($value);
 }
+function wp_print_inline_script_tag($script, $attributes)
+{
+    echo '<script id="' . esc_attr($attributes['id']) . '">' . $script . '</script>';
+}
 function wp_head()
 {
+    pagenest_initialize_navigation();
     pagenest_initialize_color_scheme();
     $manifest = require THEME . '/assets/manifest.php';
     foreach (

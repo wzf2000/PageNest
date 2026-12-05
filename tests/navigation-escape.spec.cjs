@@ -1,5 +1,39 @@
 const { test, expect } = require('@playwright/test');
 
+test('the menu works before its external script arrives and stays open when it loads', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let release;
+  let waiting = false;
+  const gate = new Promise((resolve) => {
+    release = resolve;
+  });
+  await page.route(/\/navigation-[a-f0-9]+\.js$/, async (route) => {
+    waiting = true;
+    await gate;
+    await route.continue();
+  });
+  const button = page.locator('.pagenest-menu-toggle');
+  const link = page.locator('#pagenest-nav a').first();
+  try {
+    await page.goto('/editorial-article.html', { waitUntil: 'commit' });
+    await expect.poll(() => waiting).toBe(true);
+    await button.click();
+    await expect(link).toBeVisible();
+    await link.focus();
+  } finally {
+    release();
+  }
+  await page.waitForLoadState('load');
+  await expect(link).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(button).toBeFocused();
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await button.click();
+  await expect(link).toBeVisible();
+});
+
 async function setup(page, width) {
   await page.setViewportSize({ width, height: 900 });
   await page.goto('/editorial-article.html');

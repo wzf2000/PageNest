@@ -212,7 +212,7 @@ msgstr ""
 msgid "Article width"
 msgstr ""
 
-#: discovery.php:8 header.php:52
+#: discovery.php:8 header.php:51
 msgid "Articles"
 msgstr ""
 
@@ -718,7 +718,7 @@ msgstr ""
 msgid "Hide sidebar"
 msgstr ""
 
-#: header.php:49
+#: header.php:48
 msgid "Home"
 msgstr ""
 
@@ -858,7 +858,7 @@ msgstr ""
 msgid "Local read-only diagnostics"
 msgstr ""
 
-#: header.php:61
+#: header.php:60
 msgid "Log in"
 msgstr ""
 
@@ -886,7 +886,7 @@ msgstr ""
 msgid "Maximum site width (px)"
 msgstr ""
 
-#: header.php:36
+#: header.php:35
 msgid "Menu"
 msgstr ""
 
@@ -906,11 +906,11 @@ msgstr ""
 msgid "More filters"
 msgstr ""
 
-#: header.php:60
+#: header.php:59
 msgid "My account"
 msgstr ""
 
-#: header.php:73 reading-tools.php:35
+#: header.php:72 reading-tools.php:35
 msgid "My space"
 msgstr ""
 
@@ -1046,7 +1046,7 @@ msgstr ""
 msgid "Previous page"
 msgstr ""
 
-#: header.php:40
+#: header.php:39
 msgid "Primary navigation"
 msgstr ""
 
@@ -1159,7 +1159,7 @@ msgstr ""
 msgid "Room for your next idea"
 msgstr ""
 
-#: header.php:90 header.php:95 searchform.php:25
+#: header.php:89 header.php:94 searchform.php:25
 msgid "Search"
 msgstr ""
 
@@ -1289,7 +1289,7 @@ msgstr ""
 msgid "Site tools"
 msgstr ""
 
-#: header.php:13
+#: header.php:12
 msgid "Skip to main content"
 msgstr ""
 

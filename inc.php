@@ -213,3 +213,53 @@ function pagenest_ui_icon(string $name): string
         ($paths[$name] ?? '') .
         '</svg>';
 }
+
+// Install the menu controls before switching from the always-visible links to the toggle.
+// Delegation also covers headers supplied by a child theme after wp_head has run.
+function pagenest_initialize_navigation(): void
+{
+    $script = <<<'JS'
+    (() => {
+      function setOpen(nav, button, open) {
+        if (!open) nav.querySelectorAll('details[open]').forEach((item) => (item.open = false));
+        nav.classList.toggle('pagenest-nav-open', open);
+        button.setAttribute('aria-expanded', String(open));
+      }
+      document.addEventListener('click', (event) => {
+        const nav = document.getElementById('pagenest-nav');
+        const button = document.querySelector('.pagenest-menu-toggle');
+        if (!nav || !button) return;
+        if (button.contains(event.target)) {
+          const open = button.getAttribute('aria-expanded') !== 'true';
+          setOpen(nav, button, open);
+          if (open) button.focus({ preventScroll: true });
+        } else if (!nav.contains(event.target) &&
+                   (button.getAttribute('aria-expanded') === 'true' || nav.querySelector('details[open]'))) {
+          setOpen(nav, button, false);
+        }
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
+            !(event.target instanceof Element) ||
+            event.target.closest('dialog, [role="dialog"], [aria-modal="true"]')) return;
+        const nav = document.getElementById('pagenest-nav');
+        const button = document.querySelector('.pagenest-menu-toggle');
+        if (!nav || !button || (!nav.contains(event.target) && !button.contains(event.target))) return;
+        if (button.getAttribute('aria-expanded') === 'true' && button.getClientRects().length) {
+          event.preventDefault();
+          setOpen(nav, button, false);
+          button.focus();
+          return;
+        }
+        const dropdown = event.target.closest('.pagenest-dropdown[open]');
+        if (dropdown && nav.contains(dropdown)) {
+          event.preventDefault();
+          dropdown.open = false;
+          dropdown.querySelector('summary')?.focus();
+        }
+      });
+      document.documentElement.classList.replace('no-js', 'js');
+    })();
+    JS;
+    wp_print_inline_script_tag($script, ['id' => 'pagenest-menu-controls']);
+}

@@ -13,7 +13,7 @@ return [
     'reader_preferences_js' => 'reader-preferences-74f7639754e2.js',
     'discovery_css' => 'discovery-f2ecf8c4f2a9.css',
     'discovery_js' => 'discovery-eb61a70a820e.js',
-    'js' => 'navigation-45537f68333e.js',
+    'js' => 'navigation-ad8ca1cb7116.js',
     'overlays_js' => 'overlays-d6ec1080b976.js',
     'header_reading_js' => 'header-reading-d7a6e15cf8ea.js',
     'header_reading_css' => 'header-reading-326ca4134c23.css',

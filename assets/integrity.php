@@ -67,8 +67,8 @@ return [
     ],
     'js' => [
         'navigation.js',
-        '45537f68333e887f3d8ad1a4fa7f4b2f075cefb5c74f47092aa2565501c59fdc',
-        '45537f68333e887f3d8ad1a4fa7f4b2f075cefb5c74f47092aa2565501c59fdc',
+        'ad8ca1cb7116bcd4e8d66bb9e7e4b5f77eb6226ee4624dd553c18cee9fa0dcb0',
+        'ad8ca1cb7116bcd4e8d66bb9e7e4b5f77eb6226ee4624dd553c18cee9fa0dcb0',
     ],
     'overlays_js' => [
         'overlays.js',

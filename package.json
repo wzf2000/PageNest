@@ -24,6 +24,6 @@
     "prettier": "3.9.6",
     "@playwright/test": "1.55.1"
   },
-  "version": "1.8.7-rc.3",
+  "version": "1.8.7-rc.4",
   "license": "GPL-2.0-or-later"
 }

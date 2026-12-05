@@ -81,6 +81,15 @@ add_action('wp_enqueue_scripts', static function () {
         );
     }
 });
+add_action(
+    'wp_head',
+    static function () {
+        if (wp_script_is('pagenest', 'enqueued')) {
+            pagenest_initialize_navigation();
+        }
+    },
+    2,
+);
 // Fetch navigation while the page arrives. Only hint the theme's unversioned script URL.
 add_filter('wp_preload_resources', static function ($resources) {
     $script = wp_scripts()->registered['pagenest'] ?? null;
@@ -92,7 +101,7 @@ add_filter('wp_preload_resources', static function ($resources) {
     }
     return $resources;
 });
-// Bind the menu before large footer payloads can stall or truncate the document.
+// Initialize dropdowns and image fallbacks before large footer payloads can stall.
 add_action(
     'wp_footer',
     static function () {
