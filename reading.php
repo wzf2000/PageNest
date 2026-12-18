@@ -154,6 +154,30 @@ function pagenest_archives()
         'order' => 'DESC',
         'suppress_filters' => false,
     ]);
+    // post_date is local to the site. Keep fragment IDs independent of the display locale.
+    // Record section starts only, retaining the exact order returned by post filters.
+    $sections = [];
+    $years = [];
+    $previous = null;
+    $month_count = 0;
+    foreach ($posts as $index => $p) {
+        $key = substr($p->post_date ?? get_the_date('Y-m-d', $p), 0, 7);
+        if ($key === $previous) {
+            continue;
+        }
+        $previous = $key;
+        $year = substr($key, 0, 4);
+        $sections[$index] = [
+            'label' => get_the_date(__('F Y', 'pagenest'), $p),
+            'id' => '',
+        ];
+        if (!preg_match('/^[0-9]{4}-(0[1-9]|1[0-2])$/D', $key) || isset($years[$year][$key])) {
+            continue;
+        }
+        $sections[$index]['id'] = 'pagenest-archive-' . $key;
+        $years[$year][$key] = $index;
+        $month_count++;
+    }
     echo '<p>' .
         esc_html(
             sprintf(
@@ -166,7 +190,30 @@ function pagenest_archives()
                 number_format_i18n(count($posts)),
             ),
         ) .
-        '</p><div class="pagenest-archive-tags">';
+        '</p>';
+    if ($month_count >= 6) {
+        echo '<details class="pagenest-archive-jump"><summary id="pagenest-archive-index">' .
+            esc_html__('Jump to month', 'pagenest') .
+            '</summary><nav aria-labelledby="pagenest-archive-index">';
+        foreach ($years as $year => $months) {
+            echo '<div class="pagenest-archive-year"><strong>' . esc_html($year) . '</strong><div>';
+            foreach ($months as $index) {
+                $section = $sections[$index];
+                // Translators: PHP date format for a short month label, within a year group.
+                $label = get_the_date(__('M', 'pagenest'), $posts[$index]);
+                echo '<a href="#' .
+                    esc_attr($section['id']) .
+                    '" aria-label="' .
+                    esc_attr($section['label']) .
+                    '">' .
+                    esc_html($label) .
+                    '</a>';
+            }
+            echo '</div></div>';
+        }
+        echo '</nav></details>';
+    }
+    echo '<div class="pagenest-archive-tags">';
     wp_tag_cloud([
         'number' => 18,
         'orderby' => 'count',
@@ -176,15 +223,19 @@ function pagenest_archives()
         'unit' => 'px',
     ]);
     echo '</div>';
-    $month = '';
-    foreach ($posts as $p) {
-        $m = get_the_date(__('F Y', 'pagenest'), $p);
-        if ($m !== $month) {
-            if ($month) {
+    $started = false;
+    foreach ($posts as $index => $p) {
+        if (isset($sections[$index])) {
+            if ($started) {
                 echo '</ul></section>';
             }
-            echo '<section class="pagenest-archive-month"><h2>' . esc_html($m) . '</h2><ul>';
-            $month = $m;
+            $section = $sections[$index];
+            echo '<section class="pagenest-archive-month"><h2';
+            if ($section['id'] !== '') {
+                echo ' id="' . esc_attr($section['id']) . '" tabindex="-1"';
+            }
+            echo '>' . esc_html($section['label']) . '</h2><ul>';
+            $started = true;
         }
         echo '<li><time datetime="' .
             esc_attr(get_the_date('Y-m-d', $p)) .
@@ -196,7 +247,7 @@ function pagenest_archives()
             esc_html($p->post_title) .
             '</a></li>';
     }
-    if ($month) {
+    if ($started) {
         echo '</ul></section>';
     }
 }

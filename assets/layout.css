@@ -730,7 +730,13 @@ body.pagenest-site {
   gap: 8px;
   margin: 30px 0;
 }
-.pagenest-pagination .page-numbers {
+.pagenest-pagination .page-numbers,
+:where(
+    .page.pagenest-context-topic:not(.home)
+      .pagenest-page:not(.pagenest-tool-page, :has(.pagenest-content-resources))
+  )
+  .pagenest-pagination
+  > .post-page-numbers {
   display: inline-flex;
   min-width: 40px;
   min-height: 40px;
@@ -787,7 +793,7 @@ body.pagenest-site {
   gap: 16px 24px;
   flex-wrap: wrap;
   align-items: center;
-  margin-top: 26px;
+  margin-top: 18px;
   font-size: calc(14px * var(--pagenest-font-scale, 1));
 }
 .pagenest-button {
@@ -807,7 +813,7 @@ body.pagenest-site {
 }
 .pagenest-home-section {
   margin: 0 0 54px;
-  scroll-margin-top: 100px;
+  scroll-margin-top: var(--pagenest-anchor-top, 100px);
 }
 .pagenest-section-heading {
   display: flex;
@@ -828,7 +834,7 @@ body.pagenest-site {
 }
 .pagenest-topic-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .pagenest-topic-grid > a {
@@ -1458,6 +1464,119 @@ body.pagenest-site {
 .pagenest-page .pagenest-article-body {
   padding-top: 10px;
 }
+
+/* Jump directly to the requested section, even in a long standalone page. */
+html:has(
+    > .page.pagenest-context-topic:not(.home)
+      .pagenest-page:not(.pagenest-tool-page)
+      > .pagenest-article-body
+      :target
+  ):not(:has(.pagenest-content-resources)) {
+  scroll-behavior: auto;
+}
+
+/* Without scripts the full menu can be taller than the archive's anchor offset. */
+@media (max-width: 767px) {
+  .no-js
+    .page.pagenest-context-topic:not(.home):has(
+      .pagenest-page:not(.pagenest-tool-page) .pagenest-archive-jump
+    ):not(:has(.pagenest-content-resources))
+    > .pagenest-header {
+    position: static;
+  }
+}
+
+/* A tool directory can also use the topic layout. */
+.page.pagenest-context-topic:not(.home)
+  .pagenest-page:not(.pagenest-tool-page, :has(.pagenest-content-resources)) {
+  & > .pagenest-article-header .pagenest-entry-labels a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  & > .pagenest-article-header h1 {
+    margin-block: 4px 0;
+  }
+  @media (max-width: 767px) {
+    & > .pagenest-article-header h1 {
+      font-size: calc(28px * var(--pagenest-font-scale, 1));
+      text-wrap: balance;
+    }
+  }
+  & > .pagenest-article-body [id] {
+    scroll-margin-top: var(--pagenest-anchor-top, 100px);
+  }
+  & .pagenest-archive-jump {
+    font-size: calc(15px * var(--pagenest-font-scale, 1));
+    margin-block: -0.75em 1em;
+  }
+  & .pagenest-archive-jump summary {
+    color: var(--pagenest-accent);
+    font-weight: 600;
+    min-height: 44px;
+    line-height: 44px;
+  }
+  & .pagenest-archive-year {
+    display: flex;
+    gap: 0.75em;
+    align-items: baseline;
+    padding-block: 8px;
+    border-top: 1px solid var(--pagenest-border);
+    font-variant-numeric: tabular-nums;
+  }
+  & .pagenest-archive-year > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  & .pagenest-archive-year a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 4px;
+    border-radius: calc(var(--pagenest-radius, 12px) / 2);
+    background: var(--pagenest-soft);
+  }
+  @media (max-width: 767px) {
+    & .pagenest-archive-year {
+      display: block;
+    }
+    & .pagenest-archive-year > div {
+      margin-top: 4px;
+    }
+  }
+  & .pagenest-archive-month h2:target {
+    border-bottom-color: var(--pagenest-accent);
+  }
+  & .pagenest-archive-month h2 {
+    padding-top: 0;
+    margin-top: 1.2em;
+  }
+  & .pagenest-archive-month li {
+    padding-block: 0;
+  }
+  & .pagenest-archive-month time {
+    padding-block: 10px;
+    white-space: nowrap;
+  }
+  & .pagenest-archive-month li > a {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+  & .pagenest-archive-tags {
+    row-gap: 6px;
+  }
+  & .pagenest-archive-tags a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}
+
 .pagenest-site .pagenest-comment-list,
 .pagenest-site .pagenest-comment-list .children {
   list-style: none !important;
@@ -2026,6 +2145,102 @@ summary {
   height: 100%;
   object-fit: cover;
   max-height: none;
+}
+
+/* Keep the home introduction and the first configured section in view together. */
+.pagenest-site .pagenest-main.pagenest-home {
+  padding-top: calc(32px * var(--pagenest-spacing, 1));
+  overflow-wrap: anywhere;
+}
+.pagenest-site .pagenest-home .pagenest-hero {
+  /* Only the art panel paints the image, even when presentation.css loads last. */
+  background-image: none;
+  padding: 16px 0 28px;
+  margin-bottom: 32px;
+}
+.pagenest-site .pagenest-home .pagenest-hero-with-image {
+  padding: 28px;
+}
+.pagenest-site .pagenest-home .pagenest-hero h1 {
+  margin: 10px 0 12px;
+  text-wrap: balance;
+}
+.pagenest-home .pagenest-hero-actions a,
+.pagenest-home .pagenest-section-heading > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.pagenest-header-two-row ~ .pagenest-home .pagenest-home-section,
+.admin-bar .pagenest-home .pagenest-home-section {
+  scroll-margin-top: var(--pagenest-anchor-top, 144px);
+}
+.pagenest-home .pagenest-section-heading {
+  margin-bottom: 16px;
+}
+.pagenest-home
+  :is([data-pagenest-home-module='topics'], [data-pagenest-home-module='destinations'])
+  .pagenest-section-heading {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+.pagenest-home [data-pagenest-home-module='topics'] .pagenest-topic-grid > a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  align-items: baseline;
+  padding-block: 18px;
+}
+.pagenest-home .pagenest-topic-grid h3 {
+  margin: 0 0 6px;
+}
+.pagenest-home .pagenest-topic-description,
+.pagenest-home .pagenest-topic-status {
+  grid-column: 2;
+  margin: 0 0 6px;
+}
+.pagenest-home [data-pagenest-home-module='topics'] .pagenest-topic-grid > a > span:last-child {
+  grid-area: 4 / 2;
+}
+.pagenest-home .pagenest-home-posts .pagenest-entry {
+  align-content: start;
+}
+@media (max-width: 767px) {
+  .pagenest-site .pagenest-main.pagenest-home {
+    padding-top: 16px;
+  }
+  .pagenest-site .pagenest-home .pagenest-hero {
+    padding: 4px 0 20px;
+    margin-bottom: 22px;
+  }
+  .pagenest-site .pagenest-home .pagenest-hero-with-image {
+    padding: 16px clamp(12px, 10vw - 20px, 16px);
+  }
+  .pagenest-home .pagenest-home-section {
+    scroll-margin-top: var(--pagenest-anchor-top, 128px);
+  }
+  .admin-bar .pagenest-home .pagenest-home-section {
+    scroll-margin-top: var(--pagenest-anchor-top, 174px);
+  }
+  .pagenest-site .pagenest-home .pagenest-hero h1 {
+    font-size: calc(clamp(1.75rem, 8.5vw, 2.25rem) * var(--pagenest-font-scale, 1));
+  }
+  .pagenest-home .pagenest-hero-copy > p:not(.pagenest-eyebrow) {
+    font-size: calc(16px * var(--pagenest-font-scale, 1));
+    line-height: 1.65;
+    margin-bottom: 0;
+  }
+  .pagenest-home .pagenest-hero-actions {
+    margin-top: 14px;
+    row-gap: 4px;
+  }
+  .pagenest-home .pagenest-hero-art {
+    margin-top: 14px;
+    height: clamp(76px, 23vw, 120px);
+  }
+  .pagenest-site .pagenest-home .pagenest-section-heading h2 {
+    font-size: calc(22px * var(--pagenest-font-scale, 1));
+  }
 }
 
 /* Reading rail: one sticky container and one scroll area for all sidebar modules. */

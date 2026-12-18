@@ -4,12 +4,18 @@
 
 要求 WordPress 6.0+、PHP 8.0+。
 
-1. 在 仓库页面的 **Releases** 下载发行附件中的 `pagenest-版本号.zip`，选择安装包，而非 GitHub 自动生成的 Source code ZIP。
+1. 在仓库的 **Releases** 中找到 1.8.9，下载主题安装包 `pagenest-1.8.9.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
 2. 在 WordPress 后台打开 “外观 → 主题 → 安装主题 → 上传主题”，上传 ZIP，安装并启用。
 3. 在 “外观 → 菜单” 分配 “全站主导航”。站点标题与 Logo 在 “外观 → 自定义 → 站点身份” 配置。
 4. 在 “外观 → 自定义 → PageNest 外观设计” 配置首页内容，发布后检查桌面和手机显示。
 
 主题是独立经典主题，无需安装父主题。未配置专题或作者时不会自动导入示例文章；预览图是合成演示内容。站点图片由使用者上传，并确认使用权。
+
+## Installation
+
+PageNest 1.8.9 requires WordPress 6.0 or later and PHP 8.0 or later. Download `pagenest-1.8.9.zip` from the 1.8.9 release under **Releases**. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
+
+The home page gives topics more room and wraps long names. On phones, opening the table of contents brings the current section or its collapsed parent into view. On desktop, reading controls sit in the sidebar. In an archive covering at least six distinct months, expand **Jump to month** to navigate by year and month. If the first page of a filtered search has no matches, you can clear the filters and search again with the same keywords.
 
 ## 配置入口与优先顺序
 
@@ -42,6 +48,8 @@
 
 所有主题设置节统一位于 “PageNest 外观设计”（英语界面为 “PageNest design”）面板，也可从 “外观 → PageNest” 进入对应设置。文案留空隐藏对应内容；链接名称和地址均需非空。归档地址默认指向文章列表，也可创建页面、选择 “文章归档” 模板，再填写该页面地址。旧 `pages/page-archives.php` 模板元数据继续兼容。
 
+在 “文章归档” 模板中，文章分布在至少 6 个不同月份时，展开 “按年月直达”，按年份选择月份即可跳到该月的文章。这个入口无需启用 JavaScript。
+
 登录外观设置不会开启网站注册。是否允许注册仍由 WordPress 设置控制。邮箱登录与第三方账号入口分组显示，验证码与邮箱登录提交控件保持在一起。
 
 ## 统一视觉设置与搜索
@@ -50,11 +58,13 @@
 
 顶栏 “搜索” 可直接输入关键词，并筛选文章或页面；Escape 关闭并返回触发按钮，点击外部也会关闭。分类、排序、系列与首页专题快捷入口位于 “更多筛选”，使用非默认筛选时默认展开。搜索和 404 页面保留完整搜索表单；关闭 JavaScript 后仍可提交原生 GET 搜索。
 
+如果按内容类型、分类或系列筛选后第一页没有结果，点击 “清除筛选，用原关键词再搜” 即可保留关键词并恢复默认搜索。只改变排序时不显示这个入口。
+
 搭配 Companion 1.3.0 或更高版本，在 “设置 → PageNest 设置 → 搜索与分享” 启用搜索建议。输入至少两个字符后显示最多八条公开结果，回车查看完整分页结果；建议服务故障不阻止提交。已配置且公开登记的工具另有筛选项。不需要第三方搜索插件。
 
 ## 首页编排与列表（1.2）
 
-在 “PageNest 外观设计 → 模块与内容编排” 选择显示的模块，并填写 0–99 的顺序值；较小的排在前，相同值使用默认顺序。默认仍为专题、最新文章、作者，站点介绍始终保留。精选文章、最近更新、内容导览默认关闭。关闭模块保留设置与内容，取消专题后介绍区不会出现失效的专题跳转。
+在 “PageNest 外观设计 → 模块与内容编排” 选择显示的模块，并填写 0–99 的顺序值；较小的排在前，相同值使用默认顺序。默认仍为专题、最新文章、作者，站点介绍始终保留。精选文章、最近更新、内容导览默认关闭。关闭模块保留设置与内容，只有专题模块已开启且至少有一个有效专题链接时，介绍区才显示 “探索专题”。
 
 精选文章可按顺序选择四篇现有文章；内容导览可选四个现有页面，适合系列、专题和工具入口。选项包含最近更新的 100 条公开无密码内容及之前的有效选择；也可在 “内容 ID” 填写编辑页面地址中 `post=` 后的数字，选择更早的内容而无需修改文章。页面使用现有标题和手写摘要，不复制正文或自动生成工具登记。导览为空时不显示；取消公开或加密后自动移出推荐。最近更新按 WordPress 修改时间排序，修改标题等操作也会影响顺序；精选内容可与最新／更新列表重复，表示不同入口。专题设置可追加简介和状态说明，状态由站长维护，不从章节数量推断。
 
@@ -68,7 +78,7 @@
 
 ## 阅读与评论
 
-正文目录根据 h1–h6 生成层级，可展开或收起分支，也可展开全部或收起全部。手机从底部 “目录” 打开独立浮层，平板布局使用正文顶部的折叠目录。没有小标题时显示 “正文” 入口。桌面长目录会在章节变化时跟随当前项，操作右栏时不会抢占滚动；锚点跳转会展开相应祖先分支，键盘跳转后可从目标标题继续阅读。
+正文目录根据 h1–h6 生成层级，可展开或收起分支，也可展开全部或收起全部。手机从底部 “目录” 打开浮层时，当前章节或包含它的折叠分支会进入视野。平板布局使用正文顶部的折叠目录。没有小标题时显示 “正文” 入口。桌面长目录会在章节变化时跟随当前项，操作右栏时不会抢占滚动；锚点跳转会展开相应祖先分支，键盘跳转后可从目标标题继续阅读。
 
 文章页的 “阅读设置” 可直接点击分段选项调整，配色附有小预览；提供默认／18／20／22 字号、默认／紧凑／舒展正文宽度及默认／暖纸／暗色阅读配色；手机入口在底部 “阅读与更多” 中，点击后打开独立浮层；桌面从文章阅读操作进入。调整字号或宽度后关闭浮层，会保留原先可见段落的位置；短视口滚动浮层时仍可直接关闭。配色仅作用于文章面板，评论、插件面板和图片保持原样；不是全站暗色模式。本机偏好保存在当前浏览器的本地存储，不保存文章 URL、阅读记录或账户数据；主题自身不进行跨设备同步。恢复默认会清除偏好并使用站长设置；存储被禁用时仅本页生效，无 JavaScript 时保留默认阅读。密码文章与普通页面不提供该控件。
 

@@ -1,8 +1,21 @@
 <?php
 defined('ABSPATH') || exit();
-function pagenest_home_topics(): void
+function pagenest_home_topic_items(): array
 {
-    ?>
+    $topics = get_theme_mod('pagenest_topics', []);
+    return array_values(
+        array_filter(
+            is_array($topics) ? $topics : [],
+            static fn($topic) => is_array($topic) &&
+                !empty($topic['title']) &&
+                !empty($topic['url']) &&
+                esc_url($topic['url']) !== '',
+        ),
+    );
+}
+function pagenest_home_topics(?array $topics = null): void
+{
+    $topics ??= pagenest_home_topic_items(); ?>
 <section id="topics" class="pagenest-home-section" data-pagenest-home-module="topics">
     <div class="pagenest-section-heading">
         <div>
@@ -12,16 +25,7 @@ function pagenest_home_topics(): void
     </div>
     <div class="pagenest-topic-grid">
         <?php
-        $topics = get_theme_mod('pagenest_topics', []);
-        foreach (is_array($topics) ? $topics : [] as $k => $topic):
-            if (
-                !is_array($topic) ||
-                empty($topic['title']) ||
-                empty($topic['url']) ||
-                !esc_url($topic['url'])
-            ) {
-                continue;
-            } ?>
+        foreach ($topics as $k => $topic): ?>
         <a href="<?php echo esc_url(
             $topic['url'],
         ); ?>"><span class="pagenest-topic-number"><?php echo esc_html(
@@ -36,8 +40,7 @@ if (!empty($topic['status'])): ?><small class="pagenest-topic-status"><?php echo
 ); ?></small><?php endif;
 ?><span><?php echo esc_html__('Browse related content →', 'pagenest'); ?></span>
         </a>
-        <?php
-        endforeach;
+        <?php endforeach;
         if (!$topics): ?><p><?php echo esc_html__(
     'Topics are being organized. Browse the latest articles for now.',
     'pagenest',

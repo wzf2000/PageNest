@@ -76,6 +76,13 @@
 .pagenest-site .pagenest-list-no-sidebar {
   grid-template-columns: minmax(0, 1fr);
 }
+.pagenest-post-list .pagenest-entry h2 {
+  text-wrap: balance;
+}
+.pagenest-post-list > .pagenest-empty {
+  grid-column: 1 / -1;
+  max-width: 720px;
+}
 .pagenest-list-grid > div:has(> .pagenest-list-grid-2, > .pagenest-list-grid-3) {
   container-type: inline-size;
 }
