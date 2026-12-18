@@ -90,6 +90,9 @@ function pagenest_card(int $id, string $context = 'list'): void
         return;
     }
     $categories = get_the_category($id);
+    // Result clicks must not pass the query string as the article's referrer.
+    $result = $context === 'list' && is_search();
+    $privacy = $result ? 'referrerpolicy="no-referrer"' : '';
     $cover =
         has_post_thumbnail($id) &&
         !post_password_required($post) &&
@@ -98,13 +101,19 @@ function pagenest_card(int $id, string $context = 'list'): void
     $compact = $context === 'list' && pagenest_listing_presentation()['layout'] === 'compact';
     ?>
 <article class="pagenest-entry <?php echo ($cover ? '' : 'pagenest-no-image') .
-    ($compact ? ' pagenest-entry-compact' : ''); ?>">
+    ($compact
+        ? ' pagenest-entry-compact'
+        : ''); ?>" <?php if ($result && $post->post_type === 'post' && $post->post_status === 'publish' && $post->post_password === ''): ?> data-result-post="<?php echo (int) $id; ?>" <?php endif; ?>>
     <?php if ($cover): ?><a class="pagenest-entry-image" href="<?php echo esc_url(
     get_permalink($id),
-); ?>" tabindex="-1" aria-hidden="true"><?php echo get_the_post_thumbnail($id, 'medium_large', [
-    'loading' => 'lazy',
-    'alt' => '',
-]); ?></a><?php endif; ?>
+); ?>" <?php echo $privacy; ?> tabindex="-1" aria-hidden="true"><?php echo get_the_post_thumbnail(
+     $id,
+     'medium_large',
+     [
+         'loading' => 'lazy',
+         'alt' => '',
+     ],
+ ); ?></a><?php endif; ?>
     <div class="pagenest-entry-body">
         <div class="pagenest-entry-labels"><?php
         if ($post->post_status === 'private'): ?><span class="pagenest-badge"><?php echo esc_html__(
@@ -117,7 +126,7 @@ function pagenest_card(int $id, string $context = 'list'): void
         ?></div>
         <h2><a href="<?php echo esc_url(
             get_permalink($id),
-        ); ?>"><?php echo is_search() ? pagenest_search_highlight($post->post_title) : esc_html($post->post_title); ?></a></h2>
+        ); ?>" <?php echo $privacy; ?>><?php echo is_search() ? pagenest_search_highlight($post->post_title) : esc_html($post->post_title); ?></a></h2>
         <?php
         if (is_search() && !post_password_required($post)): ?>
         <p class="pagenest-excerpt"><?php echo pagenest_search_highlight(
@@ -128,7 +137,9 @@ function pagenest_card(int $id, string $context = 'list'): void
         if ($sections): ?><ul class="pagenest-search-sections"><?php foreach (
     array_slice($sections, 0, 3)
     as $section
-): ?><li><a href="<?php echo esc_url($section['url']); ?>"><?php echo pagenest_search_highlight(
+): ?><li><a href="<?php echo esc_url(
+    $section['url'],
+); ?>" <?php echo $privacy; ?>><?php echo pagenest_search_highlight(
     $section['title'],
 ); ?></a></li><?php endforeach; ?></ul><?php endif;
         ?>
@@ -225,6 +236,11 @@ function pagenest_initialize_navigation(): void
         nav.classList.toggle('pagenest-nav-open', open);
         button.setAttribute('aria-expanded', String(open));
       }
+      matchMedia('(max-width: 767px)').addEventListener?.('change', () => {
+        const nav = document.getElementById('pagenest-nav');
+        const button = document.querySelector('.pagenest-menu-toggle');
+        if (nav && button) setOpen(nav, button, false);
+      });
       document.addEventListener('click', (event) => {
         const nav = document.getElementById('pagenest-nav');
         const button = document.querySelector('.pagenest-menu-toggle');
@@ -233,22 +249,35 @@ function pagenest_initialize_navigation(): void
           const open = button.getAttribute('aria-expanded') !== 'true';
           setOpen(nav, button, open);
           if (open) button.focus({ preventScroll: true });
-        } else if (!nav.contains(event.target) &&
-                   (button.getAttribute('aria-expanded') === 'true' || nav.querySelector('details[open]'))) {
+        } else if (button.getAttribute('aria-expanded') === 'true' || nav.querySelector('details[open]')) {
+          if (nav.contains(event.target)) {
+            if (!(event.target instanceof Element)) return;
+            const link = event.target.closest('a[href]');
+            if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+                event.shiftKey || event.altKey || link.hasAttribute('download') ||
+                (link.target && link.target !== '_self')) return;
+          }
+          // Let native links move focus and create their own history entry, including fragments.
           setOpen(nav, button, false);
         }
       });
       document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
+        if ((event.key !== 'Escape' && event.key !== 'Tab') ||
+            event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
             !(event.target instanceof Element) ||
             event.target.closest('dialog, [role="dialog"], [aria-modal="true"]')) return;
         const nav = document.getElementById('pagenest-nav');
         const button = document.querySelector('.pagenest-menu-toggle');
         if (!nav || !button || (!nav.contains(event.target) && !button.contains(event.target))) return;
-        if (button.getAttribute('aria-expanded') === 'true' && button.getClientRects().length) {
-          event.preventDefault();
-          setOpen(nav, button, false);
-          button.focus();
+        if (event.key === 'Tab') {
+          // Wait for native tab order. Programmatic focus (e.g. a dialog) is not a Tab exit.
+          requestAnimationFrame(() => {
+            const next = document.activeElement;
+            if (!nav.contains(next) && !button.contains(next)) setOpen(nav, button, false);
+            else nav.querySelectorAll('.pagenest-dropdown[open]').forEach((item) => {
+              if (!item.contains(next)) item.open = false;
+            });
+          });
           return;
         }
         const dropdown = event.target.closest('.pagenest-dropdown[open]');
@@ -256,6 +285,10 @@ function pagenest_initialize_navigation(): void
           event.preventDefault();
           dropdown.open = false;
           dropdown.querySelector('summary')?.focus();
+        } else if (button.getAttribute('aria-expanded') === 'true' && button.getClientRects().length) {
+          event.preventDefault();
+          setOpen(nav, button, false);
+          button.focus();
         }
       });
       document.documentElement.classList.replace('no-js', 'js');

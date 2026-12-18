@@ -1,0 +1,240 @@
+const { test, expect } = require('@playwright/test');
+const fs = require('node:fs');
+const path = require('node:path');
+const manifest = fs.readFileSync(path.join(__dirname, '../assets/manifest.php'), 'utf8');
+const files = Object.fromEntries(
+  [...manifest.matchAll(/'([^']+)' => '([^']+)'/g)].map((m) => [m[1], m[2]]),
+);
+const sample = '<p>' + '这段文字演示了在长文中跳转前后的阅读位置。'.repeat(20) + '</p>';
+const chapters = Array.from(
+  { length: 12 },
+  (_, i) => `<h2 id="sec-${i}">Section ${i}</h2>${sample}`,
+).join('');
+const outline = '.pagenest-toc';
+const back = '.pagenest-reading-return';
+async function fixture(page, body) {
+  await page.route('**/*', (route) =>
+    new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort(),
+  );
+  await page.route('**/article-public.html', async (route) => {
+    const response = await route.fetch();
+    const html = (await response.text())
+      .replace('lang="zh-CN"', 'lang="en"')
+      .replace(
+        /<div class="pagenest-article-body">[\s\S]*?(?=<footer class="pagenest-article-footer">)/,
+        `<div class="pagenest-article-body">${body}</div>`,
+      )
+      .replace(
+        '</head>',
+        ['header_reading_css', 'reading_tools_css']
+          .map((k) => `<link rel="stylesheet" href="/assets/${files[k]}">`)
+          .join('') + '</head>',
+      )
+      .replace(
+        '</body>',
+        ['overlays_js', 'header_reading_js', 'reading_tools_js']
+          .map((k) => `<script src="/assets/${files[k]}"></script>`)
+          .join('') + '</body>',
+      );
+    await route.fulfill({ response, body: html });
+  });
+  await page.goto('/article-public.html');
+}
+const atLine = async (node) => {
+  await node.evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  return (await node.boundingBox()).y;
+};
+const link = (page, id) => page.locator(`${outline} a[href="#${id}"]`);
+async function landed(page, id) {
+  await expect(page.locator(back)).toHaveCount(1);
+  await expect
+    .poll(() =>
+      page
+        .locator('#' + id)
+        .evaluate((n) =>
+          Math.abs(n.getBoundingClientRect().top - parseFloat(getComputedStyle(n).scrollMarginTop)),
+        ),
+    )
+    .toBeLessThan(2);
+}
+
+test('return keeps an original heading through a fold change and a font change', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await fixture(
+    page,
+    `<details id="prior"><summary>Show more</summary>${sample}</details>${chapters}`,
+  );
+  const source = page.locator('#sec-3');
+  const y = await atLine(source);
+  await link(page, 'sec-9').focus();
+  await page.keyboard.press('Enter');
+  await landed(page, 'sec-9');
+  await expect(page.locator('#sec-9')).toBeFocused();
+  await page.locator('#prior').evaluate((n) => (n.open = true));
+  await page.getByRole('button', { name: 'Reading and more', exact: true }).click();
+  await page.getByRole('button', { name: 'Reading settings', exact: true }).click();
+  await page.locator('[data-reader-preference="size"][value="22"]').check();
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.locator(back)).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(source).toBeFocused();
+  expect(Math.abs((await source.boundingBox()).y - y)).toBeLessThan(2);
+  await expect(page.locator(back)).toHaveCount(0);
+  await page.keyboard.press('Tab');
+  await expect(source).not.toHaveAttribute('tabindex');
+});
+
+test('a newly closed source returns to its summary and does not force the fold open', async ({
+  page,
+}) => {
+  await fixture(
+    page,
+    `${sample}<details id="source" open><summary>Notes</summary><h2 id="inner">Inside</h2>${sample}</details>${chapters}`,
+  );
+  await atLine(page.locator('#inner'));
+  await link(page, 'sec-5').click();
+  await landed(page, 'sec-5');
+  await page.locator('#source').evaluate((el) => (el.open = false));
+  await page.locator(back).click();
+  await expect(page.locator('#source summary')).toBeFocused();
+  await expect(page.locator('#source')).not.toHaveAttribute('open');
+  const header = await page.locator('.pagenest-header').boundingBox();
+  expect((await page.locator('#source summary').boundingBox()).y).toBeGreaterThan(
+    header.y + header.height,
+  );
+});
+
+test('return asks a teaching stage to reveal its original text without changing the fragment', async ({
+  page,
+}) => {
+  await fixture(
+    page,
+    `${sample}<section id="lesson"><h2 id="old">Earlier step</h2>${sample}</section><section id="following" hidden><h2 id="new">Next step</h2>${sample}</section>${chapters}`,
+  );
+  await page.evaluate(() => {
+    const first = document.getElementById('lesson');
+    const second = document.getElementById('following');
+    window.MarkBridgeTeaching = {
+      revealTarget(node) {
+        first.hidden = second.contains(node);
+        second.hidden = !first.hidden;
+        document.dispatchEvent(new Event('mbb:teaching-change'));
+      },
+    };
+  });
+  const old = page.locator('#old');
+  const top = await atLine(old);
+  await link(page, 'new').click();
+  await landed(page, 'new');
+  await expect(old).toBeHidden();
+  await page.locator(back).click();
+  await expect(old).toBeFocused();
+  expect(Math.abs((await old.boundingBox()).y - top)).toBeLessThan(2);
+  await expect(page).toHaveURL(/#new$/);
+});
+
+test('return from a desktop admin header to a phone uses the new reading line', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await fixture(page, chapters);
+  await page.evaluate(() => {
+    const bar = document.createElement('div');
+    bar.id = 'wpadminbar';
+    document.body.prepend(bar);
+  });
+  await page.addStyleTag({
+    content:
+      '@media(min-width:1024px){#wpadminbar{position:fixed;top:0;height:32px;width:100%}.pagenest-header{top:32px}}',
+  });
+  await page.evaluate(() => dispatchEvent(new Event('resize')));
+  const source = page.locator('#sec-2');
+  await expect
+    .poll(() => source.evaluate((el) => parseFloat(getComputedStyle(el).scrollMarginTop)))
+    .toBeGreaterThan(120);
+  await atLine(source);
+  await link(page, 'sec-7').click();
+  await landed(page, 'sec-7');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('.pagenest-article-footer ' + back)).toBeVisible();
+  await expect
+    .poll(() => source.evaluate((el) => parseFloat(getComputedStyle(el).scrollMarginTop)))
+    .toBeLessThan(100);
+  await page.locator(back).click();
+  await expect(source).toBeFocused();
+  await expect(page.locator('.pagenest-header')).toBeInViewport({ ratio: 1 });
+  const header = await page.locator('.pagenest-header').boundingBox();
+  expect(Math.abs((await source.boundingBox()).y - header.y - header.height - 24)).toBeLessThan(2);
+});
+
+test('phone return survives a collapsed directory branch and an already aligned link', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await fixture(
+    page,
+    `<h2 id="root">Start</h2>${sample}<h3 id="nested">Details</h3>${sample}${chapters}`,
+  );
+  const before = await atLine(page.locator('#sec-4'));
+  const contents = page.getByRole('button', { name: 'Contents', exact: true });
+  await contents.click();
+  await link(page, 'nested').click();
+  await landed(page, 'nested');
+  await contents.click();
+  await link(page, 'nested').click();
+  await landed(page, 'nested');
+  await contents.click();
+  await link(page, 'root').locator('..').getByRole('button').click();
+  await expect(link(page, 'nested')).toBeHidden();
+  await page.keyboard.press('Escape');
+  await page.locator(back).click();
+  expect(Math.abs((await page.locator('#sec-4').boundingBox()).y - before)).toBeLessThan(2);
+  await expect(page.locator(back)).toHaveCount(0);
+  await expect(page.locator('#sec-4')).toBeFocused();
+});
+
+test('short articles and the no-headings fallback get no return affordance', async ({ page }) => {
+  await fixture(page, '<h2 id="short">Start</h2><h2 id="end">End</h2>');
+  await link(page, 'end').click();
+  await expect(page).toHaveURL(/#end$/);
+  await page.evaluate(() => new Promise(requestAnimationFrame));
+  await expect(page.locator(back)).toHaveCount(0);
+  await page.unroute('**/article-public.html');
+  await fixture(page, sample.repeat(16));
+  await page.locator('.pagenest-toc a').click();
+  await page.evaluate(() => new Promise(requestAnimationFrame));
+  await expect(page.locator(back)).toHaveCount(0);
+});
+
+test('cancelled and modified clicks, non-directory fragments and reload leave no stale action', async ({
+  page,
+}) => {
+  await fixture(page, `<a id="reference" href="#sec-2">Read section 2</a>${chapters}`);
+  await page.locator('#reference').click();
+  await expect(page).toHaveURL(/#sec-2$/);
+  await expect(page.locator(back)).toHaveCount(0);
+  await link(page, 'sec-2').evaluate(async (a) => {
+    for (const options of [
+      { ctrlKey: true },
+      { metaKey: true },
+      { shiftKey: true },
+      { altKey: true },
+      { button: 1 },
+      {},
+    ]) {
+      a.addEventListener('click', (e) => e.preventDefault(), { once: true });
+      a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ...options }));
+      await new Promise(requestAnimationFrame);
+    }
+  });
+  await expect(page.locator(back)).toHaveCount(0);
+  await link(page, 'sec-6').click();
+  await landed(page, 'sec-6');
+  await page.reload();
+  await expect(page.locator(back)).toHaveCount(0);
+  expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
+});

@@ -1181,5 +1181,11 @@ msgstr "阅读与更多"
 msgid "Share article"
 msgstr "分享文章"
 
+msgid "Back to reading"
+msgstr "回到跳转前"
+
 msgid "Site tools"
 msgstr "网站工具"
+
+msgid "Back to search results"
+msgstr "返回搜索结果"

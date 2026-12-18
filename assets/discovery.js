@@ -196,3 +196,173 @@
     form.addEventListener('submit', reset);
   });
 })();
+
+// Follow a real same-tab result only. Navigation state is separate from history.state,
+// which readers can use for their own stages. Never copy a URL into storage or markup.
+(() => {
+  'use strict';
+  const nav = window.navigation;
+  if (self !== top || !nav?.activation || !nav.updateCurrentEntry || !nav.traverseTo) return;
+  const form = document.querySelector('.pagenest-header-search form.pagenest-search');
+  if (!form) return;
+  const home = new URL(form.action);
+  const isResults = (href) => {
+    if (!href) return false;
+    const u = new URL(href);
+    const allowed = new Set(['s', 'pn_kind', 'pn_category', 'pn_sort', 'pn_series', 'paged']);
+    return (
+      home.origin === location.origin &&
+      u.origin === home.origin &&
+      !u.username &&
+      !u.password &&
+      !u.hash &&
+      (u.pathname === home.pathname ||
+        (u.pathname.startsWith(home.pathname) &&
+          /^page\/[1-9]\d*\/?$/.test(u.pathname.slice(home.pathname.length)))) &&
+      u.searchParams.get('s')?.trim() &&
+      [...u.searchParams.keys()].every(
+        (key) => allowed.has(key) && u.searchParams.getAll(key).length === 1,
+      )
+    );
+  };
+  const results = document.querySelector('body.search-results main .pagenest-post-list');
+  if (results && isResults(location.href)) {
+    // Consume only our own state. A cancelled departure must not authorize
+    // a subsequent unrelated visit, even to the same article.
+    const consume = () => {
+      const state = nav.currentEntry?.getState();
+      const hit = state?.pagenestResult;
+      if (
+        !Number.isSafeInteger(hit?.post) ||
+        !Number.isFinite(hit?.top) ||
+        Object.keys(state).length !== 1
+      )
+        return;
+      nav.updateCurrentEntry({ state: null });
+      return hit;
+    };
+    nav.addEventListener('navigate', consume);
+    window.addEventListener('pageshow', () => {
+      const hit = consume();
+      if (!hit || nav.activation.from?.getState()?.pagenestReturn !== nav.currentEntry.id) return;
+      const title = results.querySelector('[data-result-post="' + hit.post + '"] h2 a');
+      if (!title) return;
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (document.activeElement !== document.body && document.activeElement !== title) return;
+          title.focus({ preventScroll: true });
+          const box = title.getBoundingClientRect();
+          const y =
+            hit.top >= 100 && hit.top + box.height <= innerHeight - 20 ? hit.top : innerHeight / 2;
+          window.scrollBy({ top: box.top - y, behavior: 'instant' });
+        }),
+      );
+    });
+    window.addEventListener('click', (event) => {
+      if (
+        !event.isTrusted ||
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.shiftKey ||
+        !(event.target instanceof Element) ||
+        nav.currentEntry.getState() != null
+      )
+        return;
+      const link = event.target.closest('a[href]');
+      const card = link?.closest('article[data-result-post]');
+      const title = card?.querySelector('h2 a');
+      if (
+        !title ||
+        !results.contains(card) ||
+        link.target ||
+        link.hasAttribute('download') ||
+        link.origin !== location.origin ||
+        link.pathname !== title.pathname ||
+        link.search !== title.search ||
+        !link.matches('h2 a, .pagenest-entry-image, .pagenest-search-sections a')
+      )
+        return;
+      // No marker for a cancelled click, copied link or a newly opened tab.
+      const mark = (move) => {
+        if (
+          !move.isTrusted ||
+          move.navigationType !== 'push' ||
+          move.destination.url !== link.href ||
+          !move.userInitiated ||
+          move.defaultPrevented
+        )
+          return;
+        const hit = {
+          post: Number(card.dataset.resultPost),
+          top: Math.round(title.getBoundingClientRect().top),
+        };
+        nav.updateCurrentEntry({ state: { pagenestResult: hit } });
+      };
+      nav.addEventListener('navigate', mark, { once: true });
+      setTimeout(() => nav.removeEventListener('navigate', mark), 0);
+    });
+    return;
+  }
+  const { from, navigationType } = nav.activation;
+  if (
+    navigationType !== 'push' ||
+    !from ||
+    from.index + 1 !== nav.currentEntry.index ||
+    !document.body.classList.contains('single-post') ||
+    !isResults(from.url)
+  )
+    return;
+  const hit = from.getState()?.pagenestResult;
+  if (!Number.isSafeInteger(hit?.post)) return;
+  const labels = document.querySelector(
+    'main .pagenest-reading-grid article#post-' +
+      hit.post +
+      ':not(.post-password-required,.status-private) > .pagenest-article-header .pagenest-entry-labels',
+  );
+  if (!labels) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'pagenest-search-return';
+  button.textContent = window.pagenestDiscoveryL10n?.backToSearch || 'Back to search results';
+  const adjacent = labels
+    .closest('article')
+    .parentElement.querySelector(':scope > .pagenest-adjacent');
+  const end = button.cloneNode(true);
+  const remove = () => {
+    button.remove();
+    end.remove();
+  };
+  const back = () => {
+    // Recheck the specific entry after the article has added history of its own.
+    const source = nav.entries()[from.index];
+    if (
+      source?.id !== from.id ||
+      source.key !== from.key ||
+      source.index >= nav.currentEntry.index ||
+      source.getState()?.pagenestResult?.post !== hit.post
+    )
+      return remove();
+    if (nav.currentEntry.getState() == null) {
+      nav.updateCurrentEntry({ state: { pagenestReturn: source.id } });
+    }
+    nav.traverseTo(source.key).finished.catch(remove);
+  };
+  button.addEventListener('click', back);
+  labels.prepend(button);
+  // Also offer a way back at the end when the two positions are a screen apart.
+  if (adjacent) {
+    requestAnimationFrame(() => {
+      if (
+        button.isConnected &&
+        adjacent.getBoundingClientRect().top - labels.getBoundingClientRect().top > innerHeight
+      ) {
+        end.addEventListener('click', back);
+        adjacent.prepend(end);
+      }
+    });
+  }
+  window.addEventListener('pagehide', remove, { once: true });
+})();

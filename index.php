@@ -4,7 +4,9 @@ $listing = pagenest_listing_presentation();
 ?>
 <main id="pagenest-main" class="pagenest-main" tabindex="-1">
     <header class="pagenest-list-header">
-        <p class="pagenest-eyebrow"><?php echo esc_html__('Write and share', 'pagenest'); ?></p>
+        <p class="pagenest-eyebrow"><?php echo is_404()
+            ? '404'
+            : esc_html__('Write and share', 'pagenest'); ?></p>
         <h1><?php if (is_404()) {
             echo esc_html__('Page not found', 'pagenest');
         } elseif (is_home()) {
@@ -31,8 +33,8 @@ $listing = pagenest_listing_presentation();
         endif; ?>
     </header>
     <?php if (
-        is_search() ||
-        is_404()
+        is_search() &&
+        !is_404()
     ): ?><section class="pagenest-search-page" aria-label="<?php echo esc_attr__(
     'Find content',
     'pagenest',
@@ -41,13 +43,39 @@ $listing = pagenest_listing_presentation();
         ? ''
         : ' pagenest-list-no-sidebar'; ?>">
         <div>
+            <?php if (is_404()):
+
+                $home_url = home_url('/');
+                $posts_url = pagenest_posts_url();
+                ?>
+            <section class="pagenest-search-page" aria-label="<?php echo esc_attr__(
+                'Find content',
+                'pagenest',
+            ); ?>">
+                <?php get_search_form(); ?>
+                <div class="pagenest-recovery">
+                    <a href="<?php echo esc_url($home_url); ?>"><?php echo esc_html__(
+    'Back to home',
+    'pagenest',
+); ?></a>
+                    <?php if ($posts_url !== $home_url && esc_url($posts_url) !== ''): ?>
+                    <a href="<?php echo esc_url($posts_url); ?>"><?php echo esc_html__(
+    'Browse articles',
+    'pagenest',
+); ?></a>
+                    <?php endif; ?>
+                </div>
+            </section>
+            <?php
+            else:
+                 ?>
             <div class="pagenest-post-list<?php echo in_array(
                 $listing['layout'],
                 ['grid-2', 'grid-3'],
                 true,
             )
                 ? ' pagenest-list-' . esc_attr($listing['layout'])
-                : ''; ?>"><?php if (have_posts() && !is_404()):
+                : ''; ?>"><?php if (have_posts()):
     while (have_posts()):
         the_post();
         pagenest_card(get_the_ID());
@@ -75,6 +103,8 @@ endif; ?></div>
         __('Next page', 'pagenest') .
         ' <span class="pagenest-direction-icon" aria-hidden="true">→</span>',
 ]); ?></nav>
+            <?php
+            endif; ?>
         </div><?php if ($listing['sidebar']) {
             pagenest_side();
         } ?>

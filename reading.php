@@ -85,7 +85,8 @@ function pagenest_side($single = false)
         </section><?php }
         ?>
         <?php else:if (
-        !is_search()
+        !is_search() &&
+        !is_404()
     ): ?><section class="pagenest-widget"><?php pagenest_search(); ?></section><?php endif; ?>
         <section class="pagenest-widget">
             <h2><?php echo esc_html__('Browse categories', 'pagenest'); ?></h2>

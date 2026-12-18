@@ -1,0 +1,297 @@
+(() => {
+  const initialize = () => {
+    'use strict';
+    const article = document.querySelector('.pagenest-reading-grid .pagenest-article');
+    const overlays = window.PageNestOverlays;
+    if (!article || !overlays) return;
+    const t = {
+      contents: 'Contents',
+      discussion: 'Discussion',
+      more: 'Reading and more',
+      settings: 'Reading settings',
+      share: 'Share article',
+      close: 'Close',
+      returnToReading: 'Back to reading',
+      ...window.pagenestReadingToolsL10n,
+    };
+    const element = (tag, cls, text) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text) node.textContent = text;
+      return node;
+    };
+    const paths = {
+      contents: 'M4 5h16M4 12h16M4 19h16',
+      discussion: 'M4 4h16v13H9l-5 4V4Z',
+      more: 'M5 12h.01M12 12h.01M19 12h.01',
+      settings: 'M4 7h16M4 17h16M8 4v6m8 4v6',
+      share: 'M12 16V3m-5 5 5-5 5 5M5 13v8h14v-8',
+      close: 'm6 6 12 12M18 6 6 18',
+      returnToReading: 'm9 5-6 6 6 6M3 11h11a7 7 0 0 1 7 7v1',
+    };
+    function button(label, kind, action) {
+      const node = element('button', 'pagenest-reading-tool');
+      node.type = 'button';
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS(svg.namespaceURI, 'path');
+      path.setAttribute('d', paths[kind]);
+      svg.append(path);
+      node.append(svg, element('span', '', label));
+      node.addEventListener('click', action);
+      return node;
+    }
+    let serial = 0;
+    function panel(label) {
+      const dialog = element('dialog', 'pagenest-reading-dialog');
+      const head = element('div', 'pagenest-reading-dialog-head');
+      const title = element('h2', '', label);
+      title.id = `pagenest-reading-panel-${++serial}`;
+      dialog.setAttribute('aria-labelledby', title.id);
+      const close = button(t.close, 'close', () => overlays.close(dialog));
+      close.dataset.pagenestDialogClose = '';
+      head.append(title, close);
+      const body = element('div', 'pagenest-reading-dialog-body');
+      dialog.append(head, body);
+      document.body.append(dialog);
+      dialog.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        overlays.close(dialog);
+      });
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) overlays.close(dialog);
+      });
+      return { dialog, body };
+    }
+    const toolbar = element('nav', 'pagenest-reading-tools');
+    toolbar.setAttribute('aria-label', t.more);
+    const more = panel(t.more);
+    const moreButton = button(t.more, 'more', () => {
+      const rail = toolbar.closest('.pagenest-reading-rail');
+      const railY = rail?.scrollTop;
+      // When a fragment is still aligned, a sliver of the previous paragraph
+      // above it shouldn't become the reading anchor during a font change.
+      const target = article.querySelector('.pagenest-article-body :is(h1,h2,h3,h4,h5,h6):target');
+      const top = target?.getBoundingClientRect().top;
+      const aligned =
+        target && Math.abs(top - parseFloat(getComputedStyle(target).scrollMarginTop)) < 2;
+      overlays.open(more.dialog, {
+        trigger: moreButton,
+        onClose() {
+          // A native dialog can scroll its sticky opener's container on focus.
+          if (rail?.contains(toolbar)) rail.scrollTop = railY;
+          if (!aligned || !target.matches(':target') || !target.getClientRects().length) return;
+          const delta = target.getBoundingClientRect().top - top;
+          if (Math.abs(delta) >= 1) scrollBy({ top: delta, behavior: 'instant' });
+        },
+      });
+    });
+    moreButton.title = t.more;
+    const prefs = document.querySelector('[data-pagenest-reader-preferences]');
+    if (prefs) {
+      const settings = panel(t.settings);
+      settings.body.append(prefs);
+      prefs.open = true;
+      const control = button(t.settings, 'settings', () =>
+        overlays.open(settings.dialog, { trigger: control }),
+      );
+      more.body.append(control);
+    }
+    const recall = document.querySelector('.pagenest-header-recall');
+    if (recall) more.body.append(recall);
+    const later = article.querySelector('.pn-reading-article');
+    if (later) more.body.append(later);
+    const sharing = article.querySelector('.pagenest-social-share');
+    if (sharing) {
+      const share = panel(t.share);
+      share.body.append(sharing);
+      const control = button(t.share, 'share', () =>
+        overlays.open(share.dialog, { trigger: control }),
+      );
+      more.body.append(control);
+    }
+    const toc = document.querySelector('.pagenest-toc');
+    if (toc) {
+      const contents = panel(t.contents);
+      const mobile = matchMedia('(max-width:767px)');
+      const control = button(t.contents, 'contents', () => {
+        const { dialog } = contents;
+        // The discussion panel closes inline directories, including this one.
+        toc.open = true;
+        overlays.open(dialog, { trigger: control });
+        // Follow the current row once on open, without expanding a collapsed branch,
+        // moving focus off Close or scrolling the article behind the sheet.
+        const current = toc
+          .querySelector('.pagenest-toc-contains-current, a[aria-current="location"]')
+          ?.closest('.pagenest-toc-row');
+        if (!current) return;
+        const row = current.getBoundingClientRect();
+        const top = dialog
+          .querySelector('.pagenest-reading-dialog-head')
+          .getBoundingClientRect().bottom;
+        const bottom = dialog.getBoundingClientRect().bottom;
+        if (row.top < top || row.bottom > bottom)
+          dialog.scrollTop += row.top - top - Math.max(0, (bottom - top - row.height) / 2);
+      });
+      toolbar.append(control);
+      const place = () => {
+        control.hidden = !mobile.matches;
+        if (mobile.matches) {
+          contents.body.append(toc);
+          toc.open = true;
+        } else overlays.close(contents.dialog);
+      };
+      document.addEventListener('pagenest-toc-placed', place);
+      mobile.addEventListener('change', () =>
+        document.dispatchEvent(new Event('pagenest-toc-place-request')),
+      );
+      place();
+      // One transient position for a native directory jump. Never rewrite the
+      // fragment or the browser's own back/forward entries.
+      const body = article.querySelector('.pagenest-article-body');
+      const readingLine = () =>
+        parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue('--pagenest-anchor-top'),
+        ) || 100;
+      let origin = null;
+      const clear = () => {
+        origin = null;
+        back.remove();
+      };
+      const back = button(t.returnToReading, 'returnToReading', () => {
+        if (!origin) return;
+        const { node, offset, y } = origin;
+        clear();
+        let point = node;
+        // Respect a disclosure the reader closed since leaving this paragraph.
+        for (
+          let fold = node?.closest('details');
+          fold;
+          fold = fold.parentElement?.closest('details')
+        ) {
+          if (!fold.open) point = fold.querySelector('summary');
+        }
+        if (point && article.contains(point) && !point.getClientRects().length)
+          window.MarkBridgeTeaching?.revealTarget?.(point);
+        const visible = point && article.contains(point) && point.getClientRects().length;
+        const top = visible
+          ? scrollY +
+            point.getBoundingClientRect().top -
+            readingLine() -
+            (point === node ? offset : 0)
+          : y;
+        scrollTo({ top, behavior: 'instant' });
+        const focus = visible ? point : article;
+        if (!focus.hasAttribute('tabindex') && focus.tabIndex < 0) {
+          focus.setAttribute('tabindex', '-1');
+          focus.addEventListener('blur', () => focus.removeAttribute('tabindex'), { once: true });
+        }
+        focus.focus({ preventScroll: true });
+      });
+      back.classList.add('pagenest-reading-return');
+      const remember = (link, event) => {
+        if (
+          !body ||
+          body.offsetHeight < innerHeight * 2 ||
+          toc.querySelectorAll('.pagenest-toc-row a').length < 2
+        )
+          return;
+        let id;
+        try {
+          id = decodeURIComponent(link.hash.slice(1));
+        } catch {
+          return;
+        }
+        const target = document.getElementById(id);
+        if (!target || !body.contains(target)) return;
+        const line = readingLine();
+        if (target.getClientRects().length) {
+          const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || line;
+          const delta = target.getBoundingClientRect().top - margin;
+          if (
+            Math.abs(delta) < 2 ||
+            (delta > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1)
+          )
+            return;
+        }
+        // Probe the text and nearby whitespace only on activation. A paragraph
+        // reference survives text resizing and content expanding above the reader.
+        const rect = body.getBoundingClientRect();
+        let node;
+        for (const dy of [2, 44, 88]) {
+          const item = document
+            .elementFromPoint(rect.left + rect.width / 2, line + dy)
+            ?.closest('h1,h2,h3,h4,h5,h6,p,li,pre,blockquote,summary,figure,table');
+          if (item && article.contains(item) && !toc.contains(item)) {
+            node = item;
+            // Prefer the next block over a clipped last line beneath the header.
+            const bounds = item.getBoundingClientRect();
+            if (bounds.top >= line - 4 || bounds.bottom >= line + 32) break;
+          }
+        }
+        const spot = {
+          node,
+          offset: node ? node.getBoundingClientRect().top - line : 0,
+          y: scrollY,
+          hash: link.hash,
+        };
+        requestAnimationFrame(() => {
+          if (event.defaultPrevented || location.hash !== spot.hash) return;
+          origin = spot;
+          if (!back.isConnected) control.after(back);
+        });
+      };
+      addEventListener('pagehide', clear);
+      addEventListener('hashchange', () => {
+        if (origin && location.hash !== origin.hash) clear();
+      });
+      toc.addEventListener(
+        'click',
+        (e) => {
+          const link = e.target.closest('.pagenest-toc-row a[href^="#"]');
+          if (
+            !link ||
+            e.defaultPrevented ||
+            e.button !== 0 ||
+            e.metaKey ||
+            e.ctrlKey ||
+            e.shiftKey ||
+            e.altKey
+          )
+            return;
+          // Close first so the phone's sticky header and reading position are
+          // restored, then capture before the target's teaching fold opens.
+          if (contents.dialog.open) overlays.close(contents.dialog);
+          remember(link, e);
+        },
+        true,
+      );
+    }
+    function attachComments() {
+      const opener = document.querySelector('.pagenest-paragraph-open');
+      if (!opener || toolbar.contains(opener)) return;
+      opener.classList.add('pagenest-reading-tool');
+      const label = opener.querySelector('span');
+      if (label) label.textContent = t.discussion;
+      toolbar.insertBefore(opener, moreButton);
+    }
+    toolbar.append(moreButton);
+    const desktopActions = article
+      .closest('.pagenest-reading-grid')
+      .querySelector('[data-pagenest-reading-actions]');
+    const articleFooter = article.querySelector('.pagenest-article-footer');
+    const desktop = matchMedia('(min-width:1024px)');
+    const placeToolbar = () => {
+      (desktop.matches && desktopActions ? desktopActions : articleFooter)?.append(toolbar);
+    };
+    placeToolbar();
+    desktop.addEventListener('change', placeToolbar);
+    attachComments();
+    document.addEventListener('pagenest-pc-ready', attachComments);
+    document.body.classList.add('pagenest-has-reading-tools');
+  };
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', initialize, { once: true });
+  else initialize();
+})();

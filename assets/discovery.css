@@ -245,3 +245,42 @@
 [dir='rtl'] .pagenest-search :is(label, p) {
   unicode-bidi: plaintext;
 }
+
+/* Keep the existing article label row and its original height. */
+.pagenest-site .pagenest-search-return {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pagenest-accent);
+  font-size: calc(14px * var(--pagenest-font-scale, 1));
+  font-weight: 600;
+}
+.pagenest-entry-labels .pagenest-search-return {
+  margin-block: -10px;
+  margin-inline-end: 4px;
+}
+.pagenest-adjacent .pagenest-search-return {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.pagenest-search-return::before {
+  content: '←';
+}
+[dir='rtl'] .pagenest-search-return::before {
+  content: '→';
+}
+.pagenest-search-return:hover {
+  color: var(--pagenest-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The mobile card starts flush with the title. Leave room for its focus ring. */
+.pagenest-post-list .pagenest-entry[data-result-post]:focus-within {
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}

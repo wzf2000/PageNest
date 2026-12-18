@@ -54,6 +54,7 @@ add_action(
             'settings' => __('Reading settings', 'pagenest'),
             'share' => __('Share article', 'pagenest'),
             'close' => __('Close', 'pagenest'),
+            'returnToReading' => __('Back to reading', 'pagenest'),
         ]);
     },
     30,

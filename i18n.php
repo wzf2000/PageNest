@@ -24,6 +24,7 @@ function pagenest_script_translations(): array
             'currentPosition' => __('Contains the current reading position', 'pagenest'),
         ],
         'pagenest-discovery' => [
+            'backToSearch' => __('Back to search results', 'pagenest'),
             'loading' => __('Searching…', 'pagenest'),
             /* translators: %s is the number of suggestions, up to eight. */
             'results' => __('Suggestions: %s. Submit your search for all results.', 'pagenest'),

@@ -55,6 +55,9 @@ body.pagenest-site {
 .pagenest-skip:focus {
   top: 40px;
 }
+#pagenest-main {
+  scroll-margin-block-start: var(--pagenest-anchor-top, 180px);
+}
 .pagenest-header {
   position: sticky;
   top: 0;
@@ -108,6 +111,7 @@ body.pagenest-site {
   align-items: center;
   gap: 28px;
   font-size: calc(14px * var(--pagenest-font-scale, 1));
+  overflow-wrap: anywhere;
 }
 #pagenest-nav > a,
 .pagenest-dropdown > summary {
@@ -143,6 +147,9 @@ body.pagenest-site {
   margin-inline-start: 9px;
   vertical-align: middle;
 }
+.pagenest-dropdown[open] > summary:after {
+  transform: translateY(1px) rotate(225deg);
+}
 .pagenest-dropdown-links {
   position: absolute;
   inset-inline-end: -100px;
@@ -172,6 +179,34 @@ body.pagenest-site {
 .pagenest-dropdown-links > a:focus-visible {
   background: var(--pagenest-soft, #eef1eb);
   text-decoration: none;
+}
+/* Keep deeper levels in the same scroll area as the first dropdown. */
+.pagenest-dropdown-links .pagenest-dropdown > summary {
+  display: block;
+  padding: 9px 10px;
+  min-height: 44px;
+}
+.pagenest-dropdown-links .pagenest-dropdown-links {
+  position: static;
+  width: auto;
+  max-height: none;
+  overflow: visible;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline-start: 12px;
+  padding: 0;
+  padding-inline-start: 8px;
+  border: 0;
+  border-inline-start: 1px solid var(--pagenest-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+@media (min-width: 768px) {
+  #pagenest-nav > .pagenest-dropdown > .pagenest-dropdown-links:has(.pagenest-dropdown) {
+    width: 320px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+  }
 }
 .pagenest-menu-toggle {
   display: none;
@@ -761,6 +796,23 @@ body.pagenest-site {
 .pagenest-empty h2 {
   font-size: calc(24px * var(--pagenest-font-scale, 1));
 }
+.pagenest-recovery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-start: 24px;
+  font-size: calc(14px * var(--pagenest-font-scale, 1));
+}
+.pagenest-recovery a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1px solid var(--pagenest-border);
+  border-radius: 6px;
+  background: var(--pagenest-surface);
+  overflow-wrap: anywhere;
+}
 .pagenest-hero {
   min-height: 380px;
   background: var(--pagenest-border);
@@ -932,11 +984,21 @@ body.pagenest-site {
   justify-content: space-between;
   gap: calc(30px * var(--pagenest-spacing, 1));
   font-size: calc(13px * var(--pagenest-font-scale, 1));
+  overflow-wrap: anywhere;
 }
-.pagenest-footer > div:last-child {
+.pagenest-footer > div > a,
+.pagenest-footer .pagenest-feed a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+}
+.pagenest-footer:not(.pagenest-footer-with-menu) > div:nth-child(2) {
   display: flex;
+  align-items: center;
   justify-content: end;
-  gap: 15px;
+  gap: 0 16px;
   flex-wrap: wrap;
   max-width: 480px;
 }
@@ -1028,6 +1090,18 @@ body.pagenest-site {
     gap: calc(18px * var(--pagenest-spacing, 1));
   }
 }
+/* In the tablet grid the menu starts at the leading edge, above the search row. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #pagenest-nav > .pagenest-dropdown:not(.pagenest-account-menu) {
+    position: static;
+  }
+  #pagenest-nav > .pagenest-dropdown:not(.pagenest-account-menu) > .pagenest-dropdown-links {
+    inset-inline: 24px;
+    top: 100%;
+    width: auto;
+    max-height: min(65dvh, 100dvh - 100% - var(--wp-admin--admin-bar--height, 0px));
+  }
+}
 @media (max-width: 767px) {
   .pagenest-site .pagenest-main {
     padding: calc(22px * var(--pagenest-spacing, 1)) calc(16px * var(--pagenest-spacing, 1))
@@ -1078,7 +1152,9 @@ body.pagenest-site {
     border-bottom: 1px solid var(--pagenest-border);
     padding: 12px 18px;
     max-height: 75vh;
+    max-height: min(75dvh, 100dvh - 100% - var(--wp-admin--admin-bar--height, 0px));
     overflow: auto;
+    overscroll-behavior: contain;
   }
   #pagenest-nav.pagenest-nav-open {
     display: block;
@@ -1103,12 +1179,13 @@ body.pagenest-site {
   .pagenest-dropdown-links {
     position: static;
     width: 100%;
-    max-height: 45vh;
+    max-height: none;
+    overflow: visible;
     box-shadow: none;
     border: 0;
     border-radius: 0;
-    background: var(--pagenest-border);
-    grid-template-columns: 1fr;
+    background: var(--pagenest-soft);
+    grid-template-columns: minmax(0, 1fr);
     padding: 6px 10px;
   }
   .pagenest-dropdown-links > a {
@@ -1253,10 +1330,9 @@ body.pagenest-site {
     padding: 24px 0 32px;
     display: block;
   }
-  .pagenest-footer > div:last-child {
+  .pagenest-footer:not(.pagenest-footer-with-menu) > div:nth-child(2) {
     justify-content: start;
-    margin-top: 18px;
-    gap: 12px;
+    margin-top: 12px;
   }
   .pagenest-footer small {
     text-align: start;
@@ -2104,12 +2180,16 @@ summary {
   .no-js .pagenest-menu-toggle {
     display: none;
   }
-  .no-js .pagenest-nav-inner {
+  .no-js .pagenest-header {
+    position: static;
+  }
+  .no-js .pagenest-site .pagenest-nav-inner {
     flex-wrap: wrap;
   }
   .no-js #pagenest-nav {
     display: block;
     position: static;
+    order: 5;
     width: 100%;
     max-height: none;
   }
@@ -2448,7 +2528,8 @@ summary {
   gap: calc(18px * var(--pagenest-spacing, 1));
 }
 .pagenest-footer-stacked > div,
-.pagenest-footer-stacked > div:last-child {
+.pagenest-footer-stacked:not(.pagenest-footer-with-menu) > div:nth-child(2) {
+  justify-content: start;
   max-width: 100%;
   text-align: start;
 }

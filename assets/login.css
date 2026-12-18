@@ -95,12 +95,12 @@ body.login.pagenest-login {
 }
 @media (min-width: 360px) {
   .pagenest-login #loginform .pagenest-social-providers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
   }
   .pagenest-login #loginform a.pagenest-social-provider {
     grid-template-columns: 20px minmax(0, 1fr);
-    gap: 6px;
-    padding: 10px 6px;
+    gap: 4px;
+    padding: 10px 4px;
     font-size: 14px;
   }
   .pagenest-login #loginform .pagenest-social-provider::after {

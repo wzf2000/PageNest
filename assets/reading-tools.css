@@ -43,6 +43,41 @@ html.pagenest-overlay-open {
 .pagenest-site .pagenest-reading-tools > button:focus-visible {
   outline-offset: -3px;
 }
+/* Reuse the existing row; a jump must not add another overlay or change its height. */
+.pagenest-reading-tools:has(.pagenest-reading-return) {
+  gap: 4px;
+}
+.pagenest-reading-tools:has(.pagenest-reading-return) > button {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 5px;
+  gap: 4px;
+  margin: 0;
+  flex: 1 1 auto;
+}
+.pagenest-reading-tools .pagenest-reading-return {
+  background: var(--pagenest-soft);
+  color: var(--pagenest-accent);
+  font-weight: 600;
+}
+[dir='rtl'] .pagenest-reading-return svg {
+  transform: scaleX(-1);
+}
+.pagenest-reading-tools:has(.pagenest-reading-return) > button:last-child,
+.pagenest-reading-tools:has(.pagenest-reading-return):not(:lang(zh))
+  > button:not(.pagenest-reading-return) {
+  flex: 0 0 44px;
+}
+.pagenest-reading-tools:has(.pagenest-reading-return) > button:last-child span,
+.pagenest-reading-tools:has(.pagenest-reading-return):not(:lang(zh))
+  > button:not(.pagenest-reading-return)
+  span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .pagenest-reading-dialog {
   box-sizing: border-box;
   width: min(520px, calc(100vw - 32px));
