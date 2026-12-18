@@ -14,7 +14,7 @@ msgid_plural "%s comments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: reading.php:160
+#: reading.php:184
 #, php-format
 msgid "%s public article, ordered by publication date."
 msgid_plural "%s public articles, ordered by publication date."
@@ -120,7 +120,7 @@ msgstr ""
 msgid "All articles →"
 msgstr ""
 
-#: searchform.php:54
+#: searchform.php:58
 msgid "All categories"
 msgstr ""
 
@@ -233,7 +233,7 @@ msgstr ""
 msgid "Asset: %s"
 msgstr ""
 
-#: browsing.php:13 reading.php:225
+#: browsing.php:13 reading.php:276
 msgid "Author"
 msgstr ""
 
@@ -251,7 +251,7 @@ msgstr ""
 msgid "Author introduction"
 msgstr ""
 
-#: home-sections.php:55
+#: home-sections.php:58
 msgid "Authors"
 msgstr ""
 
@@ -295,7 +295,7 @@ msgstr ""
 msgid "Body font"
 msgstr ""
 
-#: front-page.php:16
+#: front-page.php:20
 msgid "Browse articles"
 msgstr ""
 
@@ -303,7 +303,7 @@ msgstr ""
 msgid "Browse categories"
 msgstr ""
 
-#: home-sections.php:37
+#: home-sections.php:41
 msgid "Browse related content →"
 msgstr ""
 
@@ -323,7 +323,7 @@ msgstr ""
 msgid "Card corner radius (px)"
 msgstr ""
 
-#: searchform.php:49
+#: searchform.php:53
 msgid "Category"
 msgstr ""
 
@@ -369,6 +369,10 @@ msgstr ""
 
 #: customizer.php:191 product.php:354
 msgid "Choose your own media; clear it for a text-focused introduction."
+msgstr ""
+
+#: searchform.php:115
+msgid "Clear filters and search again with the original keywords"
 msgstr ""
 
 #: product.php:316
@@ -473,7 +477,7 @@ msgstr ""
 msgid "Content guide"
 msgstr ""
 
-#: searchform.php:34
+#: searchform.php:38
 msgid "Content type"
 msgstr ""
 
@@ -565,7 +569,7 @@ msgstr ""
 msgid "Download appearance JSON"
 msgstr ""
 
-#: reading.php:260
+#: reading.php:311
 msgid "Edit"
 msgstr ""
 
@@ -610,7 +614,7 @@ msgstr ""
 msgid "Explore by topic"
 msgstr ""
 
-#: discovery.php:27 front-page.php:21 home-sections.php:9
+#: discovery.php:27 front-page.php:25 home-sections.php:22
 msgid "Explore topics"
 msgstr ""
 
@@ -622,11 +626,11 @@ msgstr ""
 msgid "Export only saved palettes, colors and dimensions. Articles, media IDs, links, accounts and plugin settings are excluded. Import replaces only the listed values; omitted settings and empty values retain their meaning."
 msgstr ""
 
-#: reading.php:181
+#: reading.php:171
 msgid "F Y"
 msgstr ""
 
-#: browsing.php:309 inc.php:165 inc.php:187 reading.php:233
+#: browsing.php:309 inc.php:165 inc.php:187 reading.php:284
 msgid "F j, Y"
 msgstr ""
 
@@ -802,6 +806,10 @@ msgstr ""
 msgid "Join the discussion →"
 msgstr ""
 
+#: reading.php:196
+msgid "Jump to month"
+msgstr ""
+
 #: product.php:510
 msgid "Keep a copy"
 msgstr ""
@@ -862,12 +870,16 @@ msgstr ""
 msgid "Log in"
 msgstr ""
 
-#: reading.php:256
+#: reading.php:307
 msgid "Log in to reply"
 msgstr ""
 
 #: customizer.php:115 product.php:407
 msgid "Login and registration"
+msgstr ""
+
+#: reading.php:203
+msgid "M"
 msgstr ""
 
 #: product.php:372
@@ -902,7 +914,7 @@ msgstr ""
 msgid "More content"
 msgstr ""
 
-#: searchform.php:46
+#: searchform.php:50
 msgid "More filters"
 msgstr ""
 
@@ -1090,7 +1102,7 @@ msgstr ""
 msgid "Recent entries"
 msgstr ""
 
-#: browsing.php:20 browsing.php:342 searchform.php:79
+#: browsing.php:20 browsing.php:342 searchform.php:83
 msgid "Recently updated"
 msgstr ""
 
@@ -1114,7 +1126,7 @@ msgstr ""
 msgid "Related reading"
 msgstr ""
 
-#: searchform.php:72
+#: searchform.php:76
 msgid "Relevance"
 msgstr ""
 
@@ -1126,11 +1138,11 @@ msgstr ""
 msgid "Replace this answer with the prerequisites and any helpful introductory reading."
 msgstr ""
 
-#: comments.php:23 reading.php:255
+#: comments.php:23 reading.php:306
 msgid "Reply"
 msgstr ""
 
-#: comments.php:42 reading.php:240
+#: comments.php:42 reading.php:291
 #, php-format
 msgid "Reply to %s"
 msgstr ""
@@ -1159,7 +1171,7 @@ msgstr ""
 msgid "Room for your next idea"
 msgstr ""
 
-#: header.php:89 header.php:94 searchform.php:25
+#: header.php:89 header.php:94 searchform.php:29
 msgid "Search"
 msgstr ""
 
@@ -1167,11 +1179,11 @@ msgstr ""
 msgid "Search results"
 msgstr ""
 
-#: searchform.php:103
+#: searchform.php:107
 msgid "Search suggestions"
 msgstr ""
 
-#: searchform.php:17
+#: searchform.php:21
 msgid "Search this site"
 msgstr ""
 
@@ -1184,7 +1196,7 @@ msgstr ""
 msgid "Searching…"
 msgstr ""
 
-#: searchform.php:86
+#: searchform.php:90
 msgid "Series"
 msgstr ""
 
@@ -1224,7 +1236,7 @@ msgstr ""
 msgid "Share your thoughts or describe a problem…"
 msgstr ""
 
-#: home-sections.php:54
+#: home-sections.php:57
 msgid "Shared stories"
 msgstr ""
 
@@ -1298,7 +1310,7 @@ msgstr ""
 msgid "Slot %d · Content ID (optional)"
 msgstr ""
 
-#: searchform.php:67
+#: searchform.php:71
 msgid "Sort"
 msgstr ""
 
@@ -1326,7 +1338,7 @@ msgstr ""
 msgid "Start exploring this topic"
 msgstr ""
 
-#: home-sections.php:10
+#: home-sections.php:23
 msgid "Start with a topic that interests you"
 msgstr ""
 
@@ -1452,7 +1464,7 @@ msgstr ""
 msgid "Three-column grid"
 msgstr ""
 
-#: searchform.php:22
+#: searchform.php:26
 msgid "Title, keywords…"
 msgstr ""
 
@@ -1493,7 +1505,7 @@ msgstr ""
 msgid "Topics"
 msgstr ""
 
-#: home-sections.php:41
+#: home-sections.php:44
 msgid "Topics are being organized. Browse the latest articles for now."
 msgstr ""
 
@@ -1581,7 +1593,7 @@ msgstr ""
 msgid "You do not have permission to manage theme settings."
 msgstr ""
 
-#: reading.php:244
+#: reading.php:295
 msgid "Your comment is awaiting moderation."
 msgstr ""
 

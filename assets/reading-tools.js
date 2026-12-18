@@ -65,9 +65,26 @@
     const toolbar = element('nav', 'pagenest-reading-tools');
     toolbar.setAttribute('aria-label', t.more);
     const more = panel(t.more);
-    const moreButton = button(t.more, 'more', () =>
-      overlays.open(more.dialog, { trigger: moreButton }),
-    );
+    const moreButton = button(t.more, 'more', () => {
+      const rail = toolbar.closest('.pagenest-reading-rail');
+      const railY = rail?.scrollTop;
+      // When a fragment is still aligned, a sliver of the previous paragraph
+      // above it shouldn't become the reading anchor during a font change.
+      const target = article.querySelector('.pagenest-article-body :is(h1,h2,h3,h4,h5,h6):target');
+      const top = target?.getBoundingClientRect().top;
+      const aligned =
+        target && Math.abs(top - parseFloat(getComputedStyle(target).scrollMarginTop)) < 2;
+      overlays.open(more.dialog, {
+        trigger: moreButton,
+        onClose() {
+          // A native dialog can scroll its sticky opener's container on focus.
+          if (rail?.contains(toolbar)) rail.scrollTop = railY;
+          if (!aligned || !target.matches(':target') || !target.getClientRects().length) return;
+          const delta = target.getBoundingClientRect().top - top;
+          if (Math.abs(delta) >= 1) scrollBy({ top: delta, behavior: 'instant' });
+        },
+      });
+    });
     const prefs = document.querySelector('[data-pagenest-reader-preferences]');
     if (prefs) {
       const settings = panel(t.settings);
@@ -95,9 +112,23 @@
     if (toc) {
       const contents = panel(t.contents);
       const mobile = matchMedia('(max-width:767px)');
-      const control = button(t.contents, 'contents', () =>
-        overlays.open(contents.dialog, { trigger: control }),
-      );
+      const control = button(t.contents, 'contents', () => {
+        const { dialog } = contents;
+        overlays.open(dialog, { trigger: control });
+        // Follow the current row once on open, without expanding a collapsed branch,
+        // moving focus off Close or scrolling the article behind the sheet.
+        const current = toc
+          .querySelector('.pagenest-toc-contains-current, a[aria-current="location"]')
+          ?.closest('.pagenest-toc-row');
+        if (!current) return;
+        const row = current.getBoundingClientRect();
+        const top = dialog
+          .querySelector('.pagenest-reading-dialog-head')
+          .getBoundingClientRect().bottom;
+        const bottom = dialog.getBoundingClientRect().bottom;
+        if (row.top < top || row.bottom > bottom)
+          dialog.scrollTop += row.top - top - Math.max(0, (bottom - top - row.height) / 2);
+      });
       toolbar.append(control);
       const place = () => {
         control.hidden = !mobile.matches;
@@ -137,14 +168,16 @@
       toolbar.insertBefore(opener, moreButton);
     }
     toolbar.append(moreButton);
-    const desktopActions = article.querySelector('.pagenest-reading-actions');
+    const desktopActions = article
+      .closest('.pagenest-reading-grid')
+      .querySelector('[data-pagenest-reading-actions]');
     const articleFooter = article.querySelector('.pagenest-article-footer');
-    const narrow = matchMedia('(max-width:767px)');
+    const desktop = matchMedia('(min-width:1024px)');
     const placeToolbar = () => {
-      (narrow.matches ? articleFooter : desktopActions || articleFooter)?.append(toolbar);
+      (desktop.matches && desktopActions ? desktopActions : articleFooter)?.append(toolbar);
     };
     placeToolbar();
-    narrow.addEventListener('change', placeToolbar);
+    desktop.addEventListener('change', placeToolbar);
     attachComments();
     document.addEventListener('pagenest-pc-ready', attachComments);
     document.body.classList.add('pagenest-has-reading-tools');

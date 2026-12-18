@@ -2,10 +2,14 @@
 $id = wp_unique_id('pagenest-search-');
 $endpoint = apply_filters('pagenest_search_endpoint', '');
 $series = apply_filters('pagenest_search_series', []);
-$advanced =
-    absint(pagenest_search_param('pn_category')) ||
-    pagenest_search_param('pn_sort') === 'modified' ||
-    pagenest_search_param('pn_series') !== '';
+$kinds = pagenest_search_kinds();
+$kind = pagenest_search_kind($kinds);
+$selected_category = pagenest_search_param('pn_category');
+$selected_sort = pagenest_search_param('pn_sort');
+$selected_series = pagenest_search_param('pn_series');
+$advanced = absint($selected_category) || $selected_sort === 'modified' || $selected_series !== '';
+$query = get_search_query(false);
+$retry_url = pagenest_search_retry_url($query, $kind, $selected_category, $selected_series);
 ?>
 <form class="pagenest-search<?php echo $series
     ? ' pagenest-search-has-series'
@@ -18,7 +22,7 @@ $advanced =
         <div class="pagenest-search-input-row"><input id="<?php echo esc_attr(
             $id,
         ); ?>" type="search" name="s" value="<?php echo esc_attr(
-    get_search_query(false),
+    $query,
 ); ?>" placeholder="<?php echo esc_attr__(
     'Title, keywords…',
     'pagenest',
@@ -35,10 +39,10 @@ $advanced =
     'Content type',
     'pagenest',
 ); ?></label><select id="<?php echo esc_attr($id); ?>-kind" name="pn_kind"><?php foreach (
-    pagenest_search_kinds()
+    $kinds
     as $value => $label
 ): ?><option value="<?php echo esc_attr($value); ?>" <?php selected(
-    pagenest_search_kind(),
+    $kind,
     $value,
 ); ?>><?php echo esc_html($label); ?></option><?php endforeach; ?></select></div>
         </div>
@@ -58,7 +62,7 @@ $advanced =
     get_categories(['hide_empty' => true])
     as $category
 ): ?><option value="<?php echo esc_attr($category->term_id); ?>" <?php selected(
-    pagenest_search_param('pn_category'),
+    $selected_category,
     $category->term_id,
 ); ?>><?php echo esc_html($category->name); ?></option><?php endforeach; ?>
                     </select>
@@ -74,7 +78,7 @@ $advanced =
                             'pagenest',
                         ); ?></option>
                         <option value="modified" <?php selected(
-                            pagenest_search_param('pn_sort'),
+                            $selected_sort,
                             'modified',
                         ); ?>><?php echo esc_html__('Recently updated', 'pagenest'); ?></option>
                     </select>
@@ -86,7 +90,7 @@ $advanced =
 ); ?>-series"><?php echo esc_html__('Series', 'pagenest'); ?></label><input id="<?php echo esc_attr(
     $id,
 ); ?>-series" name="pn_series" value="<?php echo esc_attr(
-    pagenest_search_param('pn_series'),
+    $selected_series,
 ); ?>" maxlength="100" list="<?php echo esc_attr(
     $id,
 ); ?>-series-list"><datalist id="<?php echo esc_attr($id); ?>-series-list"><?php foreach (
@@ -105,3 +109,11 @@ $advanced =
         'pagenest',
     ); ?>" hidden></ul>
 </form>
+<?php if ($retry_url !== ''): ?>
+<a class="pagenest-search-retry no-prefetch" rel="nofollow" href="<?php echo esc_url(
+    $retry_url,
+); ?>"><?php echo esc_html__(
+    'Clear filters and search again with the original keywords',
+    'pagenest',
+); ?></a>
+<?php endif; ?>

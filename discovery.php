@@ -9,13 +9,13 @@ function pagenest_search_kinds(): array
         'page' => __('Pages', 'pagenest'),
     ]);
 }
-function pagenest_search_kind(): string
+function pagenest_search_kind(?array $kinds = null): string
 {
     $kind =
         isset($_GET['pn_kind']) && is_string($_GET['pn_kind'])
             ? sanitize_key(wp_unslash($_GET['pn_kind']))
             : 'all';
-    return array_key_exists($kind, pagenest_search_kinds()) ? $kind : 'all';
+    return array_key_exists($kind, $kinds ?? pagenest_search_kinds()) ? $kind : 'all';
 }
 function pagenest_discovery_links(): void
 {
@@ -81,6 +81,41 @@ function pagenest_search_param(string $key): string
         ? mb_substr(sanitize_text_field(wp_unslash($_GET[$key])), 0, 100)
         : '';
 }
+
+/** Use the completed main query. Calling have_posts() here would fire loop hooks early. */
+function pagenest_search_retry_url(
+    string $query,
+    string $kind,
+    string $category,
+    string $series,
+): string {
+    global $wp_query;
+    if (
+        !isset($wp_query) ||
+        !is_search() ||
+        is_404() ||
+        !$wp_query->is_main_query() ||
+        $wp_query->is_paged() ||
+        $wp_query->post_count !== 0 ||
+        $wp_query->found_posts !== 0 ||
+        trim($query) === '' ||
+        // The header popover precedes this action, the page form follows it.
+        !did_action('pagenest_header_actions') ||
+        doing_action('pagenest_header_actions')
+    ) {
+        return '';
+    }
+    // Optional scopes may be unavailable even when their parameters are still in a URL.
+    $category_id = absint($category);
+    $meta =
+        $series !== '' ? array_column((array) $wp_query->get('meta_query'), 'value', 'key') : [];
+    $filtered =
+        ($kind !== 'all' && in_array($wp_query->get('post_type'), ['post', 'page'], true)) ||
+        ($category_id && in_array($category_id, (array) $wp_query->get('category__in'), true)) ||
+        ($series !== '' && ($meta['_pagenest_series'] ?? null) === $series);
+    return $filtered ? home_url('/?s=' . rawurlencode($query)) : '';
+}
+
 /** Escaping happens before adding the one supported highlight element. */
 function pagenest_search_highlight(string $text): string
 {

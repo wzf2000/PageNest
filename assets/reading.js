@@ -66,7 +66,6 @@
     );
     if (!headings.length) headings = [body];
     if (headings.length) {
-      const links = [];
       const entries = [];
       const stack = [];
       const branches = [];
@@ -104,7 +103,6 @@
         const entry = { heading: h, level, parent, item, row, link: a, children };
         (parent ? parent.children : tree).append(item);
         entries.push(entry);
-        links.push(a);
         stack.push(entry);
       });
       entries.forEach((entry) => {
@@ -229,70 +227,107 @@
       mq.addEventListener('change', place);
       document.addEventListener('pagenest-toc-place-request', place);
       let queued = false;
+      let active = -1;
       let lastVisible = null;
-      const visibleHeading = (heading) =>
-        heading.getClientRects().length > 0 &&
-        (heading.checkVisibility
-          ? heading.checkVisibility()
-          : !heading.closest('details:not([open])'));
-      const update = () => {
-        queued = false;
-        let active = headings.findIndex(visibleHeading);
-        headings.forEach((h, i) => {
-          if (visibleHeading(h) && h.getBoundingClientRect().top <= getReadingTop() + 120)
-            active = i;
-        });
-        links.forEach((a, i) => {
-          if (i === active) a.setAttribute('aria-current', 'location');
-          else a.removeAttribute('aria-current');
-        });
-        entries.forEach((entry) => {
-          entry.row.classList.remove('pagenest-toc-contains-current');
-          entry.toggle?.removeAttribute('title');
-        });
-        if (active < 0) {
-          lastVisible = null;
-          return;
+      let markedBranch = null;
+      const headingTop = (heading) => {
+        const rect = heading.getClientRects()[0];
+        if (!rect) return null;
+        if (
+          heading.checkVisibility
+            ? !heading.checkVisibility()
+            : heading.closest('details:not([open])')
+        )
+          return null;
+        return rect.top;
+      };
+      let ordered = true;
+      const findCurrent = (scrolling) => {
+        const limit = getReadingTop() + 120;
+        // Check live bounds, not cached offsets. A jump, fold or section change
+        // falls back to the full scan, including headings in hidden stages.
+        if (scrolling && ordered && active >= 0) {
+          const top = headingTop(headings[active]);
+          const next = active === headings.length - 1 ? Infinity : headingTop(headings[active + 1]);
+          if (top !== null && (active === 0 || top <= limit) && next !== null && next > limit)
+            return active;
         }
-        let visible = entries[active];
-        for (let parent = visible.parent; parent; parent = parent.parent) {
+        // Columns can present a different visual order than the source.
+        ordered = true;
+        let previous = -Infinity;
+        let next = -1;
+        headings.forEach((h, i) => {
+          const top = headingTop(h);
+          if (top === null) return;
+          if (top < previous) ordered = false;
+          previous = top;
+          if (next === -1 || top <= limit) next = i;
+        });
+        return next;
+      };
+      const update = (scrolling = false) => {
+        const next = findCurrent(scrolling);
+        if (next !== active) {
+          entries[active]?.link.removeAttribute('aria-current');
+          entries[next]?.link.setAttribute('aria-current', 'location');
+          active = next;
+        }
+        let visible = entries[active] || null;
+        for (let parent = visible?.parent; parent; parent = parent.parent) {
           if (parent.children.hidden) visible = parent;
         }
-        if (visible !== entries[active]) {
-          visible.row.classList.add('pagenest-toc-contains-current');
-          visible.toggle.title = l10n.currentPosition;
+        const branch = visible === entries[active] ? null : visible;
+        if (branch !== markedBranch) {
+          markedBranch?.row.classList.remove('pagenest-toc-contains-current');
+          markedBranch?.toggle.removeAttribute('title');
+          if (branch) {
+            branch.row.classList.add('pagenest-toc-contains-current');
+            branch.toggle.title = l10n.currentPosition;
+          }
+          markedBranch = branch;
         }
+        if (visible === lastVisible) return;
+        lastVisible = visible;
+        if (!visible) return;
         const rail = toc.closest('.pagenest-reading-rail');
         if (
-          visible !== lastVisible &&
           rail &&
           !mq.matches &&
+          !document.documentElement.classList.contains('pagenest-overlay-open') &&
           !rail.classList.contains('pagenest-panel-active') &&
-          !rail.contains(document.activeElement) &&
+          (!rail.contains(document.activeElement) ||
+            document.activeElement.closest('.pagenest-reading-tools')) &&
           !rail.matches(':hover') &&
           getComputedStyle(rail).overflowY === 'auto'
         ) {
           const bounds = rail.getBoundingClientRect();
           const row = visible.row.getBoundingClientRect();
+          const offset = getComputedStyle(rail).getPropertyValue('--pagenest-rail-actions-height');
+          const top = bounds.top + (parseFloat(offset) || 0);
           // Scroll this rail only, never the article or a reader's focused control.
-          if (row.height > bounds.height || row.top < bounds.top)
-            rail.scrollTop += Math.floor(row.top - bounds.top) - 8;
+          if (row.height > bounds.bottom - top || row.top < top)
+            rail.scrollTop += Math.floor(row.top - top) - 8;
           else if (row.bottom > bounds.bottom)
             rail.scrollTop += Math.ceil(row.bottom - bounds.bottom) + 8;
         }
-        lastVisible = visible;
       };
       addEventListener(
         'scroll',
         () => {
           if (!queued) {
             queued = true;
-            requestAnimationFrame(update);
+            requestAnimationFrame(() => {
+              queued = false;
+              update(true);
+            });
           }
         },
         { passive: true },
       );
-      document.addEventListener('mbb:teaching-change', update);
+      document.addEventListener('mbb:teaching-change', () => update());
+      new ResizeObserver(() => {
+        if (!document.documentElement.classList.contains('pagenest-overlay-open')) update();
+      }).observe(body);
       update();
       revealHash();
     }
@@ -340,12 +375,17 @@
   }
   const rail = document.querySelector('.pagenest-reading-rail');
   if (rail || document.querySelector('.pagenest-header-two-row')) {
+    const header = document.querySelector('.pagenest-header');
+    const mobile = matchMedia('(max-width:767px)');
     let queued = false;
     const size = () => {
       queued = false;
       const top = getReadingTop();
       document.documentElement.style.setProperty('--pagenest-reading-top', `${top}px`);
-      document.documentElement.style.setProperty('--pagenest-anchor-top', `${top + 8}px`);
+      // An upward fragment jump brings the translated phone header back into view.
+      const anchorTop =
+        rail && mobile.matches && header ? Math.max(top, header.offsetHeight + 16) : top;
+      document.documentElement.style.setProperty('--pagenest-anchor-top', `${anchorTop + 8}px`);
       rail?.classList.toggle('pagenest-reading-short', innerHeight - top < 380);
       document.dispatchEvent(new Event('pagenest-reading-layout'));
     };
@@ -358,7 +398,7 @@
     size();
     addEventListener('resize', schedule);
     window.visualViewport?.addEventListener('resize', schedule);
-    new ResizeObserver(schedule).observe(document.querySelector('.pagenest-header') || rail);
+    new ResizeObserver(schedule).observe(header || rail);
     const admin = document.getElementById('wpadminbar');
     if (admin) new ResizeObserver(schedule).observe(admin);
   }

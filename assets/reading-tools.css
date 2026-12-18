@@ -40,6 +40,9 @@ html.pagenest-overlay-open {
 .pagenest-reading-tool:hover {
   background: var(--pagenest-soft);
 }
+.pagenest-site .pagenest-reading-tools > button:focus-visible {
+  outline-offset: -3px;
+}
 .pagenest-reading-dialog {
   box-sizing: border-box;
   width: min(520px, calc(100vw - 32px));
@@ -150,7 +153,29 @@ html.pagenest-overlay-open {
 .pagenest-reading-dialog [data-pn-later-status]:empty {
   display: none;
 }
+@media (min-width: 1024px) {
+  /* Keep the controls available as the long outline follows the reader. */
+  .pagenest-reading-rail:not(.pagenest-reading-short):has(
+      > .pagenest-reading-actions > .pagenest-reading-tools:only-child
+    ) {
+    --pagenest-rail-actions-height: 52px;
+  }
+  .pagenest-reading-rail :is(.pagenest-toc, .pagenest-widget) :is(a, summary, button) {
+    scroll-margin-block-start: var(--pagenest-rail-actions-height, 0px);
+  }
+  .pagenest-reading-rail:not(.pagenest-reading-short)
+    > .pagenest-reading-actions:has(> .pagenest-reading-tools:only-child) {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    flex: none;
+    background: var(--pagenest-background);
+  }
+}
 @media (max-width: 767px) {
+  html:has(.pagenest-has-reading-tools) {
+    scroll-padding-block-end: calc(60px + env(safe-area-inset-bottom));
+  }
   .pagenest-has-reading-tools {
     padding-bottom: calc(56px + env(safe-area-inset-bottom));
   }

@@ -13,7 +13,7 @@
   });
   panel?.addEventListener('keydown', (event) => {
     if (
-      event.key !== 'Escape' ||
+      (event.key !== 'Escape' && event.key !== 'Tab') ||
       !(event.target instanceof Element) ||
       !panel.open ||
       event.defaultPrevented ||
@@ -22,6 +22,13 @@
       event.target.closest('dialog, [role="dialog"], [aria-modal="true"]')
     )
       return;
+    if (event.key === 'Tab') {
+      // Let the browser choose the next tab stop before dismissing the popover.
+      requestAnimationFrame(() => {
+        if (!panel.contains(document.activeElement)) panel.open = false;
+      });
+      return;
+    }
     event.preventDefault();
     panel.open = false;
     panel.querySelector('summary').focus();
@@ -34,26 +41,36 @@
     const kind = form.querySelector('[name="pn_kind"]');
     const results = form.querySelector('.pagenest-search-suggestions');
     const status = form.querySelector('.pagenest-search-status');
+    const popover = form.closest('.pagenest-header-search');
     let timer,
       controller,
+      resume = false,
       generation = 0;
-    const update = () => {
+    const reset = () => {
+      generation++;
       clearTimeout(timer);
+      timer = null;
       controller?.abort();
-      const turn = ++generation;
+      controller = null;
       results.replaceChildren();
       results.hidden = true;
       status.textContent = '';
-      if (input.value.trim().length < 2) return;
+    };
+    const update = () => {
+      reset();
+      const query = input.value.trim();
+      if (Array.from(query).length < 2) return;
+      const turn = generation;
       timer = setTimeout(async () => {
-        controller = new AbortController();
-        const requestController = controller;
+        timer = null;
+        const requestController = new AbortController();
+        controller = requestController;
         const timeout = setTimeout(() => requestController.abort(), 8000);
         status.textContent = l10n.loading;
         try {
           const url = new URL(form.dataset.pagenestSearchEndpoint, location.href);
           if (url.origin !== location.origin) throw new Error('Invalid search origin');
-          url.searchParams.set('q', input.value.trim().slice(0, 100));
+          url.searchParams.set('q', query.slice(0, 100));
           url.searchParams.set('kind', kind.value);
           for (const name of ['category', 'series', 'sort'])
             url.searchParams.set(
@@ -62,7 +79,7 @@
                 (name === 'category' ? '0' : name === 'sort' ? 'relevance' : ''),
             );
           const response = await fetch(url, {
-            signal: controller.signal,
+            signal: requestController.signal,
             credentials: 'omit',
             cache: 'no-store',
           });
@@ -84,7 +101,6 @@
             detail.append(link);
             const excerpt = document.createElement('p');
             const highlight = (target, text) => {
-              const query = input.value.trim();
               const position = text.toLocaleLowerCase().indexOf(query.toLocaleLowerCase());
               if (position < 0) {
                 target.textContent = text;
@@ -124,9 +140,19 @@
           if (turn === generation) status.textContent = l10n.unavailable;
         } finally {
           clearTimeout(timeout);
+          if (turn === generation) controller = null;
         }
       }, 300);
     };
+    popover?.addEventListener('toggle', () => {
+      if (!popover.open && (timer || controller)) {
+        reset();
+        resume = true;
+      } else if (popover.open && resume) {
+        resume = false;
+        update();
+      }
+    });
     // Suggestions stay ordinary links, with a keyboard path from the search field.
     input.addEventListener('keydown', (event) => {
       if (event.isComposing || event.keyCode === 229 || event.key !== 'ArrowDown') return;
@@ -162,14 +188,11 @@
     input.addEventListener('input', (event) => {
       if (!event.isComposing) update();
     });
+    input.addEventListener('compositionstart', reset);
     input.addEventListener('compositionend', update);
     form
       .querySelectorAll('select, [name="pn_series"]')
       .forEach((control) => control.addEventListener('change', update));
-    form.addEventListener('submit', () => {
-      clearTimeout(timer);
-      generation++;
-      controller?.abort();
-    });
+    form.addEventListener('submit', reset);
   });
 })();

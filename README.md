@@ -10,7 +10,9 @@
 
 <p align="center"><a href="#开始使用">开始使用</a> · <a href="docs/SHOWCASE.md">效果与设计</a> · <a href="docs/index.md">文档</a> · <a href="docs/USAGE.md">安装指南</a> · <a href="CHANGELOG.md">更新记录</a></p>
 
-> 当前源码版本为 **1.8.7**。本版更新见 [更新记录](CHANGELOG.md)。公开发行状态和可下载的版本见仓库 **Releases**。
+> **PageNest 1.8.9** 调整首页专题和长文目录，支持按年月浏览归档，也能在筛选无结果时用原关键词重搜。[更新记录](CHANGELOG.md) · [安装指南](docs/USAGE.md#安装与首次启用)
+>
+> **PageNest 1.8.9** makes topics easier to find, keeps the current section in view when you open the contents on your phone, and adds month links to longer archives. [Installation and changes in English](docs/USAGE.md#installation)
 
 Companion 提供统一系列目录关系，阅读侧栏显示明确的目录入口；已有章节顶部返回入口时保留其位置。
 
@@ -43,7 +45,7 @@ _合成内容的首页预览。更多阅读界面、明暗模式与设计说明�
 
 需要 **WordPress 6.0+、PHP 8.0+**。
 
-1. 从 仓库页面的 **Releases** 下载 `pagenest-版本号.zip` 安装附件。
+1. 从仓库的 **Releases** 下载 1.8.9 的安装附件 `pagenest-1.8.9.zip`。
 2. 在后台 **外观 → 主题 → 安装主题 → 上传主题** 安装并启用。
 3. 在 **外观 → 菜单** 分配 “全站主导航”，在 “站点身份” 设置标题与 Logo。
 4. 打开 **外观 → PageNest**，进入自定义器配置首页、专题、作者与视觉，预览后发布设置。

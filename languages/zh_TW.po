@@ -329,6 +329,12 @@ msgstr "前往瀏覽 →"
 msgid "Export only saved palettes, colors and dimensions. Articles, media IDs, links, accounts and plugin settings are excluded. Import replaces only the listed values; omitted settings and empty values retain their meaning."
 msgstr "僅匯出已儲存的配色、顏色和尺寸。不會包含文章、媒體 ID、連結、帳號或外掛設定。匯入只替換檔案列出的值；遺漏設定和空白值保留原有含義。"
 
+msgid "Jump to month"
+msgstr "按年月直達"
+
+msgid "M"
+msgstr "n月"
+
 msgid "F Y"
 msgstr "Y年n月"
 
@@ -601,6 +607,9 @@ msgstr "搜尋建議"
 
 msgid "Search this site"
 msgstr "搜尋本站內容"
+
+msgid "Clear filters and search again with the original keywords"
+msgstr "清除篩選，用原關鍵字再搜尋"
 
 msgid "Search: %s"
 msgstr "搜尋：%s"
