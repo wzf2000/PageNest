@@ -2,8 +2,8 @@
 return [
     'css' => [
         'layout.css',
-        '0cf641084f8379688dc2e61915f65d1916ed8968639007dd7bca9774da17d484',
-        'fa17cdf064ff96d9d9219a86ed84c5489d0b6db1a2bd5ce564644804ff0303ab',
+        'f5c085a28b138cc03374215f362263c24215d42e2ab0985d06eaed0726e7b406',
+        '3f9f421388021077361619f84e1f78d5b272ecf67e2e2879c6fec4a5519649ff',
     ],
     'editorial' => [
         'editorial.css',
@@ -57,13 +57,13 @@ return [
     ],
     'discovery_css' => [
         'discovery.css',
-        '333b2619c00d3876f8c9c7fe112f1f9113e1d32cc0999479f354a40cc06370dd',
-        '9e83848fb407d95caf8ff3a69ca85d6a5167573b5c4924186a5cb7259c2b9e2d',
+        '1bb1985d55fb57bafb5280d459ae8b283a53f7f857825a698c15793c22de6dfe',
+        'c6d41eecb215ba82bb327a4d176811c723a7817289dfb469ef673ab51e8dcda0',
     ],
     'discovery_js' => [
         'discovery.js',
-        'bb213ee2afa68d4c58e93d10a2ea7f178a0cc96d5312bdb02d0239aba3da3cdc',
-        'bb213ee2afa68d4c58e93d10a2ea7f178a0cc96d5312bdb02d0239aba3da3cdc',
+        'b7bd1b8325a88565ff44d8b4729428e72351fcbb603d6debef3e77038d0b2fb7',
+        'b7bd1b8325a88565ff44d8b4729428e72351fcbb603d6debef3e77038d0b2fb7',
     ],
     'js' => [
         'navigation.js',
@@ -87,13 +87,13 @@ return [
     ],
     'reading_tools_js' => [
         'reading-tools.js',
-        '0900f2edfdbacd621c74e680b5a12657f583a464e2d2cb531a78daa8b3e874a9',
-        '0900f2edfdbacd621c74e680b5a12657f583a464e2d2cb531a78daa8b3e874a9',
+        '8ddbfb2b0010e6899a1aa811b4aa0d182620f822ecb53c8ab359a13375e2f435',
+        '8ddbfb2b0010e6899a1aa811b4aa0d182620f822ecb53c8ab359a13375e2f435',
     ],
     'reading_tools_css' => [
         'reading-tools.css',
-        'ebf5bc1c6631035f606c7c9f360799dfd687b19a85125fc0598c0234b5f67590',
-        '7e1cf8bd1b1a73436bd1776478c30b216b54ec2695dfe54ccc311b886865e996',
+        '5fa73629efed2f67f6349f904b2beaeaa5b9519990c63ca4374e09fe3c115ad8',
+        'fa208d27d48b892125b7ee729c24cce62d33aa43b5da6ca1981a5e4bfcf0ddfd',
     ],
     'reading' => [
         'reading.js',
@@ -102,8 +102,8 @@ return [
     ],
     'login' => [
         'login.css',
-        '692fa0bae9c6cab81cf497e6dd6068d9f8b3c7df12d7db5bfcb115313edcfb3a',
-        'ae27a72b7d2224e6b26ce4b5a7e8f7a9331d728c968bbd9ffb9d55da12e1f70e',
+        'ebc69cd399f9c91ebc6ecbe14d4d3ddbb7c17e3b3b8a30aaba6e01a73797b96f',
+        '1f6859d43dc00d5a6cb9a709596f7ce09971facf6caec9be2c897c39b8a90aaa',
     ],
     'login_js' => [
         'login.js',

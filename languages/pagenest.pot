@@ -14,14 +14,14 @@ msgid_plural "%s comments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: reading.php:184
+#: reading.php:185
 #, php-format
 msgid "%s public article, ordered by publication date."
 msgid_plural "%s public articles, ordered by publication date."
 msgstr[0] ""
 msgstr[1] ""
 
-#: reading.php:122
+#: reading.php:123
 #, php-format
 msgid "%s view"
 msgid_plural "%s views"
@@ -144,7 +144,7 @@ msgstr ""
 msgid "Appearance settings imported."
 msgstr ""
 
-#: i18n.php:46 presentation.php:116
+#: i18n.php:47 presentation.php:116
 msgid "Applied to this page; browser storage is unavailable."
 msgstr ""
 
@@ -192,7 +192,7 @@ msgstr ""
 msgid "Article line height"
 msgstr ""
 
-#: index.php:67
+#: index.php:95
 msgid "Article list pagination"
 msgstr ""
 
@@ -216,7 +216,7 @@ msgstr ""
 msgid "Articles"
 msgstr ""
 
-#: index.php:11 singular.php:19
+#: index.php:13 singular.php:19
 msgid "Articles and notes"
 msgstr ""
 
@@ -233,7 +233,7 @@ msgstr ""
 msgid "Asset: %s"
 msgstr ""
 
-#: browsing.php:13 reading.php:276
+#: browsing.php:13 reading.php:277
 msgid "Author"
 msgstr ""
 
@@ -263,8 +263,16 @@ msgstr ""
 msgid "Available"
 msgstr ""
 
-#: index.php:61
+#: index.php:57 index.php:89
 msgid "Back to home"
+msgstr ""
+
+#: reading-tools.php:57
+msgid "Back to reading"
+msgstr ""
+
+#: i18n.php:27
+msgid "Back to search results"
 msgstr ""
 
 #: theme.json
@@ -295,11 +303,11 @@ msgstr ""
 msgid "Body font"
 msgstr ""
 
-#: front-page.php:20
+#: front-page.php:20 index.php:62
 msgid "Browse articles"
 msgstr ""
 
-#: reading.php:91
+#: reading.php:92
 msgid "Browse categories"
 msgstr ""
 
@@ -311,7 +319,7 @@ msgstr ""
 msgid "By default, listings inherit the list style and show the sidebar. Grids adapt to the available width and use one column on narrow screens."
 msgstr ""
 
-#: reading.php:106
+#: reading.php:107
 msgid "By total views"
 msgstr ""
 
@@ -413,7 +421,7 @@ msgstr ""
 msgid "Community"
 msgstr ""
 
-#: reading.php:128
+#: reading.php:129
 msgid "Community and more"
 msgstr ""
 
@@ -569,7 +577,7 @@ msgstr ""
 msgid "Download appearance JSON"
 msgstr ""
 
-#: reading.php:311
+#: reading.php:312
 msgid "Edit"
 msgstr ""
 
@@ -626,11 +634,11 @@ msgstr ""
 msgid "Export only saved palettes, colors and dimensions. Articles, media IDs, links, accounts and plugin settings are excluded. Import replaces only the listed values; omitted settings and empty values retain their meaning."
 msgstr ""
 
-#: reading.php:171
+#: reading.php:172
 msgid "F Y"
 msgstr ""
 
-#: browsing.php:309 inc.php:165 inc.php:187 reading.php:284
+#: browsing.php:309 inc.php:176 inc.php:198 reading.php:285
 msgid "F j, Y"
 msgstr ""
 
@@ -638,7 +646,7 @@ msgstr ""
 msgid "Featured articles"
 msgstr ""
 
-#: index.php:36
+#: index.php:38 index.php:51
 msgid "Find content"
 msgstr ""
 
@@ -806,7 +814,7 @@ msgstr ""
 msgid "Join the discussion →"
 msgstr ""
 
-#: reading.php:196
+#: reading.php:197
 msgid "Jump to month"
 msgstr ""
 
@@ -870,7 +878,7 @@ msgstr ""
 msgid "Log in"
 msgstr ""
 
-#: reading.php:307
+#: reading.php:308
 msgid "Log in to reply"
 msgstr ""
 
@@ -878,7 +886,7 @@ msgstr ""
 msgid "Login and registration"
 msgstr ""
 
-#: reading.php:203
+#: reading.php:204
 msgid "M"
 msgstr ""
 
@@ -946,7 +954,7 @@ msgstr ""
 msgid "Next article"
 msgstr ""
 
-#: index.php:75
+#: index.php:103
 msgid "Next page"
 msgstr ""
 
@@ -954,7 +962,7 @@ msgstr ""
 msgid "Next page →"
 msgstr ""
 
-#: index.php:57
+#: index.php:85
 msgid "No content found"
 msgstr ""
 
@@ -962,7 +970,7 @@ msgstr ""
 msgid "No public articles yet."
 msgstr ""
 
-#: i18n.php:30
+#: i18n.php:31
 msgid "No suggestions found. Try another keyword or submit your search."
 msgstr ""
 
@@ -990,7 +998,7 @@ msgstr ""
 msgid "Page layouts"
 msgstr ""
 
-#: index.php:9
+#: index.php:11
 msgid "Page not found"
 msgstr ""
 
@@ -1026,7 +1034,7 @@ msgstr ""
 msgid "Paste appearance JSON"
 msgstr ""
 
-#: reading.php:105
+#: reading.php:106
 msgid "Popular articles"
 msgstr ""
 
@@ -1054,7 +1062,7 @@ msgstr ""
 msgid "Previous article"
 msgstr ""
 
-#: index.php:73
+#: index.php:101
 msgid "Previous page"
 msgstr ""
 
@@ -1062,7 +1070,7 @@ msgstr ""
 msgid "Primary navigation"
 msgstr ""
 
-#: inc.php:110 singular.php:21 singular.php:28
+#: inc.php:119 singular.php:21 singular.php:28
 msgid "Private"
 msgstr ""
 
@@ -1086,7 +1094,7 @@ msgstr ""
 msgid "Reading palette"
 msgstr ""
 
-#: i18n.php:41
+#: i18n.php:42
 msgid "Reading preferences saved."
 msgstr ""
 
@@ -1138,11 +1146,11 @@ msgstr ""
 msgid "Replace this answer with the prerequisites and any helpful introductory reading."
 msgstr ""
 
-#: comments.php:23 reading.php:306
+#: comments.php:23 reading.php:307
 msgid "Reply"
 msgstr ""
 
-#: comments.php:42 reading.php:291
+#: comments.php:42 reading.php:292
 #, php-format
 msgid "Reply to %s"
 msgstr ""
@@ -1187,12 +1195,12 @@ msgstr ""
 msgid "Search this site"
 msgstr ""
 
-#: index.php:13
+#: index.php:15
 #, php-format
 msgid "Search: %s"
 msgstr ""
 
-#: i18n.php:27
+#: i18n.php:28
 msgid "Searching…"
 msgstr ""
 
@@ -1285,11 +1293,11 @@ msgstr ""
 msgid "Site background"
 msgstr ""
 
-#: i18n.php:40
+#: i18n.php:41
 msgid "Site defaults restored."
 msgstr ""
 
-#: i18n.php:42
+#: i18n.php:43
 msgid "Site defaults restored; browser storage is unavailable."
 msgstr ""
 
@@ -1358,7 +1366,7 @@ msgstr ""
 msgid "Submit the form from the settings page."
 msgstr ""
 
-#: index.php:27
+#: index.php:29
 msgid "Subscribe to this category via RSS"
 msgstr ""
 
@@ -1370,11 +1378,11 @@ msgstr ""
 msgid "Suggest how readers can check their understanding and choose the next reading."
 msgstr ""
 
-#: i18n.php:34
+#: i18n.php:35
 msgid "Suggestions are unavailable. Press Enter to continue searching."
 msgstr ""
 
-#: i18n.php:29
+#: i18n.php:30
 #, php-format
 msgid "Suggestions: %s. Submit your search for all results."
 msgstr ""
@@ -1452,7 +1460,7 @@ msgstr ""
 msgid "This WordPress version does not provide the native Font Library. System font stacks remain available."
 msgstr ""
 
-#: inc.php:137
+#: inc.php:148
 msgid "This article requires a password."
 msgstr ""
 
@@ -1513,7 +1521,7 @@ msgstr ""
 msgid "Transfer appearance settings"
 msgstr ""
 
-#: index.php:58
+#: index.php:86
 msgid "Try another keyword or return to the home page to keep browsing."
 msgstr ""
 
@@ -1581,7 +1589,7 @@ msgstr ""
 msgid "Wide page"
 msgstr ""
 
-#: index.php:7
+#: index.php:9
 msgid "Write and share"
 msgstr ""
 
@@ -1593,7 +1601,7 @@ msgstr ""
 msgid "You do not have permission to manage theme settings."
 msgstr ""
 
-#: reading.php:295
+#: reading.php:296
 msgid "Your comment is awaiting moderation."
 msgstr ""
 

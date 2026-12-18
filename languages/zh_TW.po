@@ -1178,5 +1178,11 @@ msgstr "閱讀與更多"
 msgid "Share article"
 msgstr "分享文章"
 
+msgid "Back to reading"
+msgstr "回到跳轉前"
+
 msgid "Site tools"
 msgstr "網站工具"
+
+msgid "Back to search results"
+msgstr "返回搜尋結果"

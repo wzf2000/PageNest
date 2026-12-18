@@ -11,6 +11,7 @@
       settings: 'Reading settings',
       share: 'Share article',
       close: 'Close',
+      returnToReading: 'Back to reading',
       ...window.pagenestReadingToolsL10n,
     };
     const element = (tag, cls, text) => {
@@ -26,6 +27,7 @@
       settings: 'M4 7h16M4 17h16M8 4v6m8 4v6',
       share: 'M12 16V3m-5 5 5-5 5 5M5 13v8h14v-8',
       close: 'm6 6 12 12M18 6 6 18',
+      returnToReading: 'm9 5-6 6 6 6M3 11h11a7 7 0 0 1 7 7v1',
     };
     function button(label, kind, action) {
       const node = element('button', 'pagenest-reading-tool');
@@ -85,6 +87,7 @@
         },
       });
     });
+    moreButton.title = t.more;
     const prefs = document.querySelector('[data-pagenest-reader-preferences]');
     if (prefs) {
       const settings = panel(t.settings);
@@ -114,6 +117,8 @@
       const mobile = matchMedia('(max-width:767px)');
       const control = button(t.contents, 'contents', () => {
         const { dialog } = contents;
+        // The discussion panel closes inline directories, including this one.
+        toc.open = true;
         overlays.open(dialog, { trigger: control });
         // Follow the current row once on open, without expanding a collapsed branch,
         // moving focus off Close or scrolling the article behind the sheet.
@@ -142,19 +147,123 @@
         document.dispatchEvent(new Event('pagenest-toc-place-request')),
       );
       place();
-      contents.body.addEventListener(
+      // One transient position for a native directory jump. Never rewrite the
+      // fragment or the browser's own back/forward entries.
+      const body = article.querySelector('.pagenest-article-body');
+      const readingLine = () =>
+        parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue('--pagenest-anchor-top'),
+        ) || 100;
+      let origin = null;
+      const clear = () => {
+        origin = null;
+        back.remove();
+      };
+      const back = button(t.returnToReading, 'returnToReading', () => {
+        if (!origin) return;
+        const { node, offset, y } = origin;
+        clear();
+        let point = node;
+        // Respect a disclosure the reader closed since leaving this paragraph.
+        for (
+          let fold = node?.closest('details');
+          fold;
+          fold = fold.parentElement?.closest('details')
+        ) {
+          if (!fold.open) point = fold.querySelector('summary');
+        }
+        if (point && article.contains(point) && !point.getClientRects().length)
+          window.MarkBridgeTeaching?.revealTarget?.(point);
+        const visible = point && article.contains(point) && point.getClientRects().length;
+        const top = visible
+          ? scrollY +
+            point.getBoundingClientRect().top -
+            readingLine() -
+            (point === node ? offset : 0)
+          : y;
+        scrollTo({ top, behavior: 'instant' });
+        const focus = visible ? point : article;
+        if (!focus.hasAttribute('tabindex') && focus.tabIndex < 0) {
+          focus.setAttribute('tabindex', '-1');
+          focus.addEventListener('blur', () => focus.removeAttribute('tabindex'), { once: true });
+        }
+        focus.focus({ preventScroll: true });
+      });
+      back.classList.add('pagenest-reading-return');
+      const remember = (link, event) => {
+        if (
+          !body ||
+          body.offsetHeight < innerHeight * 2 ||
+          toc.querySelectorAll('.pagenest-toc-row a').length < 2
+        )
+          return;
+        let id;
+        try {
+          id = decodeURIComponent(link.hash.slice(1));
+        } catch {
+          return;
+        }
+        const target = document.getElementById(id);
+        if (!target || !body.contains(target)) return;
+        const line = readingLine();
+        if (target.getClientRects().length) {
+          const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || line;
+          const delta = target.getBoundingClientRect().top - margin;
+          if (
+            Math.abs(delta) < 2 ||
+            (delta > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1)
+          )
+            return;
+        }
+        // Probe the text and nearby whitespace only on activation. A paragraph
+        // reference survives text resizing and content expanding above the reader.
+        const rect = body.getBoundingClientRect();
+        let node;
+        for (const dy of [2, 44, 88]) {
+          const item = document
+            .elementFromPoint(rect.left + rect.width / 2, line + dy)
+            ?.closest('h1,h2,h3,h4,h5,h6,p,li,pre,blockquote,summary,figure,table');
+          if (item && article.contains(item) && !toc.contains(item)) {
+            node = item;
+            // Prefer the next block over a clipped last line beneath the header.
+            const bounds = item.getBoundingClientRect();
+            if (bounds.top >= line - 4 || bounds.bottom >= line + 32) break;
+          }
+        }
+        const spot = {
+          node,
+          offset: node ? node.getBoundingClientRect().top - line : 0,
+          y: scrollY,
+          hash: link.hash,
+        };
+        requestAnimationFrame(() => {
+          if (event.defaultPrevented || location.hash !== spot.hash) return;
+          origin = spot;
+          if (!back.isConnected) control.after(back);
+        });
+      };
+      addEventListener('pagehide', clear);
+      addEventListener('hashchange', () => {
+        if (origin && location.hash !== origin.hash) clear();
+      });
+      toc.addEventListener(
         'click',
         (e) => {
+          const link = e.target.closest('.pagenest-toc-row a[href^="#"]');
           if (
-            !e.defaultPrevented &&
-            e.button === 0 &&
-            !e.metaKey &&
-            !e.ctrlKey &&
-            !e.shiftKey &&
-            !e.altKey &&
-            e.target.closest('a[href]')
+            !link ||
+            e.defaultPrevented ||
+            e.button !== 0 ||
+            e.metaKey ||
+            e.ctrlKey ||
+            e.shiftKey ||
+            e.altKey
           )
-            overlays.close(contents.dialog);
+            return;
+          // Close first so the phone's sticky header and reading position are
+          // restored, then capture before the target's teaching fold opens.
+          if (contents.dialog.open) overlays.close(contents.dialog);
+          remember(link, e);
         },
         true,
       );
