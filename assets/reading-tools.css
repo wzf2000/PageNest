@@ -1,4 +1,15 @@
 /* Reading actions share native dialogs; the article never becomes a fixed canvas. */
+/* Do not flash inline controls above or after the text before their dialogs
+   are ready. Without scripts the pending class is never added. */
+.pagenest-reading-pending .pagenest-reading-grid .pagenest-reader-preferences,
+.pagenest-reading-pending .pagenest-article-body > .pn-reading-article[data-pagenest-generated] {
+  display: none;
+}
+@media (max-width: 767px) {
+  .pagenest-reading-pending .pagenest-article-body > .pagenest-mobile-toc {
+    display: none;
+  }
+}
 html.pagenest-overlay-open,
 html.pagenest-overlay-open body {
   overflow: hidden !important;
@@ -319,4 +330,174 @@ html.pagenest-overlay-open {
   .pagenest-site .pagenest-reading-grid .pagenest-comments {
     margin-inline: 20px;
   }
+}
+
+/* Keep long-article finding local to the same scroll surface as the directory. */
+.pagenest-toc:has(> .pagenest-toc-bar) {
+  overflow-anchor: none;
+}
+.pagenest-toc-bar {
+  position: sticky;
+  top: max(0px, calc(var(--pagenest-rail-actions-height, 0px) - 8px));
+  z-index: 1;
+  background: var(--pagenest-background);
+  padding-block: 6px;
+  margin-block-start: 6px;
+}
+.pagenest-toc-bar .pagenest-toc-controls {
+  align-items: center;
+  margin: 0;
+}
+.pagenest-toc-bar [hidden],
+.pagenest-toc-filtered .pagenest-toc-toggle,
+.pagenest-toc-filtered li[hidden] {
+  display: none !important;
+}
+.pagenest-toc-bar .pagenest-toc-find {
+  position: relative;
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-inline: 8px;
+  color: var(--pagenest-accent);
+  background: transparent;
+  font-weight: 600;
+  font-size: 13px;
+}
+.pagenest-toc-find::before {
+  content: '';
+  box-sizing: border-box;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  transform: translateY(-1px);
+}
+.pagenest-toc-find::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 16px;
+  top: calc(50% + 4px);
+  width: 6px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+[dir='rtl'] .pagenest-toc-find::after {
+  transform: rotate(-45deg);
+}
+.pagenest-toc-finder,
+.pagenest-toc-finder > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  color: var(--pagenest-text);
+  font: 14px/1.5 var(--pagenest-body-font, sans-serif);
+}
+.pagenest-toc-finder > div {
+  flex-basis: 100%;
+  min-width: 0;
+}
+.pagenest-toc-finder input {
+  box-sizing: border-box;
+  min-width: 0;
+  flex: 1 1 0;
+  width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--pagenest-muted);
+  border-radius: 6px;
+  background: var(--pagenest-surface);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+.pagenest-toc-finder [role='status'] {
+  margin-inline-end: auto;
+  padding-inline: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.pagenest-toc-finder button {
+  min-width: 44px;
+  min-height: 40px;
+  border: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--pagenest-accent);
+  background: var(--pagenest-soft);
+}
+.pagenest-toc-finder > button[aria-label] {
+  font-size: 18px;
+}
+.pagenest-toc-finder > button:last-child {
+  background: var(--pagenest-accent);
+  color: var(--pagenest-surface) !important;
+  font-weight: 600;
+}
+.pagenest-toc-finder input:focus,
+.pagenest-toc-finder button:hover {
+  outline: 2px solid var(--pagenest-accent);
+  outline-offset: -2px;
+}
+.pagenest-toc-filtered .pagenest-toc-row a {
+  font-size: calc(13px * var(--pagenest-font-scale, 1));
+  line-height: 1.5;
+  padding: 7px 10px;
+  border-radius: 4px;
+}
+.pagenest-toc-filtered .pagenest-toc-row:not(.pagenest-toc-selected) a {
+  border-color: transparent;
+  background: none;
+}
+.pagenest-toc-filtered .pagenest-toc-match a {
+  color: var(--pagenest-text) !important;
+  font-size: calc(14px * var(--pagenest-font-scale, 1));
+  padding-block: 11px;
+}
+.pagenest-toc-filtered .pagenest-toc-contains-current {
+  box-shadow: none;
+  background: none;
+}
+.pagenest-toc-filtered .pagenest-toc-leaf {
+  padding: 0;
+}
+.pagenest-toc-filtered .pagenest-toc-row.pagenest-toc-selected a {
+  color: var(--pagenest-accent) !important;
+  border-inline-start-color: currentColor;
+  background: var(--pagenest-soft);
+  font-weight: 650;
+}
+.pagenest-mobile-toc .pagenest-toc-bar {
+  position: static;
+  background: var(--pagenest-surface);
+}
+.pagenest-mobile-toc .pagenest-toc-bar button {
+  min-height: 44px;
+}
+.pagenest-article[data-reader-palette]
+  .pagenest-mobile-toc
+  .pagenest-toc-finder
+  > button:last-child {
+  color: var(--pagenest-surface) !important;
+}
+.pagenest-reading-dialog .pagenest-toc-bar {
+  position: sticky;
+  top: 69px;
+  margin: 0;
+}
+.pagenest-reading-dialog:has(.pagenest-toc-finding) {
+  height: 85dvh;
+}
+.pagenest-mobile-toc.pagenest-toc-finding:not(dialog *) nav {
+  height: 45vh;
+}
+.pagenest-toc-bar + nav a,
+.pagenest-toc-bar + nav button {
+  scroll-margin-block-start: calc(var(--pagenest-rail-actions-height, 0px) + 56px);
+}
+.pagenest-toc-finding nav a {
+  scroll-margin-block-start: calc(var(--pagenest-rail-actions-height, 0px) + 112px);
 }

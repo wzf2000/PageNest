@@ -22,6 +22,12 @@ function pagenest_script_translations(): array
             'expandAll' => __('Expand all', 'pagenest'),
             'collapseAll' => __('Collapse all', 'pagenest'),
             'currentPosition' => __('Contains the current reading position', 'pagenest'),
+            'find' => __('Find headings', 'pagenest'),
+            'cancel' => __('Cancel', 'pagenest'),
+            'previousMatch' => __('Previous match', 'pagenest'),
+            'nextMatch' => __('Next match', 'pagenest'),
+            'noMatch' => __('No matching headings', 'pagenest'),
+            'go' => __('Go', 'pagenest'),
         ],
         'pagenest-discovery' => [
             'backToSearch' => __('Back to search results', 'pagenest'),
@@ -58,7 +64,8 @@ function pagenest_localize_scripts(): void
         'pagenest-reader-preferences' => 'pagenestReaderL10n',
     ];
     foreach (pagenest_script_translations() as $handle => $strings) {
-        if (wp_script_is($handle, 'enqueued')) {
+        // A late dependency can still request the registered table wrapper.
+        if (wp_script_is($handle, $handle === 'pagenest-content' ? 'registered' : 'enqueued')) {
             wp_localize_script($handle, $names[$handle], $strings);
         }
         if (

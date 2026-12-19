@@ -245,6 +245,24 @@ msgstr "設定首頁專題卡片、簡介與狀態。"
 msgid "Contains the current reading position"
 msgstr "包含當前閱讀位置"
 
+msgid "Find headings"
+msgstr "尋找標題"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Previous match"
+msgstr "上一個符合項目"
+
+msgid "Next match"
+msgstr "下一個符合項目"
+
+msgid "No matching headings"
+msgstr "沒有符合的標題"
+
+msgid "Go"
+msgstr "前往"
+
 msgid "Content guide"
 msgstr "內容導覽"
 
@@ -394,6 +412,9 @@ msgstr "首頁專題"
 
 msgid "Horizontally scrollable table"
 msgstr "可橫向捲動的表格"
+
+msgid "Wrap lines"
+msgstr "自動折行"
 
 msgid "Import and save appearance"
 msgstr "匯入並儲存視覺設定"

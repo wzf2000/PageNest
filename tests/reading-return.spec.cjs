@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./keyboard-fixture.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const manifest = fs.readFileSync(path.join(__dirname, '../assets/manifest.php'), 'utf8');
@@ -60,6 +60,7 @@ async function landed(page, id) {
 
 test('return keeps an original heading through a fold change and a font change', async ({
   page,
+  fullTab,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await fixture(
@@ -78,13 +79,13 @@ test('return keeps an original heading through a fold change and a font change',
   await page.locator('[data-reader-preference="size"][value="22"]').check();
   await page.keyboard.press('Escape');
   await page.keyboard.press('Escape');
-  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Shift+' + fullTab);
   await expect(page.locator(back)).toBeFocused();
   await page.keyboard.press('Space');
   await expect(source).toBeFocused();
   expect(Math.abs((await source.boundingBox()).y - y)).toBeLessThan(2);
   await expect(page.locator(back)).toHaveCount(0);
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(fullTab);
   await expect(source).not.toHaveAttribute('tabindex');
 });
 

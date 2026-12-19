@@ -46,6 +46,21 @@
 
 `pagenest_search_endpoint` 可返回同源公开 GET 接口，参数 `q`、`kind`，响应为 `items` 数组（`id`、`title`、`url`、`kind_label`）；主题不发送身份凭据，拒绝跨源结果 URL。`pagenest_search_kinds` 扩展筛选名称，服务端必须自行执行相同的访问与范围检查。默认原生搜索不要求 Companion。
 
+## 目录中的本页查找
+
+查找复用 `assets/reading.js` 生成的目录树、原始链接与折叠控件。目录标签在数学排版前读取，公式以 `data-mbb-tex` 中的源文本参与匹配，主题不重写已排版节点。按 NFKC 规范化、去掉两端空白、合并连续空白并转小写后，以字面子串匹配。启用条件为至少 13 个非空标签且至少有两种不同的规范化文本。
+
+目录查找沿用阅读脚本的 `pagenestReadingL10n` 文案和阅读工具样式。过滤不会调用站内搜索接口。跳转仍通过原链接触发，保留教学目标展开、片段定位和适用时的 “回到跳转前”。退出查找时清空输入并恢复目录分支。扩展生成的辅助节点应沿用 `data-mbb-generated` 或 `data-pagenest-generated` 标记。
+
+## 按页加载资源
+
+在提供 `wp_before_include_template` 动作的 WordPress 上，主题按最终模板判断是否需要正文和阅读页头资源。子主题、未知模板、预览、自定义器和单篇文章保留原有加载方式。主题仍注册资源，扩展可以显式声明依赖。以下两个布尔过滤器允许扩展按需返回 `true` 恢复自动加载。
+
+- `pagenest_enqueue_content_assets` 控制 `pagenest-content` 样式和脚本。主题自己的搜索或 404 列表模板在没有文章正文、归档说明和已配置的页眉页脚内容区时可省略这组资源。
+- `pagenest_enqueue_header_reading` 控制 `pagenest-header-reading` 脚本。访客未登录且看不到管理栏时，主题内置的非文章模板可省略该脚本。页头样式和共享弹层脚本仍可用。
+
+原生代码折行使用 `pagenest-native-code` 样式和脚本。主题检查当前公开文章保存的静态区块，不为检测运行短代码或渲染动态区块。可识别的容器包括组、分栏、引用和折叠区。独立的 `pre > code` 只有实际溢出时才需要开关。主题保留 Prism 的复制控件和源文本，折行后重新对齐现有行号。MarkBridge 管理的文章、受管代码、编辑区及工具保留各自的显示逻辑。缺少所需的 HTML 处理器或资源清单条目时，主题跳过增强。
+
 ## 浏览编排与本地阅读偏好（1.2）
 
 `browsing.php` 与 `home-sections.php` 负责首页模块和列表选项，不注册业务数据。模块键为 `topics/latest/authors/featured/updated/destinations`，开关和顺序分别为 `pagenest_home_{key}_enabled` / `pagenest_home_{key}_order`；精选／导览用 `pagenest_home_{key}_{0..3}` 引用原 post ID。每次渲染重新核对公开无密码、类型和去重，不以登录权限扩大推荐可见性。

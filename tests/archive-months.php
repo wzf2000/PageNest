@@ -88,25 +88,68 @@ $dates = ['2026-10', '2026-10', '2026-01', '2025-12', '2024-05', '2024-01', '201
 $empty = archive_fixture([]);
 archive_check(!str_contains($empty, '<section') && !str_contains($empty, '<details'), 'Empty');
 $short = archive_fixture(array_slice($dates, 0, 6));
-archive_check(!str_contains($short, '<details'), 'Five distinct months need no index');
+archive_check(
+    !str_contains($short, '<details') && !str_contains($short, 'pagenest-archive-switch'),
+    'Five distinct months need neither an index nor section links',
+);
 $long = archive_fixture($dates);
 archive_check(substr_count($long, '<summary') === 1 && str_contains($long, '按年月直达'), 'Index');
 archive_check(substr_count($long, '<strong>') === 4, 'Year groups');
-foreach (array_unique($dates) as $month) {
+$index_html = strstr($long, '</details>', true);
+$months = array_values(array_unique($dates));
+archive_check(
+    substr_count($long, 'class="pagenest-archive-switch"') === count($months),
+    'One group per target',
+);
+foreach ($months as $i => $month) {
     $id = 'pagenest-archive-' . $month;
-    archive_check(substr_count($long, 'href="#' . $id . '"') === 1, 'Link ' . $month);
+    archive_check(substr_count($index_html, 'href="#' . $id . '"') === 1, 'Link ' . $month);
     archive_check(substr_count($long, 'id="' . $id . '" tabindex="-1"') === 1, 'Target ' . $month);
+    archive_check(
+        preg_match(
+            '~<nav class="pagenest-archive-switch" aria-labelledby="' . $id . '">(.*?)</nav>~s',
+            $long,
+            $group,
+        ) === 1,
+        'The heading labels its section links',
+    );
+    preg_match_all('~href="#pagenest-archive-([^"]+)"~', $group[1], $links);
+    $expected = array_filter([$months[$i - 1] ?? null, 'index', $months[$i + 1] ?? null]);
+    archive_check(
+        $links[1] === array_values($expected),
+        'Adjacent non-empty months including gaps and endpoints ' . $month,
+    );
 }
 archive_check(str_contains($long, 'aria-label="2026年1月">1月</a>'), 'Local month at UTC boundary');
 $filtered = archive_fixture([...$dates, '2026-01']);
 archive_check(substr_count($filtered, 'id="pagenest-archive-2026-01"') === 1, 'No duplicate IDs');
+archive_check(
+    substr_count($filtered, 'class="pagenest-archive-switch"') === count($months),
+    'Repeated months add no extra link group',
+);
+archive_check(
+    str_contains($filtered, 'href="#pagenest-archive-2024-05">2024年5月</a>'),
+    'A neighbor is labeled with the destination year and month',
+);
 preg_match_all('~/entry-(\d+)/~', $filtered, $ids);
 archive_check($ids[1] === array_map('strval', range(0, count($dates))), 'Filter order preserved');
-archive_check(str_contains(archive_fixture($dates, 'zh_TW'), '按年月直達'), 'Traditional Chinese');
+$traditional = archive_fixture($dates, 'zh_TW');
+archive_check(
+    str_contains($traditional, '按年月直達') && str_contains($traditional, '返回目錄'),
+    'Traditional Chinese',
+);
 $english = archive_fixture($dates, 'en_US');
 archive_check(
     str_contains($english, 'Jump to month') &&
+        str_contains($english, 'Return to contents') &&
         str_contains($english, 'href="#pagenest-archive-2018-03" aria-label="March 2018">Mar</a>'),
     'Localized month labels and stable IDs',
 );
-echo "Archive index, single query, local dates, filter order, thresholds and locales passed\n";
+if (($argv[1] ?? '') === '--html') {
+    // Keep ample articles after each destination for real fragment scrolling in both viewports.
+    echo archive_fixture(
+        array_merge(...array_map(fn($month) => array_fill(0, 10, $month), $months)),
+    );
+} else {
+    echo "Archive index, adjacent months, single query, local dates, filter order, thresholds and locales passed\n";
+}

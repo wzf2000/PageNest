@@ -2,8 +2,8 @@
 return [
     'css' => [
         'layout.css',
-        'f5c085a28b138cc03374215f362263c24215d42e2ab0985d06eaed0726e7b406',
-        '3f9f421388021077361619f84e1f78d5b272ecf67e2e2879c6fec4a5519649ff',
+        'e354ee6171bff844c1f1157cc14f11394da249a5189441927a8434fed5834093',
+        '01a49e7eff61ee1831228290b94202b4fce958d7ba3ad52f32a71f7c7e17148c',
     ],
     'editorial' => [
         'editorial.css',
@@ -57,8 +57,8 @@ return [
     ],
     'discovery_css' => [
         'discovery.css',
-        '1bb1985d55fb57bafb5280d459ae8b283a53f7f857825a698c15793c22de6dfe',
-        'c6d41eecb215ba82bb327a4d176811c723a7817289dfb469ef673ab51e8dcda0',
+        'c4a7d2aa28de0bd9c19a256b021fff4008b0db469729ec3278c1f0b4dff59827',
+        '768156941b49edd5af8a8895a116beb8c481019117dc5caf64a9089af0acaf98',
     ],
     'discovery_js' => [
         'discovery.js',
@@ -67,8 +67,8 @@ return [
     ],
     'js' => [
         'navigation.js',
-        'ad8ca1cb7116bcd4e8d66bb9e7e4b5f77eb6226ee4624dd553c18cee9fa0dcb0',
-        'ad8ca1cb7116bcd4e8d66bb9e7e4b5f77eb6226ee4624dd553c18cee9fa0dcb0',
+        'a8e0dc153b63e59eb007683b9bf4a3771146e5274d5236c3a28a384fb933f826',
+        'a8e0dc153b63e59eb007683b9bf4a3771146e5274d5236c3a28a384fb933f826',
     ],
     'overlays_js' => [
         'overlays.js',
@@ -82,8 +82,8 @@ return [
     ],
     'header_reading_css' => [
         'header-reading.css',
-        '263c0065b7f90c7dbe79fe1203ecb9e6c62ff4f50061d084d172dd378dc49601',
-        '326ca4134c236005ebdc1cc47bc1c8f2473bb76915c9e9fcbb35eee0de97e1e0',
+        'aacbdac9a0ce079e39ba222dfd8363912b94740296dbbae8f5f225101b8e4032',
+        '284877e3197ac55a1a886f73a1666b9fcb08b1be8c1c5c0b43ff64522b564e39',
     ],
     'reading_tools_js' => [
         'reading-tools.js',
@@ -92,13 +92,13 @@ return [
     ],
     'reading_tools_css' => [
         'reading-tools.css',
-        '5fa73629efed2f67f6349f904b2beaeaa5b9519990c63ca4374e09fe3c115ad8',
-        'fa208d27d48b892125b7ee729c24cce62d33aa43b5da6ca1981a5e4bfcf0ddfd',
+        '9756a2c96d70baad4f39129e87af0526ec1fe65a94c501e46e580c819e254789',
+        'a157096e2378275a209bcf4241f67a47fb4bd485e79792aeeadc1f70c57e7dc6',
     ],
     'reading' => [
         'reading.js',
-        '558042336b54dbbb247c16d70ceb9bdf3058cd5861ee2c4f744a240e6e045cce',
-        '558042336b54dbbb247c16d70ceb9bdf3058cd5861ee2c4f744a240e6e045cce',
+        '19821560248a6568a8605b33055ac84dc682d083359feeb4b1b035bcc11ab35c',
+        '19821560248a6568a8605b33055ac84dc682d083359feeb4b1b035bcc11ab35c',
     ],
     'login' => [
         'login.css',
@@ -119,5 +119,15 @@ return [
         'content.js',
         '69a4b806296d76d24c0614666203d8db601df93bfd85f230e32d318a5270a35e',
         '69a4b806296d76d24c0614666203d8db601df93bfd85f230e32d318a5270a35e',
+    ],
+    'native_code_css' => [
+        'native-code.css',
+        '264398165fb92743bd64cd91e854a320349522ec6221133724705e15c3461feb',
+        '95296b028778cd55c4ea0f5a4c2c86edeca3a5e36ec7b42f1ddcd3b5127b52f0',
+    ],
+    'native_code_js' => [
+        'native-code.js',
+        '587523768b5c5e24a399803ac3e99b74b3cd4728696855bc14256f74a577e997',
+        '587523768b5c5e24a399803ac3e99b74b3cd4728696855bc14256f74a577e997',
     ],
 ];

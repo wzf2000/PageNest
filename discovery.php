@@ -83,6 +83,47 @@ function pagenest_search_param(string $key): string
 }
 
 /** Use the completed main query. Calling have_posts() here would fire loop hooks early. */
+function pagenest_search_scopes(
+    string $query,
+    string $kind,
+    string $category,
+    string $series,
+): array {
+    global $wp_query;
+    if (
+        !isset($wp_query) ||
+        !is_search() ||
+        is_404() ||
+        !$wp_query->is_main_query() ||
+        trim($query) === '' ||
+        // The header popover precedes this action, the page form follows it.
+        !did_action('pagenest_header_actions') ||
+        doing_action('pagenest_header_actions')
+    ) {
+        return [];
+    }
+    // Optional scopes may be unavailable even when their parameters are still in a URL.
+    $scopes = [];
+    $type = $wp_query->get('post_type');
+    if (
+        ($kind === 'post' && $type === 'post') ||
+        (in_array($kind, ['page', 'tool'], true) && $type === 'page')
+    ) {
+        $scopes['pn_kind'] = $kind;
+    }
+    $category_id = absint($category);
+    if ($category_id && in_array($category_id, (array) $wp_query->get('category__in'), true)) {
+        $scopes['pn_category'] = $category;
+    }
+    if ($series !== '') {
+        $meta = array_column((array) $wp_query->get('meta_query'), 'value', 'key');
+        if (($meta['_pagenest_series'] ?? null) === $series) {
+            $scopes['pn_series'] = $series;
+        }
+    }
+    return $scopes;
+}
+
 function pagenest_search_retry_url(
     string $query,
     string $kind,
@@ -94,26 +135,74 @@ function pagenest_search_retry_url(
         !isset($wp_query) ||
         !is_search() ||
         is_404() ||
-        !$wp_query->is_main_query() ||
-        $wp_query->is_paged() ||
         $wp_query->post_count !== 0 ||
         $wp_query->found_posts !== 0 ||
-        trim($query) === '' ||
-        // The header popover precedes this action, the page form follows it.
-        !did_action('pagenest_header_actions') ||
-        doing_action('pagenest_header_actions')
+        $wp_query->is_paged() ||
+        !pagenest_search_scopes($query, $kind, $category, $series)
     ) {
         return '';
     }
-    // Optional scopes may be unavailable even when their parameters are still in a URL.
-    $category_id = absint($category);
-    $meta =
-        $series !== '' ? array_column((array) $wp_query->get('meta_query'), 'value', 'key') : [];
-    $filtered =
-        ($kind !== 'all' && in_array($wp_query->get('post_type'), ['post', 'page'], true)) ||
-        ($category_id && in_array($category_id, (array) $wp_query->get('category__in'), true)) ||
-        ($series !== '' && ($meta['_pagenest_series'] ?? null) === $series);
-    return $filtered ? home_url('/?s=' . rawurlencode($query)) : '';
+    return home_url('/?s=' . rawurlencode($query));
+}
+
+/** Only carry forward scopes that are still available in this form. */
+function pagenest_search_filter_links(
+    string $query,
+    array $scopes,
+    array $kinds,
+    array $categories,
+    array $series,
+    string $sort,
+    bool $has_retry,
+): array {
+    global $wp_query;
+    if (!$scopes || (!$wp_query->post_count && !$has_retry)) {
+        return [];
+    }
+    $labels = [];
+    if (isset($scopes['pn_kind'])) {
+        $kind = $scopes['pn_kind'];
+        if (isset($kinds[$kind]) && ($kind !== 'tool' || $wp_query->get('post__in'))) {
+            $labels['pn_kind'] = [__('Content type', 'pagenest'), $kinds[$kind]];
+        }
+    }
+    if (isset($scopes['pn_category'])) {
+        foreach ($categories as $term) {
+            if ((string) $term->term_id === $scopes['pn_category']) {
+                $labels['pn_category'] = [__('Category', 'pagenest'), $term->name];
+                break;
+            }
+        }
+    }
+    if (isset($scopes['pn_series']) && in_array($scopes['pn_series'], $series, true)) {
+        $labels['pn_series'] = [__('Series', 'pagenest'), $scopes['pn_series']];
+    }
+    // A sort order alone does not restrict the search.
+    if (!$labels) {
+        return [];
+    }
+    $order = $wp_query->get('orderby');
+    if ($sort === 'modified' && is_array($order) && ($order['modified'] ?? '') === 'DESC') {
+        $scopes['pn_sort'] = $sort;
+        $labels['pn_sort'] = [__('Sort', 'pagenest'), __('Recently updated', 'pagenest')];
+    }
+    if ($has_retry && count($labels) === 1) {
+        // The existing retry already leads to this exact search.
+        return [];
+    }
+    $params = ['s' => $query] + array_intersect_key($scopes, $labels);
+    $path = '/' . ltrim((string) parse_url(home_url('/'), PHP_URL_PATH), '/\\');
+    $links = [];
+    foreach ($labels as $key => [$field, $value]) {
+        $remaining = $params;
+        unset($remaining[$key]);
+        $links[$key] = [
+            'url' => $path . '?' . http_build_query($remaining, '', '&', PHP_QUERY_RFC3986),
+            'field' => $field,
+            'value' => $value,
+        ];
+    }
+    return $links;
 }
 
 /** Escaping happens before adding the one supported highlight element. */

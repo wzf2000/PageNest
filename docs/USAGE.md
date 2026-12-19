@@ -4,16 +4,26 @@
 
 要求 WordPress 6.0+、PHP 8.0+。
 
-1. 在仓库的 **Releases** 中找到 1.8.10，下载主题安装包 `pagenest-1.8.10.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
+1. 从仓库 **Releases** 选择已发布的版本。1.8.13 对应的主题安装包为 `pagenest-1.8.13.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
 2. 在 WordPress 后台打开 “外观 → 主题 → 安装主题 → 上传主题”，上传 ZIP，安装并启用。
 3. 在 “外观 → 菜单” 分配 “全站主导航”。站点标题与 Logo 在 “外观 → 自定义 → 站点身份” 配置。
 4. 在 “外观 → 自定义 → PageNest 外观设计” 配置首页内容，发布后检查桌面和手机显示。
 
 主题是独立经典主题，无需安装父主题。未配置专题或作者时不会自动导入示例文章；预览图是合成演示内容。站点图片由使用者上传，并确认使用权。
 
+手机上可以从底部工具栏打开目录，或在 “阅读与更多” 里调整阅读设置。网速较慢时，正文会先显示。若工具栏加载失败，已就绪的目录和设置会直接显示在页面里。
+
 ## Installation
 
-PageNest 1.8.10 requires WordPress 6.0 or later and PHP 8.0 or later. Download `pagenest-1.8.10.zip` from the 1.8.10 release under **Releases**. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
+PageNest 1.8.13 requires WordPress 6.0 or later and PHP 8.0 or later. Check **Releases** for available versions. The installable archive for this version is `pagenest-1.8.13.zip`. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
+
+On phones, open **Contents** or choose **Reading and more** to adjust your reading settings. On slow connections you can start reading while the controls load. If the toolbar fails to load, the available controls appear in the page.
+
+In an article with at least 13 nonempty table of contents entries and at least two different heading labels, open the table of contents and choose **Find headings**. Enter part of a heading. Use the up and down arrows to review matches in context. Press Enter, choose **Go** or follow a heading link to jump. **Cancel** or Escape restores your place in the table of contents and its collapsed branches. PageNest searches only this page’s heading labels and does not send or save the search text. The control requires JavaScript and is unavailable on password-protected articles.
+
+Choose **Wrap lines** above an overflowing native code block in an eligible public post. The setting applies to that block for this visit. Turning it off restores the previous horizontal position. Wrapping preserves the original text and line breaks. Without JavaScript or the required browser and WordPress features, the original block remains available.
+
+On the home page, **Latest articles** jumps to the list on the same page. **Browse articles** still opens the posts page. In an archive with at least six distinct months, choose a month to see links to neighboring months with posts and **Return to contents**. On a filtered results page, choose the × next to a filter to drop just that condition. Keyboard navigation and search also work better on small screens with enlarged text.
 
 After jumping to another section in a long article, choose **Back to reading** to return to the paragraph you left. Only the latest jump is kept. If you open a public post in the same tab from search results, supported browsers offer **Back to search results** to restore the filters and focus the post title. You can still use the browser’s Back button.
 
@@ -21,7 +31,7 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 
 ## 导航与失效链接
 
-手机端的多级菜单共用一个滚动区域。按 Escape 逐层收起菜单，按 Tab 离开菜单后，已展开的菜单会收起。打开失效链接时，可以在 404 页面直接搜索或回到首页。如果站点给文章列表设置了单独的地址，还能选择 “浏览文章”。
+手机端的多级菜单共用一个滚动区域。放大文字后，顶栏搜索框中的内容类型和更多筛选可换行排列。关闭 JavaScript 时，窄屏搜索表单会在展开的菜单上方打开。使用 Tab 或 Shift+Tab 时，主题会尽量让正文中的焦点避开固定页头。按 Escape 逐层收起菜单，按 Tab 离开菜单后，已展开的菜单会收起。打开失效链接时，可以在 404 页面直接搜索或回到首页。如果站点给文章列表设置了单独的地址，还能选择 “浏览文章”。
 
 ## 配置入口与优先顺序
 
@@ -54,7 +64,7 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 
 所有主题设置节统一位于 “PageNest 外观设计”（英语界面为 “PageNest design”）面板，也可从 “外观 → PageNest” 进入对应设置。文案留空隐藏对应内容；链接名称和地址均需非空。归档地址默认指向文章列表，也可创建页面、选择 “文章归档” 模板，再填写该页面地址。旧 `pages/page-archives.php` 模板元数据继续兼容。
 
-在 “文章归档” 模板中，文章分布在至少 6 个不同月份时，展开 “按年月直达”，按年份选择月份即可跳到该月的文章。这个入口无需启用 JavaScript。
+在 “文章归档” 模板中，文章分布在至少 6 个不同月份时，展开 “按年月直达”，按年份选择月份即可跳到该月的文章。选中月份的标题旁会显示相邻月份和 “返回目录” 链接。没有文章的月份会跳过，列表首尾只显示可去的方向。即使关闭 JavaScript 也能使用这些链接。
 
 启用第三方登录时，登录按钮会根据可用宽度自动换行。登录外观设置不会开启网站注册。是否允许注册仍由 WordPress 设置控制。邮箱登录与第三方账号入口分组显示，验证码与邮箱登录提交控件保持在一起。
 
@@ -62,9 +72,11 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 
 在 “外观 → 自定义 → PageNest 外观设计 → 全站视觉设置” 选择默认、暖纸或森林配色。背景、文字和强调色可单独覆盖，留空恢复预设；同时可调整基础字号、正文字号／行高、主要区块间距、圆角和最大宽度。1.2 保留已保存的显式设置值；未设置的默认配色采用新的暖白与灰绿外观，颜色留空时使用当前预设，不会自动写入或迁移设置。配色、字体与正文样式同步到 WordPress 编辑器和兼容预览；插件自有画廊、工具与登录页面仍由对应模块管理。
 
-顶栏 “搜索” 可直接输入关键词，并筛选文章或页面；Escape 关闭并返回触发按钮，点击外部也会关闭。分类、排序、系列与首页专题快捷入口位于 “更多筛选”，使用非默认筛选时默认展开。搜索和 404 页面保留完整搜索表单；关闭 JavaScript 后仍可提交原生 GET 搜索。
+顶栏 “搜索” 可直接输入关键词，并筛选文章或页面；Escape 关闭并返回触发按钮，点击外部也会关闭。分类、排序、系列与首页专题快捷入口位于 “更多筛选”。当结果页在表单下方列出已生效的筛选条件时，“更多筛选” 默认收起。点击某项旁的 × 可移除这一项，保留关键词和其他可用条件，并从第一页开始查看结果。搜索和 404 页面保留完整搜索表单；关闭 JavaScript 后仍可提交原生 GET 搜索。
 
 如果按内容类型、分类或系列筛选后第一页没有结果，点击 “清除筛选，用原关键词再搜” 即可保留关键词并恢复默认搜索。只改变排序时不显示这个入口。
+
+仅改变排序时不会单独列出筛选项。空结果页若只剩一个条件，直接使用清除筛选的重搜入口。
 
 在当前标签页从搜索结果列表打开公开、无密码的文章，浏览器支持所需的 Navigation API 时，文章页会显示 “返回搜索结果”。点击后可回到原来的搜索结果页，保留筛选条件。原文章仍在列表中且焦点未移到其他控件时，焦点会回到该文章标题。新标签页、直接打开的文章和不支持此功能的浏览器不会显示该按钮。
 
@@ -73,6 +85,8 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 ## 首页编排与列表（1.2）
 
 在 “PageNest 外观设计 → 模块与内容编排” 选择显示的模块，并填写 0–99 的顺序值；较小的排在前，相同值使用默认顺序。默认仍为专题、最新文章、作者，站点介绍始终保留。精选文章、最近更新、内容导览默认关闭。关闭模块保留设置与内容，只有专题模块已开启且至少有一个有效专题链接时，介绍区才显示 “探索专题”。
+
+“最新文章” 模块开启且有公开、无密码的文章时，介绍区会显示同名入口。点击即可跳到本页的最新文章，按 Tab 可继续浏览该区块。“浏览文章” 仍打开文章列表，“探索专题” 仍跳到本页专题。
 
 精选文章可按顺序选择四篇现有文章；内容导览可选四个现有页面，适合系列、专题和工具入口。选项包含最近更新的 100 条公开无密码内容及之前的有效选择；也可在 “内容 ID” 填写编辑页面地址中 `post=` 后的数字，选择更早的内容而无需修改文章。页面使用现有标题和手写摘要，不复制正文或自动生成工具登记。导览为空时不显示；取消公开或加密后自动移出推荐。最近更新按 WordPress 修改时间排序，修改标题等操作也会影响顺序；精选内容可与最新／更新列表重复，表示不同入口。专题设置可追加简介和状态说明，状态由站长维护，不从章节数量推断。
 
@@ -83,6 +97,12 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 需要让某个分类有不同外观时，在「文章 → 分类」编辑已有分类，找到「PageNest 展示」。布局与侧栏可分别继承归档设置或单独选择；两项都继承时恢复该分类的默认展示。只影响当前分类归档，不套用到子分类，也不改变文章归属、排序或分类描述。新建分类先沿用归档设置；标签、作者、日期等归档继续使用全局归档设置。分类覆盖不随视觉 JSON 转移。
 
 在「外观 → 菜单」将菜单分配到「页脚导航」，可替换页脚原来的归档／关于快捷链接。未分配时保留原链接；RSS、版权及备案继续显示。页脚支持多层菜单并直接展示链接，无需 JavaScript；主导航仍单独管理。
+
+## 原生代码折行
+
+公开、无密码的单篇文章里，普通代码块中有过长的行时，可点 “自动折行” 让代码适应当前宽度。再次点击会恢复横向滚动和原来的横向位置。按钮可用空格或回车切换，代码块获得焦点后可用左右箭头滚动。每个代码块独立切换，离开页面后不保存选择。折行只影响显示，原文、缩进和复制内容保持不变。
+
+该功能适用于主题能识别的原生代码块。已自行折行的代码、分页文章、受保护文章、页面、工具以及由 MarkBridge 管理的内容沿用原有展示。关闭 JavaScript 或缺少所需的浏览器、WordPress 解析能力时，仍可按原方式阅读代码。
 
 ## 阅读与评论
 
@@ -97,6 +117,17 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 评论邮件通知、旧 Markdown 编辑器与公式兼容由独立的 PageNest Companion 提供。配套插件提供段落评论、章节顺序和点赞；经验、社交登录及其他工具可独立接入。
 
 手机阅读时，向下滚动会收起顶部导航，向上回滑或在 “阅读与更多” 中选择 “显示导航” 可恢复。登录后的账号图标打开个人资料、我的阅读和退出入口；较少使用的网站工具折叠显示，权限沿用 WordPress 原角色。
+
+### 查找本页标题
+
+文章目录中有至少 13 个非空标题，且其中至少两个标题不同，才会显示 “查找标题”。桌面在侧栏使用，手机先打开底部 “目录”，平板展开正文上方的目录。普通页面、工具页和密码保护文章不显示这个入口。
+
+1. 输入标题的一部分。匹配时忽略大小写、全角与半角的常见差异和多余空格。匹配项会保留上级标题，便于区分不同章节里的同名小节。
+2. 多个标题匹配时，用 ↑ 和 ↓ 或输入框中的上下方向键切换。序号显示当前项和匹配总数。切换时可先看目录，正文不会随之跳转。
+3. 选择 “前往”、按回车或直接点目录链接，跳到原来的章节锚点。用输入法确认候选字时不会立即跳转。
+4. 选择 “取消” 或按 Escape，恢复原来的折叠状态和目录位置。手机上再按一次 Escape 可关闭目录。
+
+查找只在当前页已生成的目录标题中进行，正文段落和其他文章不参与匹配。主题不会提交、保存查找词或把它写到网址里。退出查找后输入清空。关闭 JavaScript 时正文仍可阅读。
 
 ## 临时账号偏好
 

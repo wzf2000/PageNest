@@ -9,7 +9,17 @@ $selected_sort = pagenest_search_param('pn_sort');
 $selected_series = pagenest_search_param('pn_series');
 $advanced = absint($selected_category) || $selected_sort === 'modified' || $selected_series !== '';
 $query = get_search_query(false);
+$categories = get_categories(['hide_empty' => true]);
 $retry_url = pagenest_search_retry_url($query, $kind, $selected_category, $selected_series);
+$links = pagenest_search_filter_links(
+    $query,
+    pagenest_search_scopes($query, $kind, $selected_category, $selected_series),
+    $kinds,
+    $categories,
+    $series,
+    $selected_sort,
+    $retry_url !== '',
+);
 ?>
 <form class="pagenest-search<?php echo $series
     ? ' pagenest-search-has-series'
@@ -46,7 +56,10 @@ $retry_url = pagenest_search_retry_url($query, $kind, $selected_category, $selec
     $value,
 ); ?>><?php echo esc_html($label); ?></option><?php endforeach; ?></select></div>
         </div>
-        <details class="pagenest-search-advanced" <?php if ($advanced): ?>open<?php endif; ?>>
+        <details class="pagenest-search-advanced" <?php if (
+            $advanced &&
+            !$links
+        ): ?>open<?php endif; ?>>
             <summary><?php echo esc_html__('More filters', 'pagenest'); ?></summary>
             <div class="pagenest-search-filters">
                 <div class="pagenest-search-field">
@@ -59,7 +72,7 @@ $retry_url = pagenest_search_retry_url($query, $kind, $selected_category, $selec
                             'All categories',
                             'pagenest',
                         ); ?></option><?php foreach (
-    get_categories(['hide_empty' => true])
+    $categories
     as $category
 ): ?><option value="<?php echo esc_attr($category->term_id); ?>" <?php selected(
     $selected_category,
@@ -109,6 +122,23 @@ $retry_url = pagenest_search_retry_url($query, $kind, $selected_category, $selec
         'pagenest',
     ); ?>" hidden></ul>
 </form>
+<?php if ($links): ?>
+<div class="pagenest-search-active">
+    <?php foreach ($links as $key => $link):
+        $action = __('Close', 'pagenest') . ' ' . $link['field'] . ' ' . $link['value']; ?>
+    <a class="pagenest-search-remove no-prefetch" rel="nofollow" href="<?php echo esc_url(
+        $link['url'],
+    ); ?>" aria-label="<?php echo esc_attr($action); ?>" title="<?php echo esc_attr($action); ?>">
+        <?php if ($key === 'pn_category' || $key === 'pn_series'): ?><small><?php echo esc_html(
+    $link['field'],
+); ?></small><?php endif; ?>
+        <bdi><?php echo esc_html($link['value']); ?></bdi>
+        <span aria-hidden="true">×</span>
+    </a>
+    <?php
+    endforeach; ?>
+</div>
+<?php endif; ?>
 <?php if ($retry_url !== ''): ?>
 <a class="pagenest-search-retry no-prefetch" rel="nofollow" href="<?php echo esc_url(
     $retry_url,

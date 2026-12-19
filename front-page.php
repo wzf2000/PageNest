@@ -3,6 +3,10 @@ get_header();
 $pagenest_modules = pagenest_home_order();
 $pagenest_hero = (int) get_theme_mod('pagenest_hero_attachment', 0);
 $pagenest_topics = in_array('topics', $pagenest_modules, true) ? pagenest_home_topic_items() : [];
+// Use the same public posts for the shortcut and the section, including an empty result.
+$pagenest_latest = in_array('latest', $pagenest_modules, true)
+    ? pagenest_home_entries('latest')
+    : [];
 ?>
 <main id="pagenest-main" class="pagenest-main pagenest-home" tabindex="-1">
     <section class="pagenest-hero<?php echo $pagenest_hero ? ' pagenest-hero-with-image' : ''; ?>">
@@ -21,8 +25,18 @@ $pagenest_topics = in_array('topics', $pagenest_modules, true) ? pagenest_home_t
     'Browse articles',
     'pagenest',
 ); ?> <span aria-hidden="true">→</span></a>
-                <?php if ($pagenest_topics): ?>
-                <a href="#topics"><?php echo esc_html__('Explore topics', 'pagenest'); ?></a>
+                <?php if ($pagenest_topics || $pagenest_latest): ?>
+                <span class="pagenest-hero-jumps">
+                    <?php if ($pagenest_topics): ?>
+                    <a href="#topics"><?php echo esc_html__('Explore topics', 'pagenest'); ?></a>
+                    <?php endif; ?>
+                    <?php if ($pagenest_latest): ?>
+                    <a href="#pagenest-latest"><?php echo esc_html__(
+                        'Latest articles',
+                        'pagenest',
+                    ); ?> <span aria-hidden="true">↓</span></a>
+                    <?php endif; ?>
+                </span>
                 <?php endif; ?>
             </div>
         </div>
@@ -36,7 +50,7 @@ $pagenest_topics = in_array('topics', $pagenest_modules, true) ? pagenest_home_t
         } elseif ($module === 'authors') {
             pagenest_home_authors();
         } else {
-            pagenest_home_post_section($module);
+            pagenest_home_post_section($module, $pagenest_latest);
         }
     } ?>
 </main>

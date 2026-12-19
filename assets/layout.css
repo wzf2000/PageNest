@@ -1562,6 +1562,11 @@ html:has(
   }
 }
 
+/* Only the selected month adds links to the tab order. */
+.pagenest-page .pagenest-archive-switch {
+  display: none;
+}
+
 /* A tool directory can also use the topic layout. */
 .page.pagenest-context-topic:not(.home)
   .pagenest-page:not(.pagenest-tool-page, :has(.pagenest-content-resources)) {
@@ -1625,6 +1630,82 @@ html:has(
   }
   & .pagenest-archive-month h2:target {
     border-bottom-color: var(--pagenest-accent);
+  }
+  & .pagenest-archive-month h2:target:has(+ .pagenest-archive-switch) {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  & .pagenest-archive-month h2:target + .pagenest-archive-switch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(32%) minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    padding-block: 4px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--pagenest-accent);
+    font-size: calc(14px * var(--pagenest-font-scale, 1));
+    line-height: 1.4;
+    text-align: center;
+  }
+  & .pagenest-archive-switch a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    gap: 0.5em;
+    text-wrap: balance;
+    scroll-margin-top: var(--pagenest-anchor-top, 100px);
+  }
+  & .pagenest-archive-switch a[href='#pagenest-archive-index'] {
+    grid-column: 2;
+    font-weight: 600;
+  }
+  & .pagenest-archive-switch .pagenest-month-prev {
+    justify-content: start;
+  }
+  & .pagenest-archive-switch .pagenest-month-next {
+    justify-content: end;
+  }
+  @media (min-width: 360px) {
+    & .pagenest-month-prev::before,
+    & .pagenest-month-next::after {
+      content: '';
+      width: 0.45em;
+      height: 0.45em;
+      flex-shrink: 0;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: rotate(135deg);
+    }
+    & .pagenest-month-next::after {
+      transform: rotate(-45deg);
+    }
+  }
+  @media (min-width: 768px) {
+    & .pagenest-archive-month:has(> h2:target + .pagenest-archive-switch) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 1em;
+      align-items: center;
+      margin-top: 1.8em;
+    }
+    & .pagenest-archive-month h2:target:has(+ .pagenest-archive-switch) {
+      justify-self: start;
+      margin-top: 0;
+    }
+    & .pagenest-archive-month h2:target + .pagenest-archive-switch {
+      gap: 1.5em;
+      margin-bottom: 0;
+      border-bottom: 0;
+    }
+    & .pagenest-archive-switch + ul {
+      grid-column: 1 / -1;
+    }
+    & h2:target + .pagenest-archive-switch + ul {
+      padding-top: 8px !important;
+      border-top: 1px solid var(--pagenest-accent);
+    }
   }
   & .pagenest-archive-month h2 {
     padding-top: 0;
@@ -2245,6 +2326,16 @@ summary {
   margin: 10px 0 12px;
   text-wrap: balance;
 }
+/* Let the two in-page links wrap together below the archive link for longer translations. */
+.pagenest-home .pagenest-hero-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: inherit;
+  min-width: 0;
+}
+.pagenest-home .pagenest-hero-jumps a {
+  gap: 0.35em;
+}
 .pagenest-home .pagenest-hero-actions a,
 .pagenest-home .pagenest-section-heading > a {
   display: inline-flex;
@@ -2257,6 +2348,14 @@ summary {
 }
 .pagenest-home .pagenest-section-heading {
   margin-bottom: 16px;
+}
+/* Show the destination's focus ring at its heading, even when the list spans several screens. */
+.pagenest-home #pagenest-latest:focus-visible {
+  outline: none;
+}
+.pagenest-home #pagenest-latest:focus-visible > .pagenest-section-heading h2 {
+  outline: 3px solid var(--pagenest-focus, #426354);
+  outline-offset: 3px;
 }
 .pagenest-home
   :is([data-pagenest-home-module='topics'], [data-pagenest-home-module='destinations'])
@@ -2320,6 +2419,16 @@ summary {
   }
   .pagenest-site .pagenest-home .pagenest-section-heading h2 {
     font-size: calc(22px * var(--pagenest-font-scale, 1));
+  }
+}
+
+@media (max-width: 359px) {
+  .pagenest-home .pagenest-hero-actions:has(.pagenest-hero-jumps a + a) {
+    column-gap: 12px;
+  }
+  .pagenest-home .pagenest-hero-actions:has(.pagenest-hero-jumps a + a) .pagenest-button {
+    padding-inline: 12px;
+    gap: 10px;
   }
 }
 
