@@ -144,7 +144,7 @@ msgstr ""
 msgid "Appearance settings imported."
 msgstr ""
 
-#: i18n.php:47 presentation.php:116
+#: i18n.php:53 presentation.php:116
 msgid "Applied to this page; browser storage is unavailable."
 msgstr ""
 
@@ -271,7 +271,7 @@ msgstr ""
 msgid "Back to reading"
 msgstr ""
 
-#: i18n.php:27
+#: i18n.php:33
 msgid "Back to search results"
 msgstr ""
 
@@ -321,6 +321,10 @@ msgstr ""
 
 #: reading.php:107
 msgid "By total views"
+msgstr ""
+
+#: i18n.php:26
+msgid "Cancel"
 msgstr ""
 
 #: comments.php:43
@@ -650,6 +654,10 @@ msgstr ""
 msgid "Find content"
 msgstr ""
 
+#: i18n.php:25
+msgid "Find headings"
+msgstr ""
+
 #: product.php:380
 msgid "Finish the site details"
 msgstr ""
@@ -700,6 +708,10 @@ msgstr ""
 
 #: inc.php:31
 msgid "Full archive →"
+msgstr ""
+
+#: i18n.php:30
+msgid "Go"
 msgstr ""
 
 #: product.php:665
@@ -954,6 +966,10 @@ msgstr ""
 msgid "Next article"
 msgstr ""
 
+#: i18n.php:28
+msgid "Next match"
+msgstr ""
+
 #: index.php:103
 msgid "Next page"
 msgstr ""
@@ -966,11 +982,15 @@ msgstr ""
 msgid "No content found"
 msgstr ""
 
+#: i18n.php:29
+msgid "No matching headings"
+msgstr ""
+
 #: browsing.php:378
 msgid "No public articles yet."
 msgstr ""
 
-#: i18n.php:31
+#: i18n.php:37
 msgid "No suggestions found. Try another keyword or submit your search."
 msgstr ""
 
@@ -1062,6 +1082,10 @@ msgstr ""
 msgid "Previous article"
 msgstr ""
 
+#: i18n.php:27
+msgid "Previous match"
+msgstr ""
+
 #: index.php:101
 msgid "Previous page"
 msgstr ""
@@ -1094,7 +1118,7 @@ msgstr ""
 msgid "Reading palette"
 msgstr ""
 
-#: i18n.php:42
+#: i18n.php:48
 msgid "Reading preferences saved."
 msgstr ""
 
@@ -1200,7 +1224,7 @@ msgstr ""
 msgid "Search: %s"
 msgstr ""
 
-#: i18n.php:28
+#: i18n.php:34
 msgid "Searching…"
 msgstr ""
 
@@ -1293,11 +1317,11 @@ msgstr ""
 msgid "Site background"
 msgstr ""
 
-#: i18n.php:41
+#: i18n.php:47
 msgid "Site defaults restored."
 msgstr ""
 
-#: i18n.php:43
+#: i18n.php:49
 msgid "Site defaults restored; browser storage is unavailable."
 msgstr ""
 
@@ -1378,11 +1402,11 @@ msgstr ""
 msgid "Suggest how readers can check their understanding and choose the next reading."
 msgstr ""
 
-#: i18n.php:35
+#: i18n.php:41
 msgid "Suggestions are unavailable. Press Enter to continue searching."
 msgstr ""
 
-#: i18n.php:30
+#: i18n.php:36
 #, php-format
 msgid "Suggestions: %s. Submit your search for all results."
 msgstr ""

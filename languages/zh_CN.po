@@ -245,6 +245,24 @@ msgstr "配置首页专题卡片、简介与状态。"
 msgid "Contains the current reading position"
 msgstr "包含当前阅读位置"
 
+msgid "Find headings"
+msgstr "查找标题"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Previous match"
+msgstr "上一个匹配项"
+
+msgid "Next match"
+msgstr "下一个匹配项"
+
+msgid "No matching headings"
+msgstr "没有匹配的标题"
+
+msgid "Go"
+msgstr "前往"
+
 msgid "Content guide"
 msgstr "内容导览"
 

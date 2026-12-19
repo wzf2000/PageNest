@@ -92,13 +92,13 @@ return [
     ],
     'reading_tools_css' => [
         'reading-tools.css',
-        '5fa73629efed2f67f6349f904b2beaeaa5b9519990c63ca4374e09fe3c115ad8',
-        'fa208d27d48b892125b7ee729c24cce62d33aa43b5da6ca1981a5e4bfcf0ddfd',
+        '8643dacab11bf35855870ec0ab2a50736f42ae0d399a0d111889668643a47196',
+        'fdecb42e774b83f4d85ead02693adc0164b58e11180bfc223bfbfac5511b810e',
     ],
     'reading' => [
         'reading.js',
-        '558042336b54dbbb247c16d70ceb9bdf3058cd5861ee2c4f744a240e6e045cce',
-        '558042336b54dbbb247c16d70ceb9bdf3058cd5861ee2c4f744a240e6e045cce',
+        '19821560248a6568a8605b33055ac84dc682d083359feeb4b1b035bcc11ab35c',
+        '19821560248a6568a8605b33055ac84dc682d083359feeb4b1b035bcc11ab35c',
     ],
     'login' => [
         'login.css',

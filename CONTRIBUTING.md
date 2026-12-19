@@ -34,7 +34,10 @@ php tests/archive-months.php
 php tests/home-latest.php
 php tests/discovery-filters.php
 npm run test:frontend -- native-code archive-navigation home-latest header-accessibility
+npm run test:frontend -- toc-find reading-navigation reading-return teaching-reading
 ```
+
+目录查找检查覆盖标题数量门槛、折叠分支、输入法、公式、取消、离线操作和无脚本阅读。修改目录时请同时检查不打开查找时的当前位置和键盘跳转。
 
 运行长代码与 Prism 的联合测试时，先将环境变量 `MARKBRIDGE_TEST_PLUGIN_ROOT` 指向本机包含 `vendor/prism` 和 `vendor/clipboard` 的 MarkBridge 插件根目录。运行 `npm run test:frontend -- native-code-long-prism`，核对长代码、混合缩进、折行与缩放后的行号，以及复制文本和横向位置。未指定插件目录时该测试会跳过。
 

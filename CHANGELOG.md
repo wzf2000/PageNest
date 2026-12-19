@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.12
+
+- 长文目录支持 “查找标题”。输入关键词后可在匹配项之间切换，保留上级标题作为上下文。选择 “前往”、按回车或点标题链接即可跳转。
+- 取消查找时恢复目录原来的折叠状态和滚动位置。手机上关闭目录会清空输入。
+- 查找仅匹配本页目录中的标题，主题不发送或保存查找词。标题较少或全部同名时，沿用原目录。
+
+Use **Find headings** in a long article’s table of contents to preview matching sections. Choose **Go**, press Enter or follow a heading link to jump. Cancel to restore the original view. PageNest keeps the query on this page and clears it when you leave the search.
+
 ## 1.8.11
 
 - 公开文章中的原生代码行超出可用宽度时，可逐块开启 “自动折行”。关闭后恢复原来的横向位置，复制内容保留源代码的换行和缩进。

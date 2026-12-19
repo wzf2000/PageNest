@@ -4,7 +4,7 @@
 
 要求 WordPress 6.0+、PHP 8.0+。
 
-1. 在仓库的 **Releases** 中找到 1.8.11，下载主题安装包 `pagenest-1.8.11.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
+1. 从仓库 **Releases** 选择已发布的版本。1.8.12 对应的主题安装包为 `pagenest-1.8.12.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
 2. 在 WordPress 后台打开 “外观 → 主题 → 安装主题 → 上传主题”，上传 ZIP，安装并启用。
 3. 在 “外观 → 菜单” 分配 “全站主导航”。站点标题与 Logo 在 “外观 → 自定义 → 站点身份” 配置。
 4. 在 “外观 → 自定义 → PageNest 外观设计” 配置首页内容，发布后检查桌面和手机显示。
@@ -13,9 +13,11 @@
 
 ## Installation
 
-PageNest 1.8.11 requires WordPress 6.0 or later and PHP 8.0 or later. Download `pagenest-1.8.11.zip` from the 1.8.11 release under **Releases**. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
+PageNest 1.8.12 requires WordPress 6.0 or later and PHP 8.0 or later. Check **Releases** for available versions. The installable archive for this version is `pagenest-1.8.12.zip`. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
 
-In 1.8.11, choose **Wrap lines** above an overflowing native code block in an eligible public post. The setting applies to that block for this visit. Turning it off restores the previous horizontal position. Wrapping preserves the original text and line breaks. Without JavaScript or the required browser and WordPress features, the original block remains available.
+In an article with at least 13 nonempty table of contents entries and at least two different heading labels, open the table of contents and choose **Find headings**. Enter part of a heading. Use the up and down arrows to review matches in context. Press Enter, choose **Go** or follow a heading link to jump. **Cancel** or Escape restores your place in the table of contents and its collapsed branches. PageNest searches only this page’s heading labels and does not send or save the search text. The control requires JavaScript and is unavailable on password-protected articles.
+
+Choose **Wrap lines** above an overflowing native code block in an eligible public post. The setting applies to that block for this visit. Turning it off restores the previous horizontal position. Wrapping preserves the original text and line breaks. Without JavaScript or the required browser and WordPress features, the original block remains available.
 
 On the home page, **Latest articles** jumps to the list on the same page. **Browse articles** still opens the posts page. In an archive with at least six distinct months, choose a month to see links to neighboring months with posts and **Return to contents**. On a filtered results page, choose the × next to a filter to drop just that condition. Keyboard navigation and search also work better on small screens with enlarged text.
 
@@ -111,6 +113,17 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 评论邮件通知、旧 Markdown 编辑器与公式兼容由独立的 PageNest Companion 提供。配套插件提供段落评论、章节顺序和点赞；经验、社交登录及其他工具可独立接入。
 
 手机阅读时，向下滚动会收起顶部导航，向上回滑或在 “阅读与更多” 中选择 “显示导航” 可恢复。登录后的账号图标打开个人资料、我的阅读和退出入口；较少使用的网站工具折叠显示，权限沿用 WordPress 原角色。
+
+### 查找本页标题
+
+文章目录中有至少 13 个非空标题，且其中至少两个标题不同，才会显示 “查找标题”。桌面在侧栏使用，手机先打开底部 “目录”，平板展开正文上方的目录。普通页面、工具页和密码保护文章不显示这个入口。
+
+1. 输入标题的一部分。匹配时忽略大小写、全角与半角的常见差异和多余空格。匹配项会保留上级标题，便于区分不同章节里的同名小节。
+2. 多个标题匹配时，用 ↑ 和 ↓ 或输入框中的上下方向键切换。序号显示当前项和匹配总数。切换时可先看目录，正文不会随之跳转。
+3. 选择 “前往”、按回车或直接点目录链接，跳到原来的章节锚点。用输入法确认候选字时不会立即跳转。
+4. 选择 “取消” 或按 Escape，恢复原来的折叠状态和目录位置。手机上再按一次 Escape 可关闭目录。
+
+查找只在当前页已生成的目录标题中进行，正文段落和其他文章不参与匹配。主题不会提交、保存查找词或把它写到网址里。退出查找后输入清空。关闭 JavaScript 时正文仍可阅读。
 
 ## 临时账号偏好
 

@@ -7,6 +7,12 @@
     expandAll: 'Expand all',
     collapseAll: 'Collapse all',
     currentPosition: 'Contains the current reading position',
+    find: 'Find headings',
+    cancel: 'Cancel',
+    previousMatch: 'Previous match',
+    nextMatch: 'Next match',
+    noMatch: 'No matching headings',
+    go: 'Go',
     ...window.pagenestReadingL10n,
   };
   document.querySelectorAll('.pagenest-comment-avatar img').forEach((img) => {
@@ -54,6 +60,184 @@
     }
     if (node.matches('script,style,button,input,[aria-hidden="true"]')) return;
     node.childNodes.forEach((child) => appendHeadingLabel(parent, child));
+  }
+  // Work only on the existing directory. Read labels before math is typeset
+  // and keep the original links, IDs and disclosure controls throughout.
+  function headingFinder(toc, nav, controls, entries, branches, setExpanded) {
+    const normalize = (s) => s.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+    const labels = entries.map(({ link }) => normalize(link.textContent));
+    const names = labels.filter(Boolean);
+    if (names.length <= 12 || new Set(names).size < 2) return;
+
+    const button = (text, handler, name) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.textContent = text;
+      if (name) {
+        el.setAttribute('aria-label', name);
+        el.title = name;
+      }
+      el.addEventListener('click', handler);
+      return el;
+    };
+    const bar = document.createElement('div');
+    bar.className = 'pagenest-toc-bar';
+    bar.dataset.pagenestGenerated = '';
+    const trigger = button(l10n.find, open);
+    trigger.className = 'pagenest-toc-find';
+    controls.append(trigger);
+    bar.append(controls);
+    nav.before(bar);
+
+    let panel, input, status, prev, next, go, scroller, scroll, folds;
+    let hits = [];
+    let index = 0;
+    let composing = false;
+    let commitFrame = 0;
+
+    function select(step) {
+      if (!hits.length) return;
+      hits[index]?.row.classList.remove('pagenest-toc-selected');
+      index = (index + step + hits.length) % hits.length;
+      const { row, link } = hits[index];
+      row.classList.add('pagenest-toc-selected');
+      status.textContent = index + 1 + ' / ' + hits.length;
+      input.setAttribute('aria-description', status.textContent + ' · ' + link.textContent.trim());
+      // scrollIntoView would also move the article. Pan the directory only.
+      const bounds = scroller.getBoundingClientRect();
+      const top = Math.max(bounds.top, bar.getBoundingClientRect().bottom);
+      const bottom = Math.min(bounds.bottom, window.visualViewport?.height || innerHeight);
+      const rect = row.getBoundingClientRect();
+      if (rect.top < top || rect.bottom > bottom) {
+        scroller.scrollTop += rect.top - top - Math.max(0, (bottom - top - rect.height) / 2);
+      }
+    }
+    function filter() {
+      if (composing || !panel) return;
+      const query = normalize(input.value);
+      hits[index]?.row.classList.remove('pagenest-toc-selected');
+      index = 0;
+      hits = query ? entries.filter((entry, i) => labels[i].includes(query)) : [];
+      const matches = new Set(hits);
+      const visible = new Set(hits);
+      for (const hit of hits) {
+        for (let p = hit.parent; p; p = p.parent) visible.add(p);
+      }
+      toc.classList.toggle('pagenest-toc-filtered', !!query);
+      for (const entry of entries) {
+        const hide = !!query && !visible.has(entry);
+        if (entry.item.hidden !== hide) entry.item.hidden = hide;
+        entry.row.classList.toggle('pagenest-toc-match', matches.has(entry));
+        if (entry.toggle) {
+          const expand = query ? visible.has(entry) : folds.has(entry);
+          if (entry.children.hidden === expand) setExpanded(entry, expand);
+        }
+      }
+      prev.hidden = next.hidden = hits.length < 2;
+      go.hidden = !hits.length;
+      status.textContent = query && !hits.length ? l10n.noMatch : '';
+      input.removeAttribute('aria-description');
+      if (hits.length) select(0);
+      else scroller.scrollTop = query ? 0 : scroll;
+    }
+    function close(focus = false) {
+      if (!panel) return;
+      composing = false;
+      cancelAnimationFrame(commitFrame);
+      commitFrame = 0;
+      input.value = '';
+      filter();
+      panel.remove();
+      panel = null;
+      controls.hidden = false;
+      toc.classList.remove('pagenest-toc-finding');
+      scroller.scrollTop = scroll;
+      if (focus) trigger.focus({ preventScroll: true });
+    }
+    function jump() {
+      if (!composing && !commitFrame) hits[index]?.link.click();
+    }
+    function open() {
+      scroller = toc.closest('dialog,.pagenest-reading-rail') || nav;
+      scroll = scroller.scrollTop;
+      folds = new Set(branches.filter((e) => !e.children.hidden));
+      controls.hidden = true;
+      toc.classList.add('pagenest-toc-finding');
+      panel = document.createElement('div');
+      panel.className = 'pagenest-toc-finder';
+      input = document.createElement('input');
+      input.type = 'search';
+      input.placeholder = l10n.find;
+      input.setAttribute('aria-label', l10n.find);
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.enterKeyHint = 'go';
+      input.addEventListener('compositionstart', () => (composing = true));
+      input.addEventListener('compositionend', () => {
+        composing = false;
+        // Some IMEs dispatch the confirming Enter after compositionend.
+        commitFrame = requestAnimationFrame(() => (commitFrame = 0));
+        filter();
+      });
+      input.addEventListener('input', filter);
+      status = document.createElement('span');
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-atomic', 'true');
+      prev = button('↑', () => select(-1), l10n.previousMatch);
+      next = button('↓', () => select(1), l10n.nextMatch);
+      go = button(l10n.go, jump);
+      prev.hidden = next.hidden = go.hidden = true;
+      const line = document.createElement('div');
+      line.append(
+        input,
+        button(l10n.cancel, () => close(true)),
+      );
+      panel.append(line, status, prev, next, go);
+      bar.append(panel);
+      input.focus({ preventScroll: true });
+    }
+    toc.addEventListener('keydown', (event) => {
+      if (
+        !panel ||
+        event.defaultPrevented ||
+        composing ||
+        event.isComposing ||
+        event.keyCode === 229
+      )
+        return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        close(true);
+      } else if (
+        event.target === input &&
+        !event.altKey &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.shiftKey
+      ) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          jump();
+        } else if (hits.length && ['ArrowUp', 'ArrowDown'].includes(event.key)) {
+          event.preventDefault();
+          select(event.key === 'ArrowUp' ? -1 : 1);
+        }
+      }
+    });
+    toc.addEventListener('toggle', () => {
+      if (!toc.open) close();
+    });
+    document.addEventListener('pagenest-overlay-change', () => {
+      if (panel && toc.closest('dialog:not([open])')) close();
+    });
+    addEventListener('pagehide', () => close());
+    return {
+      bar,
+      close,
+      get open() {
+        return !!panel;
+      },
+    };
   }
   const body = document.querySelector('.pagenest-article-body'),
     toc = document.querySelector('.pagenest-toc');
@@ -129,9 +313,9 @@
         });
         branches.push(entry);
       });
+      const controls = document.createElement('div');
+      controls.className = 'pagenest-toc-controls';
       if (branches.length) {
-        const controls = document.createElement('div');
-        controls.className = 'pagenest-toc-controls';
         [
           [l10n.expandAll, true],
           [l10n.collapseAll, false],
@@ -147,7 +331,19 @@
         });
         nav.before(controls);
       }
+      let finder;
+      const article = body.closest('.pagenest-reading-grid .pagenest-article');
+      if (
+        entries.length > 12 &&
+        article?.querySelector(':scope > .pagenest-article-footer') &&
+        !article.matches(
+          '.pagenest-page,.pagenest-tool-page,.post-password-required,.post-password-protected',
+        )
+      ) {
+        finder = headingFinder(toc, nav, controls, entries, branches, setExpanded);
+      }
       const revealHash = () => {
+        finder?.close();
         let id;
         try {
           id = decodeURIComponent(location.hash.slice(1));
@@ -184,6 +380,7 @@
           return;
         try {
           const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+          finder?.close();
           revealTeachingTarget(target);
           if (event.detail === 0 && target) {
             // The modal restores its opener on close. Keyboard navigation should
@@ -212,6 +409,7 @@
       toc.before(anchor);
       const mq = matchMedia('(max-width:1023px)');
       const place = () => {
+        finder?.close();
         if (mq.matches) {
           body.prepend(toc);
           toc.classList.add('pagenest-mobile-toc');
@@ -286,7 +484,7 @@
           }
           markedBranch = branch;
         }
-        if (visible === lastVisible) return;
+        if (visible === lastVisible || finder?.open) return;
         lastVisible = visible;
         if (!visible) return;
         const rail = toc.closest('.pagenest-reading-rail');
@@ -303,7 +501,7 @@
           const bounds = rail.getBoundingClientRect();
           const row = visible.row.getBoundingClientRect();
           const offset = getComputedStyle(rail).getPropertyValue('--pagenest-rail-actions-height');
-          const top = bounds.top + (parseFloat(offset) || 0);
+          const top = bounds.top + (parseFloat(offset) || 0) + (finder?.bar.offsetHeight || 0);
           // Scroll this rail only, never the article or a reader's focused control.
           if (row.height > bounds.bottom - top || row.top < top)
             rail.scrollTop += Math.floor(row.top - top) - 8;

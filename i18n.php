@@ -22,6 +22,12 @@ function pagenest_script_translations(): array
             'expandAll' => __('Expand all', 'pagenest'),
             'collapseAll' => __('Collapse all', 'pagenest'),
             'currentPosition' => __('Contains the current reading position', 'pagenest'),
+            'find' => __('Find headings', 'pagenest'),
+            'cancel' => __('Cancel', 'pagenest'),
+            'previousMatch' => __('Previous match', 'pagenest'),
+            'nextMatch' => __('Next match', 'pagenest'),
+            'noMatch' => __('No matching headings', 'pagenest'),
+            'go' => __('Go', 'pagenest'),
         ],
         'pagenest-discovery' => [
             'backToSearch' => __('Back to search results', 'pagenest'),
