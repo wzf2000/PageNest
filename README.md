@@ -10,9 +10,9 @@
 
 <p align="center"><a href="#开始使用">开始使用</a> · <a href="docs/SHOWCASE.md">效果与设计</a> · <a href="docs/index.md">文档</a> · <a href="docs/USAGE.md">安装指南</a> · <a href="CHANGELOG.md">更新记录</a></p>
 
-> **PageNest 1.8.10** 支持在长文目录跳转后回到原段落。在支持的浏览器中，还可从文章返回原来的搜索结果。[更新记录](CHANGELOG.md) · [安装指南](docs/USAGE.md#安装与首次启用)
+> **PageNest 1.8.11** 可为过长的原生代码行开启自动折行，从首页直达最新文章，在归档中切换月份，或逐个移除搜索条件。[更新记录](CHANGELOG.md) · [安装指南](docs/USAGE.md#安装与首次启用)
 >
-> **PageNest 1.8.10** lets you return to your paragraph after a jump in the table of contents. In supported browsers you can also return to the same filtered search results. [Installation and changes in English](docs/USAGE.md#installation)
+> **PageNest 1.8.11** adds optional wrapping for long lines of code, a shortcut to the latest posts, links between archive months and individual search filter controls. [Installation and changes in English](docs/USAGE.md#installation)
 
 Companion 提供统一系列目录关系，阅读侧栏显示明确的目录入口；已有章节顶部返回入口时保留其位置。
 
@@ -45,7 +45,7 @@ _合成内容的首页预览。更多阅读界面、明暗模式与设计说明�
 
 需要 **WordPress 6.0+、PHP 8.0+**。
 
-1. 从仓库的 **Releases** 下载 1.8.10 的安装附件 `pagenest-1.8.10.zip`。
+1. 从仓库的 **Releases** 下载 1.8.11 的安装附件 `pagenest-1.8.11.zip`。
 2. 在后台 **外观 → 主题 → 安装主题 → 上传主题** 安装并启用。
 3. 在 **外观 → 菜单** 分配 “全站主导航”，在 “站点身份” 设置标题与 Logo。
 4. 打开 **外观 → PageNest**，进入自定义器配置首页、专题、作者与视觉，预览后发布设置。

@@ -330,9 +330,12 @@ function pagenest_browsing_metadata(int $id): void
         echo '<div class="pagenest-reading-meta">' . implode('', $parts) . '</div>';
     }
 }
-function pagenest_home_post_section(string $module): void
+function pagenest_home_post_section(string $module, ?array $latest = null): void
 {
-    $entries = pagenest_home_entries($module);
+    $entries =
+        $module === 'latest' && $latest !== null
+            ? array_filter($latest, static fn($post) => pagenest_home_public_post($post, 'post'))
+            : pagenest_home_entries($module);
     // Empty opt-in modules disappear instead of introducing dead ends.
     if (!$entries && $module !== 'latest') {
         return;
@@ -343,7 +346,11 @@ function pagenest_home_post_section(string $module): void
         'featured' => [__('Recommended reading', 'pagenest'), __('Featured articles', 'pagenest')],
         'destinations' => [__('Explore by topic', 'pagenest'), __('Content guide', 'pagenest')],
     ];
-    ?><section class="pagenest-home-section" data-pagenest-home-module="<?php echo esc_attr($module); ?>">
+    $jump = $module === 'latest' && $entries;
+    ?>
+<section class="pagenest-home-section" data-pagenest-home-module="<?php echo esc_attr(
+    $module,
+); ?>" <?php if ($jump): ?> id="pagenest-latest" tabindex="-1" aria-label="<?php echo esc_attr($labels[$module][1]); ?>" <?php endif; ?>>
     <div class="pagenest-section-heading">
         <div>
             <p class="pagenest-eyebrow"><?php echo esc_html($labels[$module][0]); ?></p>

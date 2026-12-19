@@ -24,6 +24,20 @@ PHP 使用 4 空格和 PER-CS 式括号规则，JS/CSS/JSON/YAML 使用 2 空格
 
 修改 `assets/` 中的原始 CSS/JS 后运行 `npm run build`。格式命令也会构建。新增入口时在 `build-assets.py` 的资源清单中登记一次。构建会压缩 CSS 空白，按输出内容生成文件名。用 `python3 build-assets.py --check` 核对生成文件和清单。部署时先上传新资源，最后更新 `assets/manifest.php`。旧页面可能仍会引用旧文件。
 
+## 阅读与导航检查
+
+修改 `assets/native-code.css` 或 `assets/native-code.js` 后，按上面的资源流程重新构建并核对 `native_code_css` 和 `native_code_js`。折行标签使用脚本标签上的 `data-pagenest-wrap-code`，修改译文后运行 `npm run i18n`。以下检查覆盖资源范围、首页与月份跳转、搜索条件、放大文字和原生代码。PHP 页面测试使用合成内容。
+
+```sh
+php tests/asset-scope.php
+php tests/archive-months.php
+php tests/home-latest.php
+php tests/discovery-filters.php
+npm run test:frontend -- native-code archive-navigation home-latest header-accessibility
+```
+
+运行长代码与 Prism 的联合测试时，先将环境变量 `MARKBRIDGE_TEST_PLUGIN_ROOT` 指向本机包含 `vendor/prism` 和 `vendor/clipboard` 的 MarkBridge 插件根目录。运行 `npm run test:frontend -- native-code-long-prism`，核对长代码、混合缩进、折行与缩放后的行号，以及复制文本和横向位置。未指定插件目录时该测试会跳过。
+
 ## 测试边界
 
 PHP 测试使用内存中的 WordPress 替身；浏览器测试覆盖桌面与手机宽度，并禁止外部网络请求。它们验证公共功能和实际前端资源，不能代替完整 WordPress 安装上的插件组合验收。测试依赖、fixture、格式工具与 node_modules 不进入安装 ZIP。

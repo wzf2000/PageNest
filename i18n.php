@@ -58,7 +58,8 @@ function pagenest_localize_scripts(): void
         'pagenest-reader-preferences' => 'pagenestReaderL10n',
     ];
     foreach (pagenest_script_translations() as $handle => $strings) {
-        if (wp_script_is($handle, 'enqueued')) {
+        // A late dependency can still request the registered table wrapper.
+        if (wp_script_is($handle, $handle === 'pagenest-content' ? 'registered' : 'enqueued')) {
             wp_localize_script($handle, $names[$handle], $strings);
         }
         if (

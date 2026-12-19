@@ -2,8 +2,8 @@
 return [
     'css' => [
         'layout.css',
-        'f5c085a28b138cc03374215f362263c24215d42e2ab0985d06eaed0726e7b406',
-        '3f9f421388021077361619f84e1f78d5b272ecf67e2e2879c6fec4a5519649ff',
+        'e354ee6171bff844c1f1157cc14f11394da249a5189441927a8434fed5834093',
+        '01a49e7eff61ee1831228290b94202b4fce958d7ba3ad52f32a71f7c7e17148c',
     ],
     'editorial' => [
         'editorial.css',
@@ -57,8 +57,8 @@ return [
     ],
     'discovery_css' => [
         'discovery.css',
-        '1bb1985d55fb57bafb5280d459ae8b283a53f7f857825a698c15793c22de6dfe',
-        'c6d41eecb215ba82bb327a4d176811c723a7817289dfb469ef673ab51e8dcda0',
+        'c4a7d2aa28de0bd9c19a256b021fff4008b0db469729ec3278c1f0b4dff59827',
+        '768156941b49edd5af8a8895a116beb8c481019117dc5caf64a9089af0acaf98',
     ],
     'discovery_js' => [
         'discovery.js',
@@ -67,8 +67,8 @@ return [
     ],
     'js' => [
         'navigation.js',
-        'ad8ca1cb7116bcd4e8d66bb9e7e4b5f77eb6226ee4624dd553c18cee9fa0dcb0',
-        'ad8ca1cb7116bcd4e8d66bb9e7e4b5f77eb6226ee4624dd553c18cee9fa0dcb0',
+        'a8e0dc153b63e59eb007683b9bf4a3771146e5274d5236c3a28a384fb933f826',
+        'a8e0dc153b63e59eb007683b9bf4a3771146e5274d5236c3a28a384fb933f826',
     ],
     'overlays_js' => [
         'overlays.js',
@@ -82,8 +82,8 @@ return [
     ],
     'header_reading_css' => [
         'header-reading.css',
-        '263c0065b7f90c7dbe79fe1203ecb9e6c62ff4f50061d084d172dd378dc49601',
-        '326ca4134c236005ebdc1cc47bc1c8f2473bb76915c9e9fcbb35eee0de97e1e0',
+        'aacbdac9a0ce079e39ba222dfd8363912b94740296dbbae8f5f225101b8e4032',
+        '284877e3197ac55a1a886f73a1666b9fcb08b1be8c1c5c0b43ff64522b564e39',
     ],
     'reading_tools_js' => [
         'reading-tools.js',
@@ -119,5 +119,15 @@ return [
         'content.js',
         '69a4b806296d76d24c0614666203d8db601df93bfd85f230e32d318a5270a35e',
         '69a4b806296d76d24c0614666203d8db601df93bfd85f230e32d318a5270a35e',
+    ],
+    'native_code_css' => [
+        'native-code.css',
+        '3ee7a424a2c00a306dfb09ad6ee67b7b91ca7f7e792f21540896a9bbc2a3f27b',
+        '32528d4737e6601e4b4321dde9ecf74b61c3516c3e28b7240e1cb0a7c4ccbb39',
+    ],
+    'native_code_js' => [
+        'native-code.js',
+        '587523768b5c5e24a399803ac3e99b74b3cd4728696855bc14256f74a577e997',
+        '587523768b5c5e24a399803ac3e99b74b3cd4728696855bc14256f74a577e997',
     ],
 ];

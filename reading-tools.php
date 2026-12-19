@@ -24,13 +24,16 @@ add_action(
             ['pagenest-header-reading'],
             null,
         );
-        wp_enqueue_script(
+        $registered = wp_register_script(
             'pagenest-header-reading',
             get_theme_file_uri('assets/' . $assets['header_reading_js']),
             ['pagenest', 'pagenest-overlays'],
             null,
             true,
         );
+        if (!$registered || apply_filters('pagenest_enqueue_header_reading', true)) {
+            wp_enqueue_script('pagenest-header-reading');
+        }
         wp_localize_script('pagenest-header-reading', 'pagenestHeaderL10n', [
             'account' => __('My space', 'pagenest'),
             'close' => __('Close', 'pagenest'),

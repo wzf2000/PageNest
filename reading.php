@@ -160,6 +160,7 @@ function pagenest_archives()
     $sections = [];
     $years = [];
     $previous = null;
+    $last_month = null;
     $month_count = 0;
     foreach ($posts as $index => $p) {
         $key = substr($p->post_date ?? get_the_date('Y-m-d', $p), 0, 7);
@@ -176,6 +177,12 @@ function pagenest_archives()
             continue;
         }
         $sections[$index]['id'] = 'pagenest-archive-' . $key;
+        // Link only the first addressable section of each month in the filtered list.
+        if ($last_month !== null) {
+            $sections[$index]['prev'] = $last_month;
+            $sections[$last_month]['next'] = $index;
+        }
+        $last_month = $index;
         $years[$year][$key] = $index;
         $month_count++;
     }
@@ -192,7 +199,8 @@ function pagenest_archives()
             ),
         ) .
         '</p>';
-    if ($month_count >= 6) {
+    $show_index = $month_count >= 6;
+    if ($show_index) {
         echo '<details class="pagenest-archive-jump"><summary id="pagenest-archive-index">' .
             esc_html__('Jump to month', 'pagenest') .
             '</summary><nav aria-labelledby="pagenest-archive-index">';
@@ -235,7 +243,30 @@ function pagenest_archives()
             if ($section['id'] !== '') {
                 echo ' id="' . esc_attr($section['id']) . '" tabindex="-1"';
             }
-            echo '>' . esc_html($section['label']) . '</h2><ul>';
+            echo '>' . esc_html($section['label']) . '</h2>';
+            if ($show_index && $section['id'] !== '') {
+                echo '<nav class="pagenest-archive-switch" aria-labelledby="' .
+                    esc_attr($section['id']) .
+                    '">';
+                foreach (['prev', 'index', 'next'] as $position) {
+                    if ($position === 'index') {
+                        echo '<a href="#pagenest-archive-index">' .
+                            esc_html__('Return to contents', 'pagenest') .
+                            '</a>';
+                    } elseif (isset($section[$position])) {
+                        $neighbor = $sections[$section[$position]];
+                        echo '<a class="pagenest-month-' .
+                            $position .
+                            '" href="#' .
+                            esc_attr($neighbor['id']) .
+                            '">' .
+                            esc_html($neighbor['label']) .
+                            '</a>';
+                    }
+                }
+                echo '</nav>';
+            }
+            echo '<ul>';
             $started = true;
         }
         echo '<li><time datetime="' .

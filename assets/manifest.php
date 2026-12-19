@@ -1,6 +1,6 @@
 <?php
 return [
-    'css' => 'layout-3f9f42138802.css',
+    'css' => 'layout-01a49e7eff61.css',
     'editorial' => 'editorial-379013910cbd.css',
     'admin_design' => 'admin-design-b0c38b584208.css',
     'customizer_design' => 'customizer-design-e35c151dccfd.css',
@@ -11,12 +11,12 @@ return [
     'presentation_js' => 'presentation-20dc6c044370.js',
     'reader_preferences_css' => 'reader-preferences-3fd9f4de9e3c.css',
     'reader_preferences_js' => 'reader-preferences-74f7639754e2.js',
-    'discovery_css' => 'discovery-c6d41eecb215.css',
+    'discovery_css' => 'discovery-768156941b49.css',
     'discovery_js' => 'discovery-b7bd1b8325a8.js',
-    'js' => 'navigation-ad8ca1cb7116.js',
+    'js' => 'navigation-a8e0dc153b63.js',
     'overlays_js' => 'overlays-d6ec1080b976.js',
     'header_reading_js' => 'header-reading-d94e04be3db4.js',
-    'header_reading_css' => 'header-reading-326ca4134c23.css',
+    'header_reading_css' => 'header-reading-284877e3197a.css',
     'reading_tools_js' => 'reading-tools-8ddbfb2b0010.js',
     'reading_tools_css' => 'reading-tools-fa208d27d48b.css',
     'reading' => 'reading-558042336b54.js',
@@ -24,4 +24,6 @@ return [
     'login_js' => 'login-50c1325cbbb6.js',
     'content' => 'content-2caa78964fc5.css',
     'content_js' => 'content-69a4b806296d.js',
+    'native_code_css' => 'native-code-32528d4737e6.css',
+    'native_code_js' => 'native-code-587523768b5c.js',
 ];

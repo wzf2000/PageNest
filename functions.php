@@ -50,25 +50,68 @@ add_filter('body_class', static function ($classes) {
     $classes[] = 'pagenest-site';
     return $classes;
 });
+// WordPress 6.9+ supplies the actual resolved template. Older versions, child
+// themes and custom templates keep the full set. Extensions can opt back in
+// with __return_true or enqueue the registered handles as dependencies.
+add_action('wp_before_include_template', static function ($template) {
+    if (
+        is_singular('post') ||
+        is_child_theme() ||
+        is_preview() ||
+        is_customize_preview() ||
+        !in_array(
+            $template,
+            [
+                __DIR__ . '/index.php',
+                __DIR__ . '/front-page.php',
+                __DIR__ . '/singular.php',
+                __DIR__ . '/page-archives.php',
+            ],
+            true,
+        )
+    ) {
+        return;
+    }
+    // The header script manages the native toolbar and the post reading grid.
+    if (!is_user_logged_in() && !is_admin_bar_showing()) {
+        add_filter('pagenest_enqueue_header_reading', '__return_false', 0);
+    }
+    // Search cards and 404 recovery render no article body. A mixed taxonomy
+    // query can show rich descriptions, and a page region can contain code.
+    if (
+        $template === __DIR__ . '/index.php' &&
+        (is_search() || is_404()) &&
+        !is_singular() &&
+        !is_archive() &&
+        !get_theme_mod('pagenest_region_after_header_source') &&
+        !get_theme_mod('pagenest_region_before_footer_source')
+    ) {
+        add_filter('pagenest_enqueue_content_assets', '__return_false', 0);
+    }
+});
 add_action('wp_enqueue_scripts', static function () {
     if (is_singular() && comments_open() && get_option('thread_comments')) {
         wp_enqueue_script('comment-reply');
     }
     $manifest = require __DIR__ . '/assets/manifest.php';
     wp_enqueue_style('pagenest', get_theme_file_uri('assets/' . $manifest['css']), [], null);
-    wp_enqueue_style(
+    $style = wp_register_style(
         'pagenest-content',
         get_theme_file_uri('assets/' . $manifest['content']),
         ['pagenest'],
         null,
     );
-    wp_enqueue_script(
+    $script = wp_register_script(
         'pagenest-content',
         get_theme_file_uri('assets/' . $manifest['content_js']),
         [],
         null,
         true,
     );
+    if (!$style || !$script || apply_filters('pagenest_enqueue_content_assets', true)) {
+        wp_enqueue_style('pagenest-content');
+        wp_enqueue_script('pagenest-content');
+    }
     wp_enqueue_script('pagenest', get_theme_file_uri('assets/' . $manifest['js']), [], null, true);
     $image = wp_get_attachment_image_url(
         (int) get_theme_mod('pagenest_hero_attachment', 0),
@@ -105,7 +148,11 @@ add_filter('wp_preload_resources', static function ($resources) {
 add_action(
     'wp_footer',
     static function () {
-        foreach (['pagenest', 'pagenest-presentation', 'pagenest-header-reading'] as $handle) {
+        // The dialog adapter is shared even without the reading header.
+        foreach (
+            ['pagenest', 'pagenest-presentation', 'pagenest-overlays', 'pagenest-header-reading']
+            as $handle
+        ) {
             if (wp_script_is($handle, 'enqueued') && !wp_script_is($handle, 'done')) {
                 wp_scripts()->do_items([$handle]);
             }

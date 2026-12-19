@@ -1,4 +1,89 @@
 /* Compact navigation and the existing WordPress toolbar share the theme's palette. */
+.pagenest-skip {
+  color: var(--pagenest-accent);
+  max-width: calc(100% - 32px);
+  overflow-wrap: anywhere;
+}
+.pagenest-skip:not(:focus) {
+  top: 0;
+  transform: translateY(-100%);
+}
+#pagenest-nav > a,
+#pagenest-nav .pagenest-dropdown > summary {
+  line-height: max(26px, 1.3em);
+}
+/* Let the native select and disclosure wrap at their text widths, including text-only zoom. */
+.pagenest-header-search .pagenest-search > .pagenest-search-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.pagenest-header-search .pagenest-search-toolbar > .pagenest-search-filters {
+  flex: 1 1 max-content;
+  min-width: 0;
+}
+.pagenest-header-search .pagenest-search-advanced > :not(summary) {
+  flex-basis: 100%;
+  min-width: 0;
+}
+.pagenest-header-search .pagenest-search-advanced::details-content {
+  flex-basis: 100%;
+  min-width: 0;
+}
+/* Avoid an empty third column when the optional series field is absent. */
+@container (min-width: 421px) {
+  .pagenest-header-search .pagenest-search-advanced > .pagenest-search-filters {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .pagenest-header-search .pagenest-search-advanced .pagenest-search-field {
+    flex: 1 1 max-content;
+  }
+}
+.pagenest-header-search .pagenest-search :is(input, button, select) {
+  min-height: max(44px, 1.7em);
+  padding-block: 4px;
+}
+.pagenest-header-search .pagenest-search-input-row {
+  flex-wrap: wrap;
+}
+.pagenest-header-search .pagenest-search-input-row input {
+  flex-basis: 8em;
+}
+.pagenest-header-search .pagenest-search button {
+  margin-inline-start: auto;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
+}
+@media (max-width: 359px) {
+  .pagenest-header-search .pagenest-search-popover {
+    padding-inline: 10px;
+  }
+}
+/* On short landscape screens keep the search trigger on the brand row. */
+@media (min-width: 768px) and (max-width: 1023px) and (max-height: 500px) {
+  .pagenest-header-search .pagenest-search-popover {
+    padding-block: 8px;
+  }
+  .pagenest-site .pagenest-brand {
+    grid-column: 1;
+  }
+  .pagenest-site .pagenest-header-search {
+    grid-area: 1 / 2;
+  }
+  .pagenest-site .pagenest-header-actions {
+    grid-area: 1 / 3;
+  }
+  #pagenest-nav {
+    row-gap: 0;
+  }
+  #pagenest-nav > a,
+  #pagenest-nav > .pagenest-dropdown > summary {
+    padding-block: 9px;
+  }
+}
 .pagenest-header-icon {
   display: inline-grid;
   place-items: center;
@@ -123,6 +208,26 @@
   }
   .pagenest-site .pagenest-header-search {
     margin: 0;
+  }
+  /* Without JS the expanded navigation is part of the header. Place native search above it. */
+  .no-js .pagenest-header-search[open] {
+    flex: 0 0 100%;
+  }
+  .no-js .pagenest-header-search[open] > summary {
+    margin-inline-start: auto;
+  }
+  .no-js .pagenest-brand:has(~ .pagenest-header-search[open]) {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 10px;
+    max-width: calc(100% - 64px);
+    height: 44px;
+  }
+  .no-js .pagenest-header-search .pagenest-search-popover {
+    position: static;
+    max-height: none;
+    margin-block: 6px;
+    box-shadow: none;
   }
   .pagenest-site .pagenest-header-actions .pagenest-paragraph-open {
     display: none;

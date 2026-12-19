@@ -395,6 +395,9 @@ msgstr "首页专题"
 msgid "Horizontally scrollable table"
 msgstr "可横向滚动的表格"
 
+msgid "Wrap lines"
+msgstr "自动折行"
+
 msgid "Import and save appearance"
 msgstr "导入并保存视觉设置"
 

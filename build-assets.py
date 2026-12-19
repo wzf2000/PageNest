@@ -34,6 +34,8 @@ SOURCES = {
     "login_js": "login.js",
     "content": "content.css",
     "content_js": "content.js",
+    "native_code_css": "native-code.css",
+    "native_code_js": "native-code.js",
 }
 
 
