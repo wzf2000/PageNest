@@ -92,8 +92,8 @@ return [
     ],
     'reading_tools_css' => [
         'reading-tools.css',
-        '8643dacab11bf35855870ec0ab2a50736f42ae0d399a0d111889668643a47196',
-        'fdecb42e774b83f4d85ead02693adc0164b58e11180bfc223bfbfac5511b810e',
+        '9756a2c96d70baad4f39129e87af0526ec1fe65a94c501e46e580c819e254789',
+        'a157096e2378275a209bcf4241f67a47fb4bd485e79792aeeadc1f70c57e7dc6',
     ],
     'reading' => [
         'reading.js',
@@ -122,8 +122,8 @@ return [
     ],
     'native_code_css' => [
         'native-code.css',
-        '3ee7a424a2c00a306dfb09ad6ee67b7b91ca7f7e792f21540896a9bbc2a3f27b',
-        '32528d4737e6601e4b4321dde9ecf74b61c3516c3e28b7240e1cb0a7c4ccbb39',
+        '264398165fb92743bd64cd91e854a320349522ec6221133724705e15c3461feb',
+        '95296b028778cd55c4ea0f5a4c2c86edeca3a5e36ec7b42f1ddcd3b5127b52f0',
     ],
     'native_code_js' => [
         'native-code.js',

@@ -4,16 +4,20 @@
 
 要求 WordPress 6.0+、PHP 8.0+。
 
-1. 从仓库 **Releases** 选择已发布的版本。1.8.12 对应的主题安装包为 `pagenest-1.8.12.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
+1. 从仓库 **Releases** 选择已发布的版本。1.8.13 对应的主题安装包为 `pagenest-1.8.13.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
 2. 在 WordPress 后台打开 “外观 → 主题 → 安装主题 → 上传主题”，上传 ZIP，安装并启用。
 3. 在 “外观 → 菜单” 分配 “全站主导航”。站点标题与 Logo 在 “外观 → 自定义 → 站点身份” 配置。
 4. 在 “外观 → 自定义 → PageNest 外观设计” 配置首页内容，发布后检查桌面和手机显示。
 
 主题是独立经典主题，无需安装父主题。未配置专题或作者时不会自动导入示例文章；预览图是合成演示内容。站点图片由使用者上传，并确认使用权。
 
+手机上可以从底部工具栏打开目录，或在 “阅读与更多” 里调整阅读设置。网速较慢时，正文会先显示。若工具栏加载失败，已就绪的目录和设置会直接显示在页面里。
+
 ## Installation
 
-PageNest 1.8.12 requires WordPress 6.0 or later and PHP 8.0 or later. Check **Releases** for available versions. The installable archive for this version is `pagenest-1.8.12.zip`. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
+PageNest 1.8.13 requires WordPress 6.0 or later and PHP 8.0 or later. Check **Releases** for available versions. The installable archive for this version is `pagenest-1.8.13.zip`. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
+
+On phones, open **Contents** or choose **Reading and more** to adjust your reading settings. On slow connections you can start reading while the controls load. If the toolbar fails to load, the available controls appear in the page.
 
 In an article with at least 13 nonempty table of contents entries and at least two different heading labels, open the table of contents and choose **Find headings**. Enter part of a heading. Use the up and down arrows to review matches in context. Press Enter, choose **Go** or follow a heading link to jump. **Cancel** or Escape restores your place in the table of contents and its collapsed branches. PageNest searches only this page’s heading labels and does not send or save the search text. The control requires JavaScript and is unavailable on password-protected articles.
 

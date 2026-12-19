@@ -1,3 +1,33 @@
+/* Before Prism moves a language block into its toolbar, use the same line
+   breaks. Plain WordPress code keeps its wrapping and no-script fallback. */
+@media screen {
+  :where(html.js:has(> head > #prism-theme-style-css):has(> head > #prism-plugin-toolbar-css))
+    .pagenest-reading-grid
+    > .pagenest-article-column
+    > article.type-post.status-publish:not(
+      .post-password-protected,
+      .post-password-required,
+      .pagenest-page,
+      .pagenest-tool-page
+    )
+    > .pagenest-article-body
+    > pre[class='wp-block-code']:not([style], [contenteditable]):has(
+      > code:only-child[class^='language-']:not(
+          [style],
+          [contenteditable],
+          [data-mbb-code-lines],
+          .mbb-tex
+        )
+    ) {
+    &:not([data-pagenest-code='wrap']) > code {
+      white-space: pre;
+    }
+    /* Keep one button's height until either toolbar is in place. */
+    .pagenest-reading-pending &:not(.pagenest-code-wrap + pre) {
+      margin-block-start: calc(1em + 44px);
+    }
+  }
+}
 /* Keep the native Prism toolbar in the flow, clear of the first line. */
 .pagenest-article-body .code-toolbar:has(> pre[data-pagenest-code]) {
   display: flex;

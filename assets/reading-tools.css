@@ -1,4 +1,15 @@
 /* Reading actions share native dialogs; the article never becomes a fixed canvas. */
+/* Do not flash inline controls above or after the text before their dialogs
+   are ready. Without scripts the pending class is never added. */
+.pagenest-reading-pending .pagenest-reading-grid .pagenest-reader-preferences,
+.pagenest-reading-pending .pagenest-article-body > .pn-reading-article[data-pagenest-generated] {
+  display: none;
+}
+@media (max-width: 767px) {
+  .pagenest-reading-pending .pagenest-article-body > .pagenest-mobile-toc {
+    display: none;
+  }
+}
 html.pagenest-overlay-open,
 html.pagenest-overlay-open body {
   overflow: hidden !important;

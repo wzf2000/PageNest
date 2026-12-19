@@ -294,5 +294,18 @@ function pagenest_initialize_navigation(): void
       document.documentElement.classList.replace('no-js', 'js');
     })();
     JS;
+    if (is_singular('post') && !post_password_required()) {
+        // The reader toolbar moves existing controls into dialogs when parsing
+        // finishes. Release the inline fallback even if the toolbar fails.
+        $script .= <<<'JS'
+
+        if (document.readyState === 'loading') {
+          document.documentElement.classList.add('pagenest-reading-pending');
+          document.addEventListener('DOMContentLoaded', () => {
+            document.documentElement.classList.remove('pagenest-reading-pending');
+          }, { capture: true, once: true });
+        }
+        JS;
+    }
     wp_print_inline_script_tag($script, ['id' => 'pagenest-menu-controls']);
 }
