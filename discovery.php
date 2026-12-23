@@ -83,6 +83,20 @@ function pagenest_search_param(string $key): string
 }
 
 /** Use the completed main query. Calling have_posts() here would fire loop hooks early. */
+function pagenest_search_results_form(string $query): bool
+{
+    global $wp_query;
+    // The header popover precedes this action, the page form follows it.
+    return isset($wp_query) &&
+        !is_admin() &&
+        is_search() &&
+        !is_404() &&
+        $wp_query->is_main_query() &&
+        trim($query) !== '' &&
+        did_action('pagenest_header_actions') &&
+        !doing_action('pagenest_header_actions');
+}
+
 function pagenest_search_scopes(
     string $query,
     string $kind,
@@ -90,16 +104,7 @@ function pagenest_search_scopes(
     string $series,
 ): array {
     global $wp_query;
-    if (
-        !isset($wp_query) ||
-        !is_search() ||
-        is_404() ||
-        !$wp_query->is_main_query() ||
-        trim($query) === '' ||
-        // The header popover precedes this action, the page form follows it.
-        !did_action('pagenest_header_actions') ||
-        doing_action('pagenest_header_actions')
-    ) {
+    if (!pagenest_search_results_form($query)) {
         return [];
     }
     // Optional scopes may be unavailable even when their parameters are still in a URL.
@@ -181,8 +186,7 @@ function pagenest_search_filter_links(
     if (!$labels) {
         return [];
     }
-    $order = $wp_query->get('orderby');
-    if ($sort === 'modified' && is_array($order) && ($order['modified'] ?? '') === 'DESC') {
+    if (pagenest_search_modified_order($sort)) {
         $scopes['pn_sort'] = $sort;
         $labels['pn_sort'] = [__('Sort', 'pagenest'), __('Recently updated', 'pagenest')];
     }
@@ -191,18 +195,121 @@ function pagenest_search_filter_links(
         return [];
     }
     $params = ['s' => $query] + array_intersect_key($scopes, $labels);
-    $path = '/' . ltrim((string) parse_url(home_url('/'), PHP_URL_PATH), '/\\');
     $links = [];
     foreach ($labels as $key => [$field, $value]) {
         $remaining = $params;
         unset($remaining[$key]);
         $links[$key] = [
-            'url' => $path . '?' . http_build_query($remaining, '', '&', PHP_QUERY_RFC3986),
+            'url' => pagenest_search_filter_url($remaining),
             'field' => $field,
             'value' => $value,
         ];
     }
     return $links;
+}
+
+function pagenest_search_modified_order(string $sort): bool
+{
+    global $wp_query;
+    $order = $wp_query->get('orderby');
+    return $sort === 'modified' && is_array($order) && ($order['modified'] ?? '') === 'DESC';
+}
+
+/** Rebuild from the home path and applied fields only. Never reuse the incoming URL. */
+function pagenest_search_filter_url(array $params): string
+{
+    $path = '/' . ltrim((string) parse_url(home_url('/'), PHP_URL_PATH), '/\\');
+    return $path . '?' . http_build_query($params, '', '&', PHP_QUERY_RFC3986);
+}
+
+/** Offer up to three categories represented by public cards in this result set. */
+function pagenest_search_category_links(
+    string $query,
+    array $categories,
+    array $scopes,
+    array $series,
+    string $sort,
+): array {
+    global $wp_query;
+    if (
+        !$categories ||
+        !pagenest_search_results_form($query) ||
+        is_archive() ||
+        $query !== $wp_query->get('s') ||
+        mb_strlen($query) > 100 ||
+        preg_match('/[\x00-\x1f\x7f]/', $query) ||
+        $wp_query->post_count < 2 ||
+        $wp_query->get('post_status') !== 'publish' ||
+        $wp_query->get('has_password') !== false ||
+        !in_array('post', (array) $wp_query->get('post_type'), true) ||
+        $wp_query->get('category__in') ||
+        !$wp_query->get('cache_results', true) ||
+        !$wp_query->get('update_post_term_cache', true) ||
+        (isset($scopes['pn_series']) && !in_array($scopes['pn_series'], $series, true))
+    ) {
+        return [];
+    }
+    $ids = [];
+    foreach (array_slice($wp_query->posts, 0, 12) as $post) {
+        if (
+            $post instanceof WP_Post &&
+            $post->post_type === 'post' &&
+            $post->post_status === 'publish' &&
+            $post->post_password === '' &&
+            $post->ID > 0
+        ) {
+            $ids[] = $post->ID;
+        }
+    }
+    if (count($ids) < 2) {
+        return [];
+    }
+    // Skip cold entries. The same filtered first category must also appear on the card.
+    $cached = wp_cache_get_multiple($ids, 'category_relationships');
+    $available = array_column($categories, 'name', 'term_id');
+    $names = array_count_values(array_filter($available, 'is_string'));
+    $params = ['s' => $query];
+    if (($scopes['pn_kind'] ?? '') === 'post') {
+        $params['pn_kind'] = 'post';
+    }
+    if (isset($scopes['pn_series'])) {
+        $params['pn_series'] = $scopes['pn_series'];
+    }
+    if (pagenest_search_modified_order($sort)) {
+        $params['pn_sort'] = 'modified';
+    }
+    $links = [];
+    foreach ($ids as $id) {
+        if (empty($cached[$id]) || !is_array($cached[$id])) {
+            continue;
+        }
+        $first = $cached[$id][0] ?? null;
+        if (count($cached[$id]) === 1 && is_int($first) && isset($links[$first])) {
+            continue;
+        }
+        $term = get_the_category($id)[0] ?? null;
+        $key = (int) ($term->term_id ?? 0);
+        $label = $available[$key] ?? '';
+        if (
+            $key < 1 ||
+            isset($links[$key]) ||
+            !in_array($key, $cached[$id], true) ||
+            !is_string($label) ||
+            $label === '' ||
+            $label !== ($term->name ?? null) ||
+            $names[$label] !== 1
+        ) {
+            continue;
+        }
+        $links[$key] = [
+            'name' => $label,
+            'url' => pagenest_search_filter_url($params + ['pn_category' => $key]),
+        ];
+        if (count($links) === 3) {
+            break;
+        }
+    }
+    return count($links) > 1 ? $links : [];
 }
 
 /** Escaping happens before adding the one supported highlight element. */

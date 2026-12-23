@@ -88,23 +88,46 @@ add_action('wp_enqueue_scripts', static function () {
 });
 
 /** Only inspect stored static blocks. Never render shortcodes or query other posts for assets. */
-function pagenest_has_native_code(array $blocks): bool
+function pagenest_has_native_code(array $blocks, bool $managed = false): bool
 {
     foreach ($blocks as $block) {
         $type = $block['blockName'];
         if (
             in_array(
                 $type,
-                ['core/group', 'core/columns', 'core/column', 'core/quote', 'core/details'],
+                [
+                    'core/group',
+                    'core/columns',
+                    'core/column',
+                    'core/quote',
+                    'core/details',
+                    'mbb/steps',
+                    'mbb/step',
+                    'mbb/collapse',
+                ],
                 true,
             )
         ) {
-            if (pagenest_has_native_code($block['innerBlocks'])) {
+            if (pagenest_has_native_code($block['innerBlocks'], $managed)) {
                 return true;
             }
             continue;
         }
-        if (!in_array($type, ['core/code', 'core/html', 'core/freeform', null], true)) {
+        // Only standalone, static Markdown examples. Tabs, comparisons and
+        // interactive components own their controls and are never traversed.
+        if ($type === 'mbb/code') {
+            $source = $block['attrs']['code'] ?? null;
+            if (
+                is_string($source) &&
+                trim($source) !== '' &&
+                (substr_count($source, "\n") >= 9 || preg_match('/[^\n]{24}/', $source)) &&
+                str_contains($block['innerHTML'], '<pre class="wp-block-mbb-code"><code')
+            ) {
+                return true;
+            }
+            continue;
+        }
+        if ($managed || !in_array($type, ['core/code', 'core/html', 'core/freeform', null], true)) {
             continue;
         }
         $html = $block['innerHTML'];
@@ -158,9 +181,14 @@ function pagenest_enqueue_native_code(): void
         stripos($post->post_content, '<pre') === false ||
         stripos($post->post_content, '<code') === false ||
         str_contains($post->post_content, '<!--nextpage-->') ||
-        !method_exists('WP_HTML_Processor', 'get_current_depth') ||
-        (function_exists('mbb_managed') && mbb_managed($post->ID)) ||
-        !pagenest_has_native_code(parse_blocks($post->post_content))
+        !method_exists('WP_HTML_Processor', 'get_current_depth')
+    ) {
+        return;
+    }
+    $managed = function_exists('mbb_managed') && mbb_managed($post->ID);
+    if (
+        ($managed && !str_contains($post->post_content, '<!-- wp:mbb/code ')) ||
+        !pagenest_has_native_code(parse_blocks($post->post_content), $managed)
     ) {
         return;
     }
@@ -177,7 +205,7 @@ function pagenest_enqueue_native_code(): void
     wp_enqueue_script(
         'pagenest-native-code',
         get_theme_file_uri('assets/' . $assets['native_code_js']),
-        [],
+        ['pagenest-overlays'],
         null,
         true,
     );
@@ -185,6 +213,17 @@ function pagenest_enqueue_native_code(): void
     add_filter('wp_script_attributes', static function ($attributes) {
         if (($attributes['id'] ?? '') === 'pagenest-native-code-js') {
             $attributes['data-pagenest-wrap-code'] = __('Wrap lines', 'pagenest');
+            $attributes['data-pagenest-focus-code'] = __('Focus on code', 'pagenest');
+            $attributes['data-pagenest-close-code'] = __('Back to article', 'pagenest');
+            $attributes['data-pagenest-copy-code'] = __('Copy code', 'pagenest');
+            $attributes['data-pagenest-copied'] = __('Copied', 'pagenest');
+            $attributes['data-pagenest-manual'] = __('Code selected. Copy manually.', 'pagenest');
+            if (
+                function_exists('mbb_display_preferences') &&
+                !mbb_display_preferences()['code_copy']
+            ) {
+                $attributes['data-pagenest-no-copy'] = '1';
+            }
         }
         return $attributes;
     });

@@ -28,14 +28,17 @@
     }
   }
 }
-/* Keep the native Prism toolbar in the flow, clear of the first line. */
-.pagenest-article-body .code-toolbar:has(> pre[data-pagenest-code]) {
+/* Keep the Prism toolbar in the flow, clear of the first line. */
+.pagenest-article-body
+  .code-toolbar:has(> pre[data-pagenest-code], > .toolbar > .pagenest-code-open) {
   display: flex;
   flex-direction: column;
   margin-block: 1.25em;
   min-width: 0;
 }
-.pagenest-article-body .code-toolbar:has(> pre[data-pagenest-code]) > .toolbar {
+.pagenest-article-body
+  .code-toolbar:has(> pre[data-pagenest-code], > .toolbar > .pagenest-code-open)
+  > .toolbar {
   order: -1;
   position: static;
   display: flex;
@@ -51,19 +54,26 @@
   user-select: none;
 }
 .pagenest-article-body
-  .code-toolbar:has(> pre[data-pagenest-code])
+  .code-toolbar:has(> pre[data-pagenest-code], > .toolbar > .pagenest-code-open)
   .toolbar-item:first-child:has(> span) {
   margin-inline-end: auto;
 }
-.pagenest-article-body .code-toolbar:has(> pre[data-pagenest-code]) .toolbar-item > span {
+.pagenest-article-body
+  .code-toolbar:has(> pre[data-pagenest-code], > .toolbar > .pagenest-code-open)
+  .toolbar-item
+  > span {
   padding: 0 4px;
   font: 500 13px/1.5 var(--pagenest-body-font, sans-serif);
   color: var(--pagenest-code-text);
   background: none;
   box-shadow: none;
 }
-.pagenest-article-body .code-toolbar:has(> pre[data-pagenest-code]) > .toolbar button,
-.pagenest-article-body button.pagenest-code-wrap {
+.pagenest-article-body
+  .code-toolbar:has(> pre[data-pagenest-code], > .toolbar > .pagenest-code-open)
+  > .toolbar
+  button,
+.pagenest-article-body
+  :is(button.pagenest-code-wrap, button.pagenest-code-open, .pagenest-code-dialog button) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -91,12 +101,25 @@
   background: currentColor;
   box-shadow: inset 0 0 0 2px var(--pagenest-code-background);
 }
-.pagenest-article-body .code-toolbar:has(> pre[data-pagenest-code]) > .toolbar button:hover,
-.pagenest-article-body button.pagenest-code-wrap:hover {
+.pagenest-article-body
+  .code-toolbar:has(> pre[data-pagenest-code], > .toolbar > .pagenest-code-open)
+  > .toolbar
+  button:hover,
+.pagenest-article-body
+  :is(button.pagenest-code-wrap, button.pagenest-code-open, .pagenest-code-dialog button):hover {
   background: var(--pagenest-soft);
 }
-.pagenest-article-body .code-toolbar:has(> pre[data-pagenest-code]) > .toolbar button:focus-visible,
-.pagenest-article-body :is(button.pagenest-code-wrap, pre[data-pagenest-code]):focus-visible {
+.pagenest-article-body
+  .code-toolbar:has(> pre[data-pagenest-code], > .toolbar > .pagenest-code-open)
+  > .toolbar
+  button:focus-visible,
+.pagenest-article-body
+  :is(
+    button.pagenest-code-wrap,
+    button.pagenest-code-open,
+    .pagenest-code-dialog button,
+    pre[data-pagenest-code]
+  ):focus-visible {
   outline: 2px solid var(--pagenest-accent);
   outline-offset: -3px;
 }
@@ -133,8 +156,190 @@
   display: grid;
 }
 @media print {
-  .pagenest-article-body .code-toolbar:has(> pre[data-pagenest-code]) > .toolbar,
-  .pagenest-article-body button.pagenest-code-wrap {
+  .pagenest-article-body
+    .code-toolbar:has(> pre[data-pagenest-code], > .toolbar > .pagenest-code-open)
+    > .toolbar,
+  .pagenest-article-body :is(.pagenest-code-wrap, .pagenest-code-open, .pagenest-code-dialog) {
     display: none;
+  }
+}
+
+.pagenest-article-body .pagenest-code-open::before {
+  content: '';
+  height: 14px;
+  width: 14px;
+  background:
+    linear-gradient(currentColor 0 0) left top / 6px 2px,
+    linear-gradient(currentColor 0 0) left top / 2px 6px,
+    linear-gradient(currentColor 0 0) right bottom / 6px 2px,
+    linear-gradient(currentColor 0 0) right bottom / 2px 6px;
+  background-repeat: no-repeat;
+}
+.pagenest-article-body .toolbar:has(> .pagenest-code-open) > .toolbar-item:first-child:has(> span) {
+  min-width: 0;
+  flex: 1 1 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pagenest-article-body .pagenest-code-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(96vw, 1480px);
+  max-height: 94vh;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+}
+.pagenest-code-dialog > div {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--pagenest-border);
+  font: 500 14px/1.45 var(--pagenest-body-font, sans-serif);
+}
+.pagenest-code-dialog strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pagenest-article-body .pagenest-code-dialog button[hidden] {
+  display: none;
+}
+.pagenest-article-body .pagenest-code-dialog button.pagenest-code-exit {
+  background: var(--pagenest-soft);
+}
+.pagenest-code-dialog .pagenest-code-wrap[aria-pressed='true'] {
+  font-weight: 600;
+}
+.pagenest-reading-grid
+  .pagenest-article
+  .pagenest-article-body
+  .pagenest-code-dialog
+  :is(pre, textarea) {
+  font: 15px/1.65 var(--mbb-font-code, monospace);
+  font-size: calc(15px * var(--pagenest-font-scale, 1)) !important;
+  tab-size: 4;
+  min-height: 0;
+  width: 100%;
+  direction: ltr;
+  text-align: left;
+  padding: 16px 18px !important;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 0;
+  overscroll-behavior: contain;
+  overflow: auto;
+  background: var(--pagenest-code-background);
+  color: var(--pagenest-code-text);
+  white-space: pre;
+  word-break: normal;
+}
+.pagenest-article-body .pagenest-code-dialog :is(pre, textarea):focus-visible {
+  outline: 2px solid var(--pagenest-accent);
+  outline-offset: -2px;
+}
+.pagenest-article-body .pagenest-code-dialog textarea {
+  height: 60dvh;
+  resize: none;
+}
+.pagenest-reading-grid
+  .pagenest-article
+  .pagenest-article-body
+  .pagenest-code-dialog
+  pre[data-pagenest-code='wrap'] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pagenest-code-dialog pre > span {
+  display: block;
+  position: relative;
+  min-height: 1lh;
+}
+.pagenest-code-dialog pre > span[data-line] {
+  padding-left: 3.5em;
+}
+.pagenest-code-dialog pre > span[data-line]::before {
+  content: attr(data-line);
+  position: absolute;
+  left: 0;
+  width: 2.7em;
+  box-sizing: border-box;
+  padding-right: 0.55em;
+  text-align: right;
+  color: var(--pagenest-muted);
+  border-right: 1px solid var(--pagenest-border);
+  font: inherit;
+  user-select: none;
+}
+/* Keep the syntax legible even when the installed Prism palette is light-only. */
+.pagenest-article .pagenest-article-body .pagenest-code-dialog pre .token {
+  text-shadow: none;
+  color: inherit !important;
+  background: none;
+}
+.pagenest-article
+  .pagenest-article-body
+  .pagenest-code-dialog
+  pre
+  .token:is(.keyword, .boolean, .operator, .tag) {
+  color: light-dark(#704192, #deb7ff) !important;
+}
+.pagenest-article
+  .pagenest-article-body
+  .pagenest-code-dialog
+  pre
+  .token:is(.number, .function, .property) {
+  color: light-dark(#135f91, #9fd9ff) !important;
+}
+.pagenest-article .pagenest-article-body .pagenest-code-dialog pre .token:is(.string, .attr-value) {
+  color: light-dark(#226444, #a0e3be) !important;
+}
+.pagenest-article .pagenest-article-body .pagenest-code-dialog pre .token.comment {
+  color: var(--pagenest-muted) !important;
+}
+@media (max-width: 950px) {
+  .pagenest-article-body .pagenest-code-dialog[open] {
+    width: 100%;
+    max-height: 100dvh;
+    border-radius: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+  }
+  .pagenest-code-dialog > div {
+    padding: 4px 8px;
+  }
+  .pagenest-reading-grid .pagenest-article .pagenest-article-body .pagenest-code-dialog pre {
+    padding: 12px 8px !important;
+  }
+  .pagenest-code-dialog pre > span[data-line] {
+    padding-left: 2.75em;
+  }
+  .pagenest-code-dialog pre > span[data-line]::before {
+    width: 2.25em;
+    padding-right: 0.38em;
+  }
+}
+@media (max-width: 480px) {
+  .pagenest-code-dialog > div {
+    gap: 0;
+  }
+  .pagenest-article-body .pagenest-code-dialog > div button,
+  .pagenest-article-body .code-toolbar > .toolbar:has(> .pagenest-code-open) button {
+    padding-inline: 6px;
+  }
+  .pagenest-code-dialog strong:has(+ [hidden]) {
+    white-space: normal;
+  }
+  .pagenest-code-dialog strong:not(:has(+ [hidden])) {
+    display: none;
+  }
+  .pagenest-article-body .pagenest-code-dialog button.pagenest-code-exit {
+    margin-inline-start: auto;
   }
 }

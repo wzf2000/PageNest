@@ -58,6 +58,13 @@ add_action(
             'share' => __('Share article', 'pagenest'),
             'close' => __('Close', 'pagenest'),
             'returnToReading' => __('Back to reading', 'pagenest'),
+            'foldReturn' => __('Move return shortcut to Reading and more', 'pagenest'),
+            'table' => __('Table', 'pagenest'),
+            'panTable' => __('Scroll sideways', 'pagenest'),
+            'left' => __('Scroll left', 'pagenest'),
+            'right' => __('Scroll right', 'pagenest'),
+            'expandTable' => __('Expand table', 'pagenest'),
+            'backToArticle' => __('Back to article', 'pagenest'),
         ]);
     },
     30,

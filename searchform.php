@@ -11,9 +11,11 @@ $advanced = absint($selected_category) || $selected_sort === 'modified' || $sele
 $query = get_search_query(false);
 $categories = get_categories(['hide_empty' => true]);
 $retry_url = pagenest_search_retry_url($query, $kind, $selected_category, $selected_series);
+$scopes = pagenest_search_scopes($query, $kind, $selected_category, $selected_series);
+$narrow = pagenest_search_category_links($query, $categories, $scopes, $series, $selected_sort);
 $links = pagenest_search_filter_links(
     $query,
-    pagenest_search_scopes($query, $kind, $selected_category, $selected_series),
+    $scopes,
     $kinds,
     $categories,
     $series,
@@ -137,6 +139,20 @@ $links = pagenest_search_filter_links(
     </a>
     <?php
     endforeach; ?>
+</div>
+<?php endif; ?>
+<?php if ($narrow): ?>
+<div class="pagenest-search-narrow">
+    <span><?php echo esc_html__('Filter by category', 'pagenest'); ?></span>
+    <?php foreach ($narrow as $choice): ?>
+    <a class="no-prefetch" rel="nofollow" referrerpolicy="no-referrer" href="<?php echo esc_url(
+        $choice['url'],
+    ); ?>" aria-label="<?php echo esc_attr(
+    sprintf(__('Search only in %s', 'pagenest'), $choice['name']),
+); ?>" title="<?php echo esc_attr($choice['name']); ?>"><bdi><?php echo esc_html(
+    $choice['name'],
+); ?></bdi></a>
+    <?php endforeach; ?>
 </div>
 <?php endif; ?>
 <?php if ($retry_url !== ''): ?>

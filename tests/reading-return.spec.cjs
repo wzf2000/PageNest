@@ -80,6 +80,8 @@ test('return keeps an original heading through a fold change and a font change',
   await page.keyboard.press('Escape');
   await page.keyboard.press('Escape');
   await page.keyboard.press('Shift+' + fullTab);
+  await expect(page.locator('.pagenest-return-fold')).toBeFocused();
+  await page.keyboard.press('Shift+' + fullTab);
   await expect(page.locator(back)).toBeFocused();
   await page.keyboard.press('Space');
   await expect(source).toBeFocused();
@@ -211,12 +213,15 @@ test('short articles and the no-headings fallback get no return affordance', asy
   await expect(page.locator(back)).toHaveCount(0);
 });
 
-test('cancelled and modified clicks, non-directory fragments and reload leave no stale action', async ({
+test('a body link can return while cancelled and modified clicks and reload leave no stale action', async ({
   page,
 }) => {
   await fixture(page, `<a id="reference" href="#sec-2">Read section 2</a>${chapters}`);
   await page.locator('#reference').click();
   await expect(page).toHaveURL(/#sec-2$/);
+  await landed(page, 'sec-2');
+  await page.locator(back).click();
+  await expect(page.locator('#reference')).toBeFocused();
   await expect(page.locator(back)).toHaveCount(0);
   await link(page, 'sec-2').evaluate(async (a) => {
     for (const options of [
