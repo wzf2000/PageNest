@@ -1714,6 +1714,12 @@ html:has(
   & .pagenest-archive-month li {
     padding-block: 0;
   }
+  & .pagenest-archive-month li:has(> a[data-archive-post]:focus) {
+    background: var(--pagenest-soft);
+    box-shadow:
+      6px 0 var(--pagenest-soft),
+      -6px 0 var(--pagenest-soft);
+  }
   & .pagenest-archive-month time {
     padding-block: 10px;
     white-space: nowrap;
@@ -2430,6 +2436,97 @@ summary {
     padding-inline: 12px;
     gap: 10px;
   }
+}
+
+/* A reader can scan existing home links in place, even without JavaScript. */
+.pagenest-home .pagenest-home-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.pagenest-home .pagenest-home-display .pagenest-eyebrow {
+  margin: 0 !important;
+}
+.pagenest-home .pagenest-home-compact {
+  display: none;
+}
+.pagenest-home:has(
+    > .pagenest-home-section > :is(.pagenest-topic-grid, .pagenest-home-posts) > :nth-child(2)
+  )
+  .pagenest-home-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  max-width: 100%;
+  margin-block: -10px;
+  margin-inline-start: auto;
+  cursor: pointer;
+  color: var(--pagenest-accent);
+  font-size: calc(14px * var(--pagenest-font-scale, 1));
+}
+.pagenest-home .pagenest-home-compact input {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  margin: 0;
+  accent-color: var(--pagenest-accent);
+  cursor: inherit;
+}
+.pagenest-home:has(.pagenest-home-compact :checked)
+  :is(
+    .pagenest-topic-grid > a > p,
+    .pagenest-topic-grid > a > span:last-child,
+    .pagenest-home-posts .pagenest-entry-image,
+    .pagenest-home-posts .pagenest-excerpt,
+    .pagenest-home-posts .pagenest-author .avatar
+  ) {
+  display: none;
+}
+.pagenest-home:has(.pagenest-home-compact :checked) .pagenest-topic-grid > a {
+  display: grid;
+  grid-template-rows: auto;
+  align-content: start;
+  min-height: 48px;
+  padding-block: 10px;
+}
+.pagenest-home:has(.pagenest-home-compact :checked)
+  .pagenest-topic-grid
+  :is(h3, .pagenest-topic-status) {
+  margin: 0;
+}
+@media (min-width: 1024px) {
+  .pagenest-home:has(.pagenest-home-compact :checked) .pagenest-topic-grid > a:nth-child(3n) {
+    border-inline-end: 0;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pagenest-home:has(.pagenest-home-compact :checked) .pagenest-topic-grid > a:nth-child(even) {
+    border-inline-end: 0;
+  }
+}
+.pagenest-home:has(.pagenest-home-compact :checked) .pagenest-home-posts {
+  row-gap: 0;
+}
+.pagenest-home:has(.pagenest-home-compact :checked) .pagenest-home-posts .pagenest-entry {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 10px 14px;
+}
+.pagenest-home:has(.pagenest-home-compact :checked) .pagenest-home-posts .pagenest-entry-body {
+  padding: 0;
+}
+.pagenest-home:has(.pagenest-home-compact :checked) .pagenest-home-posts .pagenest-entry h2 {
+  font-size: calc(18px * var(--pagenest-font-scale, 1));
+  margin: 0;
+}
+.pagenest-home:has(.pagenest-home-compact :checked) .pagenest-entry h2 a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.pagenest-home:has(.pagenest-home-compact :checked) .pagenest-reading-meta {
+  margin-block: 0 4px;
 }
 
 /* Reading rail: one sticky container and one scroll area for all sidebar modules. */

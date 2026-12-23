@@ -11,9 +11,15 @@ $pagenest_latest = in_array('latest', $pagenest_modules, true)
 <main id="pagenest-main" class="pagenest-main pagenest-home" tabindex="-1">
     <section class="pagenest-hero<?php echo $pagenest_hero ? ' pagenest-hero-with-image' : ''; ?>">
         <div class="pagenest-hero-copy">
-            <?php if ($eyebrow = pagenest_setting('pagenest_home_eyebrow')): ?>
-            <p class="pagenest-eyebrow"><?php echo esc_html($eyebrow); ?></p>
-            <?php endif; ?>
+            <div class="pagenest-home-display">
+                <?php if ($eyebrow = pagenest_setting('pagenest_home_eyebrow')): ?>
+                <p class="pagenest-eyebrow"><?php echo esc_html($eyebrow); ?></p>
+                <?php endif; ?>
+                <label class="pagenest-home-compact">
+                    <input type="checkbox" autocomplete="off">
+                    <?php echo esc_html__('Compact list', 'pagenest'); ?>
+                </label>
+            </div>
             <h1><?php bloginfo('name'); ?></h1>
             <?php if ($intro = pagenest_setting('pagenest_home_intro')): ?>
             <p><?php echo nl2br(esc_html($intro)); ?></p>

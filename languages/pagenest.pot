@@ -120,7 +120,7 @@ msgstr ""
 msgid "All articles →"
 msgstr ""
 
-#: searchform.php:71
+#: searchform.php:73
 msgid "All categories"
 msgstr ""
 
@@ -233,7 +233,7 @@ msgstr ""
 msgid "Asset: %s"
 msgstr ""
 
-#: browsing.php:13 reading.php:308
+#: browsing.php:13 reading.php:387
 msgid "Author"
 msgstr ""
 
@@ -261,6 +261,10 @@ msgstr ""
 
 #: regions.php:376
 msgid "Available"
+msgstr ""
+
+#: reader-preferences.php:217 reading-tools.php:67
+msgid "Back to article"
 msgstr ""
 
 #: index.php:57 index.php:89
@@ -303,7 +307,7 @@ msgstr ""
 msgid "Body font"
 msgstr ""
 
-#: front-page.php:24 index.php:62
+#: front-page.php:30 index.php:62
 msgid "Browse articles"
 msgstr ""
 
@@ -335,7 +339,7 @@ msgstr ""
 msgid "Card corner radius (px)"
 msgstr ""
 
-#: discovery.php:172 searchform.php:66
+#: discovery.php:177 searchform.php:68
 msgid "Category"
 msgstr ""
 
@@ -383,7 +387,7 @@ msgstr ""
 msgid "Choose your own media; clear it for a text-focused introduction."
 msgstr ""
 
-#: searchform.php:145
+#: searchform.php:161
 msgid "Clear filters and search again with the original keywords"
 msgstr ""
 
@@ -391,8 +395,12 @@ msgstr ""
 msgid "Clear type. A quieter page."
 msgstr ""
 
-#: reading-tools.php:39 reading-tools.php:59 searchform.php:128
+#: reading-tools.php:39 reading-tools.php:59 searchform.php:130
 msgid "Close"
+msgstr ""
+
+#: reader-preferences.php:220
+msgid "Code selected. Copy manually."
 msgstr ""
 
 #: i18n.php:23
@@ -449,7 +457,7 @@ msgstr ""
 msgid "Compact"
 msgstr ""
 
-#: browsing.php:60
+#: browsing.php:60 front-page.php:20
 msgid "Compact list"
 msgstr ""
 
@@ -489,7 +497,7 @@ msgstr ""
 msgid "Content guide"
 msgstr ""
 
-#: discovery.php:166 searchform.php:48
+#: discovery.php:171 searchform.php:50
 msgid "Content type"
 msgstr ""
 
@@ -503,6 +511,14 @@ msgstr ""
 
 #: browsing.php:345
 msgid "Continuously updated"
+msgstr ""
+
+#: reader-preferences.php:219
+msgid "Copied"
+msgstr ""
+
+#: reader-preferences.php:218
+msgid "Copy code"
 msgstr ""
 
 #: customizer.php:97
@@ -581,7 +597,7 @@ msgstr ""
 msgid "Download appearance JSON"
 msgstr ""
 
-#: reading.php:343
+#: reading.php:422
 msgid "Edit"
 msgstr ""
 
@@ -618,6 +634,10 @@ msgstr ""
 msgid "Expand or collapse: %s"
 msgstr ""
 
+#: reading-tools.php:66
+msgid "Expand table"
+msgstr ""
+
 #: product.php:489 product.php:720
 msgid "Explain the suggested pace, exercises and how to choose the next step."
 msgstr ""
@@ -626,7 +646,7 @@ msgstr ""
 msgid "Explore by topic"
 msgstr ""
 
-#: discovery.php:27 front-page.php:31 home-sections.php:22
+#: discovery.php:27 front-page.php:37 home-sections.php:22
 msgid "Explore topics"
 msgstr ""
 
@@ -642,12 +662,16 @@ msgstr ""
 msgid "F Y"
 msgstr ""
 
-#: browsing.php:309 inc.php:176 inc.php:198 reading.php:316
+#: browsing.php:309 inc.php:176 inc.php:198 reading.php:395
 msgid "F j, Y"
 msgstr ""
 
 #: browsing.php:15 browsing.php:346
 msgid "Featured articles"
+msgstr ""
+
+#: searchform.php:146
+msgid "Filter by category"
 msgstr ""
 
 #: index.php:38 index.php:51
@@ -660,6 +684,10 @@ msgstr ""
 
 #: product.php:380
 msgid "Finish the site details"
+msgstr ""
+
+#: reader-preferences.php:216
+msgid "Focus on code"
 msgstr ""
 
 #: presentation.php:14
@@ -834,7 +862,7 @@ msgstr ""
 msgid "Keep a copy"
 msgstr ""
 
-#: browsing.php:344 browsing.php:9 front-page.php:34
+#: browsing.php:344 browsing.php:9 front-page.php:40
 msgid "Latest articles"
 msgstr ""
 
@@ -890,7 +918,7 @@ msgstr ""
 msgid "Log in"
 msgstr ""
 
-#: reading.php:339
+#: reading.php:418
 msgid "Log in to reply"
 msgstr ""
 
@@ -934,8 +962,12 @@ msgstr ""
 msgid "More content"
 msgstr ""
 
-#: searchform.php:63
+#: searchform.php:65
 msgid "More filters"
+msgstr ""
+
+#: reading-tools.php:61
+msgid "Move return shortcut to Reading and more"
 msgstr ""
 
 #: header.php:59
@@ -1134,7 +1166,7 @@ msgstr ""
 msgid "Recent entries"
 msgstr ""
 
-#: browsing.php:20 browsing.php:345 discovery.php:187 searchform.php:96
+#: browsing.php:20 browsing.php:345 discovery.php:191 searchform.php:98
 msgid "Recently updated"
 msgstr ""
 
@@ -1158,7 +1190,7 @@ msgstr ""
 msgid "Related reading"
 msgstr ""
 
-#: searchform.php:89
+#: searchform.php:91
 msgid "Relevance"
 msgstr ""
 
@@ -1170,11 +1202,11 @@ msgstr ""
 msgid "Replace this answer with the prerequisites and any helpful introductory reading."
 msgstr ""
 
-#: comments.php:23 reading.php:338
+#: comments.php:23 reading.php:417
 msgid "Reply"
 msgstr ""
 
-#: comments.php:42 reading.php:323
+#: comments.php:42 reading.php:402
 #, php-format
 msgid "Reply to %s"
 msgstr ""
@@ -1203,19 +1235,36 @@ msgstr ""
 msgid "Room for your next idea"
 msgstr ""
 
-#: header.php:89 header.php:94 searchform.php:39
+#: reading-tools.php:64
+msgid "Scroll left"
+msgstr ""
+
+#: reading-tools.php:65
+msgid "Scroll right"
+msgstr ""
+
+#: reading-tools.php:63
+msgid "Scroll sideways"
+msgstr ""
+
+#: header.php:89 header.php:94 searchform.php:41
 msgid "Search"
+msgstr ""
+
+#: searchform.php:151
+#, php-format
+msgid "Search only in %s"
 msgstr ""
 
 #: browsing.php:518
 msgid "Search results"
 msgstr ""
 
-#: searchform.php:120
+#: searchform.php:122
 msgid "Search suggestions"
 msgstr ""
 
-#: searchform.php:31
+#: searchform.php:33
 msgid "Search this site"
 msgstr ""
 
@@ -1228,7 +1277,7 @@ msgstr ""
 msgid "Searching…"
 msgstr ""
 
-#: discovery.php:178 searchform.php:103
+#: discovery.php:183 searchform.php:105
 msgid "Series"
 msgstr ""
 
@@ -1342,7 +1391,7 @@ msgstr ""
 msgid "Slot %d · Content ID (optional)"
 msgstr ""
 
-#: discovery.php:187 searchform.php:84
+#: discovery.php:191 searchform.php:86
 msgid "Sort"
 msgstr ""
 
@@ -1432,6 +1481,10 @@ msgstr ""
 msgid "System font stack"
 msgstr ""
 
+#: reading-tools.php:62
+msgid "Table"
+msgstr ""
+
 #: reading.php:58 reading.php:59
 msgid "Table of contents"
 msgstr ""
@@ -1496,7 +1549,7 @@ msgstr ""
 msgid "Three-column grid"
 msgstr ""
 
-#: searchform.php:36
+#: searchform.php:38
 msgid "Title, keywords…"
 msgstr ""
 
@@ -1613,7 +1666,7 @@ msgstr ""
 msgid "Wide page"
 msgstr ""
 
-#: reader-preferences.php:187
+#: reader-preferences.php:215
 msgid "Wrap lines"
 msgstr ""
 
@@ -1629,7 +1682,7 @@ msgstr ""
 msgid "You do not have permission to manage theme settings."
 msgstr ""
 
-#: reading.php:327
+#: reading.php:406
 msgid "Your comment is awaiting moderation."
 msgstr ""
 

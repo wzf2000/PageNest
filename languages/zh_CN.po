@@ -16,8 +16,29 @@ msgid "%s view"
 msgid_plural "%s views"
 msgstr[0] "%s 次浏览"
 
+msgid "%s · Layout"
+msgstr "%s · 布局"
+
 msgid "%s · Order"
 msgstr "%s · 顺序"
+
+msgid "%s · Show on"
+msgstr "%s · 显示范围"
+
+msgid "%s · Sidebar"
+msgstr "%s · 侧栏"
+
+msgid "%s · Source page"
+msgstr "%s · 来源页面"
+
+msgid "1. Build the foundations"
+msgstr "1. 建立基础"
+
+msgid "2. Work through an example"
+msgstr "2. 实践一个示例"
+
+msgid "3. Review and continue"
+msgstr "3. 回顾与继续"
 
 msgid "A configurable reading theme with topic navigation, author profiles, responsive layouts and extension slots for notes and site tools."
 msgstr "让知识与思考安放于页间。独立阅读主题，提供专题导航、作者展示和移动端布局，提供扩展接口接入笔记与站点工具；首页可从“外观 → PageNest”进入自定义器调整。"
@@ -30,6 +51,9 @@ msgstr "为思考留一页"
 
 msgid "A setting value is outside the allowed range."
 msgstr "设置值不符合允许范围。"
+
+msgid "A three-step reading path"
+msgstr "三个步骤的阅读路线"
 
 msgid "About"
 msgstr "关于"
@@ -50,11 +74,26 @@ msgstr "相邻文章"
 msgid "Advanced · saved visual values only"
 msgstr "高级设置 · 仅迁移已保存的视觉值"
 
+msgid "After the header"
+msgstr "页眉之后"
+
 msgid "All articles →"
 msgstr "全部文章 →"
 
+msgid "All categories"
+msgstr "全部分类"
+
 msgid "All content"
 msgstr "全部内容"
+
+msgid "All public pages and listings"
+msgstr "全部公开页面与列表"
+
+msgid "Appearance"
+msgstr "外观"
+
+msgid "Appearance preference saved in this browser."
+msgstr "外观偏好已保存在此浏览器。"
 
 msgid "Appearance settings imported."
 msgstr "视觉设置已导入。"
@@ -74,6 +113,9 @@ msgstr "归档链接地址"
 msgid "Archive link label"
 msgstr "归档链接名称"
 
+msgid "Archives"
+msgstr "归档"
+
 msgid "Arrange and enable modules using existing public articles and pages."
 msgstr "调整模块顺序与开关，引用现有公开文章和页面。"
 
@@ -85,6 +127,9 @@ msgstr "正文"
 
 msgid "Article font size (px)"
 msgstr "正文字号（px）"
+
+msgid "Article layout"
+msgstr "文章布局"
 
 msgid "Article line height"
 msgstr "正文行高"
@@ -134,8 +179,23 @@ msgstr "作者介绍"
 msgid "Authors"
 msgstr "作者们"
 
+msgid "Automatic"
+msgstr "自动识别"
+
+msgid "Available"
+msgstr "可用"
+
+msgid "Back to article"
+msgstr "回到正文"
+
 msgid "Back to home"
 msgstr "返回首页"
+
+msgid "Back to reading"
+msgstr "回到跳转前"
+
+msgid "Back to search results"
+msgstr "返回搜索结果"
 
 msgid "Background"
 msgstr "背景"
@@ -149,6 +209,15 @@ msgstr "背景图片"
 msgid "Base font size (px)"
 msgstr "全站基础字号（px）"
 
+msgid "Before the footer"
+msgstr "页脚之前"
+
+msgid "Blog listing"
+msgstr "博客文章列表"
+
+msgid "Body font"
+msgstr "正文字体"
+
 msgid "Browse articles"
 msgstr "浏览文章"
 
@@ -158,8 +227,14 @@ msgstr "浏览分类"
 msgid "Browse related content →"
 msgstr "浏览相关内容 →"
 
+msgid "By default, listings inherit the list style and show the sidebar. Grids adapt to the available width and use one column on narrow screens."
+msgstr "未单独设置时沿用列表样式并显示侧栏；网格随可用宽度调整列数，窄屏单列。"
+
 msgid "By total views"
 msgstr "按累计浏览量"
+
+msgid "Cancel"
+msgstr "取消"
 
 msgid "Cancel reply"
 msgstr "取消回复"
@@ -167,11 +242,35 @@ msgstr "取消回复"
 msgid "Card corner radius (px)"
 msgstr "卡片圆角（px）"
 
+msgid "Category"
+msgstr "分类"
+
 msgid "Check versions, asset files and local interfaces only, without network requests or repairs. An available interface does not mean its module is enabled."
 msgstr "仅检查版本、资源文件及本地接口可用性；不执行网络请求或修复。接口存在不表示模块已启用。"
 
+msgid "Child positioning is not supported in public content regions."
+msgstr "公开内容区不支持子项定位。"
+
+msgid "Choose a public, password-free page and maintain its content in the block editor. Regions support static blocks and are visible to everyone on the selected page types."
+msgstr "选择公开、无密码的页面，在区块编辑器中维护内容。内容区支持静态区块，在所选页面类型中对所有访客可见。"
+
 msgid "Choose a public, unprotected page as a series, topic or tool entry. Its title and manual excerpt are used without copying content."
 msgstr "选择公开无密码页面作为系列、专题或工具入口；使用页面标题与手写摘要，不复制内容。"
+
+msgid "Choose a published page without a password whose parent pages are also public."
+msgstr "请选择已发布、无密码的页面，其父级页面也必须公开且无密码。"
+
+msgid "Choose a source page or clear the selection."
+msgstr "请选择来源页面，或清空选择。"
+
+msgid "Choose a source page."
+msgstr "请选择来源页面。"
+
+msgid "Choose an installed local Font Library family. Missing files fall back to system fonts. Install and manage fonts in WordPress; the theme never downloads fonts."
+msgstr "选择字体库中已安装的本地字体；文件失效时回退系统字体。请在 WordPress 安装与管理字体，主题不会下载字体。"
+
+msgid "Choose layouts and maintain public static regions with ordinary pages."
+msgstr "选择页眉页脚布局，并用普通页面维护公开静态内容区。"
 
 msgid "Choose the authors to display and edit their introduction."
 msgstr "选择要展示的站点作者并调整介绍。"
@@ -179,8 +278,14 @@ msgstr "选择要展示的站点作者并调整介绍。"
 msgid "Choose your own media; clear it for a text-focused introduction."
 msgstr "选择自己的图片；清空后显示以文字为主的介绍。"
 
+msgid "Clear filters and search again with the original keywords"
+msgstr "清除筛选，用原关键词再搜"
+
 msgid "Clear type. A quieter page."
 msgstr "清晰的文字，安静的页面。"
+
+msgid "Close"
+msgstr "关闭"
 
 msgid "Collapse all"
 msgstr "收起全部"
@@ -224,6 +329,9 @@ msgstr "紧凑"
 msgid "Compact list"
 msgstr "紧凑列表"
 
+msgid "Compact tool"
+msgstr "紧凑工具"
+
 msgid "Companion comments interface"
 msgstr "Companion 评论接口"
 
@@ -245,29 +353,17 @@ msgstr "配置首页专题卡片、简介与状态。"
 msgid "Contains the current reading position"
 msgstr "包含当前阅读位置"
 
-msgid "Find headings"
-msgstr "查找标题"
-
-msgid "Cancel"
-msgstr "取消"
-
-msgid "Previous match"
-msgstr "上一个匹配项"
-
-msgid "Next match"
-msgstr "下一个匹配项"
-
-msgid "No matching headings"
-msgstr "没有匹配的标题"
-
-msgid "Go"
-msgstr "前往"
-
 msgid "Content guide"
 msgstr "内容导览"
 
 msgid "Content type"
 msgstr "内容类型"
+
+msgid "Contents"
+msgstr "目录"
+
+msgid "Continue with examples and further reading."
+msgstr "通过示例与延伸阅读继续探索。"
 
 msgid "Continuously updated"
 msgstr "持续整理"
@@ -281,14 +377,23 @@ msgstr "当前视觉配色："
 msgid "Current reading palette"
 msgstr "当前阅读配色"
 
+msgid "Custom HTML anchors are not supported in content regions. Remove the block anchors and HTML id attributes from the source page."
+msgstr "内容区不支持自定义 HTML 锚点。请移除来源页面的区块锚点和 HTML id 属性。"
+
 msgid "Customize the home background, topics and authors. Preview your changes before saving."
 msgstr "调整首页背景、专题与作者展示。保存前可在右侧预览。"
 
 msgid "Dark"
 msgstr "暗色"
 
+msgid "Data bindings are not supported in public content regions."
+msgstr "公开内容区不支持动态数据绑定。"
+
 msgid "Default"
 msgstr "默认"
+
+msgid "Default site color mode"
+msgstr "全站默认明暗模式"
 
 msgid "Describe the problem, assumptions and background readers will need."
 msgstr "描述问题、前提与读者需要的背景。"
@@ -296,14 +401,23 @@ msgstr "描述问题、前提与读者需要的背景。"
 msgid "Describe this resource and add your own link using the editor."
 msgstr "填写资源说明，并使用编辑器添加自己的链接。"
 
+msgid "Describe who this topic is for and what readers can learn. Replace the groups below with your own themes and add links in the editor."
+msgstr "说明本专题适合谁、读者能学到什么。将下方分组替换为自己的主题，并在编辑器添加链接。"
+
 msgid "Describe your method and add your own examples."
 msgstr "写下方法，并加入自己的示例。"
 
 msgid "Description (optional)"
 msgstr "简介（可选）"
 
+msgid "Device reading preferences are kept in this browser."
+msgstr "本机阅读设置保存在此浏览器中。"
+
 msgid "Different interests, shared stories.\nMeet the authors sharing their experiences here."
 msgstr "不同的兴趣，共同的记录。\n认识在这里分享故事与经验的作者。"
+
+msgid "Discussion"
+msgstr "讨论"
 
 msgid "Discussion and comments"
 msgstr "交流与评论"
@@ -316,6 +430,9 @@ msgstr "编辑"
 
 msgid "Edit article"
 msgstr "编辑文章"
+
+msgid "Edit source page"
+msgstr "编辑来源页面"
 
 msgid "Edit the home page introduction; leave empty to hide."
 msgstr "编辑首页文案；留空可隐藏。"
@@ -335,6 +452,12 @@ msgstr "展开全部"
 msgid "Expand or collapse: %s"
 msgstr "展开或收起：%s"
 
+msgid "Expand table"
+msgstr "展开表格"
+
+msgid "Explain the suggested pace, exercises and how to choose the next step."
+msgstr "说明建议的阅读节奏、练习方式，以及如何选择下一步。"
+
 msgid "Explore by topic"
 msgstr "按主题探索"
 
@@ -347,12 +470,6 @@ msgstr "前往浏览 →"
 msgid "Export only saved palettes, colors and dimensions. Articles, media IDs, links, accounts and plugin settings are excluded. Import replaces only the listed values; omitted settings and empty values retain their meaning."
 msgstr "仅导出已保存的配色、颜色和尺寸。不会包含文章、媒体 ID、链接、账户或插件设置。导入只替换文件列出的值；遗漏设置和空白值保留原有含义。"
 
-msgid "Jump to month"
-msgstr "按年月直达"
-
-msgid "M"
-msgstr "n月"
-
 msgid "F Y"
 msgstr "Y年n月"
 
@@ -362,11 +479,23 @@ msgstr "Y年n月j日"
 msgid "Featured articles"
 msgstr "精选文章"
 
+msgid "Filter by category"
+msgstr "按分类筛选"
+
 msgid "Find content"
 msgstr "查找内容"
 
+msgid "Find headings"
+msgstr "查找标题"
+
 msgid "Finish the site details"
 msgstr "完善站点细节"
+
+msgid "Focused reading"
+msgstr "专注阅读"
+
+msgid "Follow system"
+msgstr "跟随系统"
 
 msgid "Font size"
 msgstr "字号"
@@ -374,20 +503,53 @@ msgstr "字号"
 msgid "Footer information"
 msgstr "页脚信息"
 
+msgid "Footer layout"
+msgstr "页脚布局"
+
+msgid "Footer navigation"
+msgstr "页脚导航"
+
 msgid "Footer tagline"
 msgstr "页脚标语"
 
 msgid "Forest"
 msgstr "森林"
 
+msgid "Foundations"
+msgstr "基础概念"
+
+msgid "Frequently asked questions"
+msgstr "常见问题"
+
+msgid "Front page"
+msgstr "首页"
+
 msgid "Full archive →"
 msgstr "完整归档 →"
+
+msgid "Go"
+msgstr "前往"
+
+msgid "Group practical examples and further reading, then add your own links."
+msgstr "整理实践示例与延伸阅读，并添加自己的链接。"
 
 msgid "Guide readers from an introduction to your topics and latest writing."
 msgstr "从简短介绍开始，引导读者走向专题与最新文章。"
 
+msgid "Header layout"
+msgstr "页眉布局"
+
+msgid "Header, footer and public regions"
+msgstr "页眉、页脚与公开内容区"
+
+msgid "Heading font"
+msgstr "标题字体"
+
 msgid "Hidden"
 msgstr "不展示"
+
+msgid "Hide sidebar"
+msgstr "隐藏侧栏"
 
 msgid "Home"
 msgstr "首页"
@@ -413,11 +575,27 @@ msgstr "首页专题"
 msgid "Horizontally scrollable table"
 msgstr "可横向滚动的表格"
 
-msgid "Wrap lines"
-msgstr "自动折行"
+msgid "How should I use this guide?"
+msgstr "如何使用这份导览？"
 
 msgid "Import and save appearance"
 msgstr "导入并保存视觉设置"
+
+msgid "In the block editor, open Patterns → PageNest and choose an example below. Replace the placeholders; content is created only when you insert and save it."
+msgstr "在区块编辑器打开「区块样板 → PageNest」，选择下方示例。请替换占位内容；只有插入并保存时才会创建正文。"
+
+msgid "Inherit (show sidebar)"
+msgstr "继承（显示侧栏）"
+
+msgid "Inherit archive layout"
+msgstr "继承归档布局"
+
+msgid "Inherit archive sidebar"
+msgstr "继承归档侧栏"
+
+
+msgid "Inherit list style"
+msgstr "继承列表样式"
 
 
 msgid "Interface available"
@@ -425,6 +603,9 @@ msgstr "接口可用"
 
 msgid "Interface unavailable"
 msgstr "接口不可用"
+
+msgid "Introduce the essential concepts and link to a useful starting point."
+msgstr "介绍必要的基础概念，并链接到合适的入门内容。"
 
 msgid "Introduce the topic, intended audience and suggested reading order. Replace this text with your own content."
 msgstr "在这里介绍专题目标、适合读者和学习顺序。替换为你自己的内容。"
@@ -435,17 +616,29 @@ msgstr "无效的视觉设置文件。"
 msgid "Join the discussion →"
 msgstr "参与讨论 →"
 
+msgid "Jump to month"
+msgstr "按年月直达"
+
 msgid "Keep a copy"
 msgstr "保存一份副本"
 
 msgid "Latest articles"
 msgstr "最新文章"
 
+msgid "Layout affects presentation only and never enables a tool or changes access. Invalid combinations use the standard layout."
+msgstr "布局仅影响展示，不会启用工具或改变访问权限。不适用的组合使用标准布局。"
+
+msgid "Layout preset"
+msgstr "布局预设"
+
 msgid "Leave empty to hide the text or link. Links need both a label and a URL."
 msgstr "留空可隐藏对应文案或链接；链接名称和地址均需填写。"
 
 msgid "Leave empty to hide. Introductions support line breaks."
 msgstr "留空可隐藏；介绍支持换行。"
+
+msgid "Light"
+msgstr "浅色"
 
 msgid "Link and button color"
 msgstr "链接与按钮颜色"
@@ -455,6 +648,9 @@ msgstr "链接"
 
 msgid "List density, covers, updated dates and estimated reading time."
 msgstr "列表密度、封面、更新日期与估算阅读时长。"
+
+msgid "List layout"
+msgstr "列表布局"
 
 msgid "List style"
 msgstr "列表样式"
@@ -474,8 +670,17 @@ msgstr "登录后回复"
 msgid "Login and registration"
 msgstr "登录与注册"
 
+msgid "M"
+msgstr "n月"
+
 msgid "Make reading comfortable"
 msgstr "让阅读更舒适"
+
+msgid "Manage installed fonts"
+msgstr "管理已安装字体"
+
+msgid "Manage source pages"
+msgstr "管理来源页面"
 
 msgid "Maximum site width (px)"
 msgstr "全站最大宽度（px）"
@@ -492,11 +697,26 @@ msgstr "模块与内容编排"
 msgid "More content"
 msgstr "更多内容"
 
+msgid "More filters"
+msgstr "更多筛选"
+
+msgid "Move return shortcut to Reading and more"
+msgstr "收起到“阅读与更多”"
+
 msgid "My account"
 msgstr "我的账号"
 
+msgid "My space"
+msgstr "我的"
+
 msgid "Name"
 msgstr "名称"
+
+msgid "Name a practical reading and suggest one task readers can try themselves."
+msgstr "填写一篇实践文章，并建议一个读者可以亲手尝试的任务。"
+
+msgid "Name the first reading and explain the concepts to understand before continuing."
+msgstr "填写第一篇阅读内容，并说明继续前需要理解的概念。"
 
 msgid "New comments are closed for this article."
 msgstr "这篇文章已关闭新评论。"
@@ -504,11 +724,20 @@ msgstr "这篇文章已关闭新评论。"
 msgid "Next article"
 msgstr "下一篇"
 
+msgid "Next match"
+msgstr "下一个匹配项"
+
+msgid "Next page"
+msgstr "下一页"
+
 msgid "Next page →"
 msgstr "下一页 →"
 
 msgid "No content found"
 msgstr "暂时没有找到内容"
+
+msgid "No matching headings"
+msgstr "没有匹配的标题"
 
 msgid "No public articles yet."
 msgstr "还没有公开文章。"
@@ -519,20 +748,38 @@ msgstr "没有匹配建议，试试其他关键词或提交完整搜索。"
 msgid "Notice"
 msgstr "提示语"
 
+msgid "Off"
+msgstr "关闭"
+
+msgid "Only this category archive changes. Inherit uses the archive settings; child categories keep their own settings. Content and ordering are unchanged."
+msgstr "仅影响当前分类归档。继承时使用归档设置，子分类继续使用各自设置；内容与排序保持不变。"
+
 msgid "Open Companion settings"
 msgstr "打开 Companion 设置"
 
 msgid "Open the WordPress Customizer to preview and save settings. Installing the theme does not create articles, pages or media."
 msgstr "从这里进入原生自定义器预览并保存设置。安装主题不会创建文章、页面或媒体。"
 
+msgid "Page layouts"
+msgstr "页面布局"
+
 msgid "Page not found"
 msgstr "没有找到这个页面"
+
+msgid "Page purpose"
+msgstr "页面用途"
 
 msgid "PageNest design"
 msgstr "PageNest 外观设计"
 
+msgid "PageNest display"
+msgstr "PageNest 展示"
+
 msgid "PageNest home page"
 msgstr "栖页首页设置"
+
+msgid "PageNest layout"
+msgstr "PageNest 布局"
 
 msgid "Pages"
 msgstr "页面"
@@ -549,11 +796,26 @@ msgstr "热门文章"
 msgid "Post a comment"
 msgstr "发表评论"
 
+msgid "Posts"
+msgstr "文章"
+
 msgid "Powered by WordPress"
 msgstr "由 WordPress 支持"
 
+msgid "Practice and exploration"
+msgstr "实践与探索"
+
+msgid "Presets change presentation only. Existing content, tool permissions and reading controls are preserved."
+msgstr "预设仅改变展示，保留已有正文、工具权限与阅读控件。"
+
 msgid "Previous article"
 msgstr "上一篇"
+
+msgid "Previous match"
+msgstr "上一个匹配项"
+
+msgid "Previous page"
+msgstr "上一页"
 
 msgid "Primary navigation"
 msgstr "主导航"
@@ -564,20 +826,26 @@ msgstr "私密"
 msgid "Problem and background"
 msgstr "问题与背景"
 
+msgid "Questions before you begin"
+msgstr "开始前的常见问题"
+
+msgid "Reading and more"
+msgstr "阅读与更多"
+
 msgid "Reading navigation"
 msgstr "阅读导航"
 
 msgid "Reading palette"
 msgstr "阅读配色"
 
-msgid "Device reading preferences are kept in this browser."
-msgstr "本机阅读设置保存在此浏览器中。"
-
 msgid "Reading preferences saved."
 msgstr "阅读偏好已保存。"
 
 msgid "Reading settings"
 msgstr "阅读设置"
+
+msgid "Reading steps"
+msgstr "分步阅读"
 
 msgid "Recent entries"
 msgstr "最新记录"
@@ -600,6 +868,15 @@ msgstr "备案号（可选）"
 msgid "Related reading"
 msgstr "相关阅读"
 
+msgid "Relevance"
+msgstr "相关度"
+
+msgid "Replace these steps with your own reading order. Add article links and any prerequisites using the editor."
+msgstr "将这些步骤替换为自己的阅读顺序，并在编辑器中添加文章链接与先修要求。"
+
+msgid "Replace this answer with the prerequisites and any helpful introductory reading."
+msgstr "将此答案替换为先修要求，以及有帮助的入门阅读。"
+
 msgid "Reply"
 msgstr "回复"
 
@@ -618,11 +895,30 @@ msgstr "资源二"
 msgid "Restore defaults"
 msgstr "恢复默认"
 
+msgid "Return to contents"
+msgstr "返回目录"
+
 msgid "Room for your next idea"
 msgstr "为下一次思考留出空间"
 
+msgid "Scroll left"
+msgstr "向左滚动"
+
+msgid "Scroll right"
+msgstr "向右滚动"
+
+msgid "Scroll sideways"
+msgstr "左右查看"
+
 msgid "Search"
 msgstr "搜索"
+
+msgid "Search only in %s"
+msgstr "只在“%s”分类中搜索"
+
+
+msgid "Search results"
+msgstr "搜索结果"
 
 msgid "Search suggestions"
 msgstr "搜索建议"
@@ -630,14 +926,17 @@ msgstr "搜索建议"
 msgid "Search this site"
 msgstr "搜索本站内容"
 
-msgid "Clear filters and search again with the original keywords"
-msgstr "清除筛选，用原关键词再搜"
-
 msgid "Search: %s"
 msgstr "搜索：%s"
 
 msgid "Searching…"
 msgstr "正在查找…"
+
+msgid "Series"
+msgstr "系列"
+
+msgid "Series contents"
+msgstr "系列目录"
 
 msgid "Set archive and about links."
 msgstr "配置归档与关于入口。"
@@ -650,6 +949,9 @@ msgstr "设置保存失败，请重试。"
 
 msgid "Shape your site, one detail at a time."
 msgstr "从阅读开始，逐步完善站点外观。"
+
+msgid "Share article"
+msgstr "分享文章"
 
 msgid "Share colors and reading dimensions across the site and editor preview. Leave custom colors empty to use the selected palette."
 msgstr "统一全站与正文预览的颜色和阅读尺寸。自定义颜色留空时使用所选配色。"
@@ -675,11 +977,20 @@ msgstr "显示估算阅读时长"
 msgid "Show list covers"
 msgstr "显示列表封面"
 
+msgid "Show navigation"
+msgstr "显示导航"
+
+msgid "Show sidebar"
+msgstr "显示侧栏"
+
 msgid "Show updated date"
 msgstr "显示更新日期"
 
 msgid "Shown above login, registration and password reset forms; leave empty to hide."
 msgstr "显示在登录、注册和找回密码表单上方；留空即可隐藏。"
+
+msgid "Sidebar"
+msgstr "侧栏"
 
 msgid "Site appearance"
 msgstr "全站视觉设置"
@@ -696,20 +1007,41 @@ msgstr "已恢复站点默认；浏览器不允许保存。"
 msgid "Site navigation"
 msgstr "全站主导航"
 
+msgid "Site tools"
+msgstr "网站工具"
+
 msgid "Skip to main content"
 msgstr "跳到主要内容"
 
 msgid "Slot %d · Content ID (optional)"
 msgstr "位置 %d · 内容 ID（可选）"
 
+msgid "Sort"
+msgstr "排序"
+
+msgid "Source unavailable"
+msgstr "来源不可用"
+
 msgid "Spacing scale"
 msgstr "间距比例"
+
+msgid "Stacked footer"
+msgstr "纵向页脚"
+
+msgid "Standard"
+msgstr "标准"
 
 msgid "Standard cards"
 msgstr "标准卡片"
 
+msgid "Start exploring this topic"
+msgstr "开始探索这个专题"
+
 msgid "Start with a topic that interests you"
 msgstr "从感兴趣的专题开始"
+
+msgid "Start with the essential concepts."
+msgstr "从必要的基础概念开始。"
 
 msgid "Start with the reading appearance, arrange your home page, then finish the site details. Preview changes before publishing."
 msgstr "先调整阅读外观，再编排首页，最后完善站点细节。发布前请查看预览。"
@@ -719,6 +1051,15 @@ msgstr "状态说明（可选）"
 
 msgid "Submit the form from the settings page."
 msgstr "请通过配置页面提交表单。"
+
+msgid "Subscribe to this category via RSS"
+msgstr "通过 RSS 订阅此分类"
+
+msgid "Subscribe via RSS"
+msgstr "通过 RSS 订阅"
+
+msgid "Suggest how readers can check their understanding and choose the next reading."
+msgstr "建议读者如何检查理解程度，并选择下一篇阅读内容。"
 
 msgid "Suggestions are unavailable. Press Enter to continue searching."
 msgstr "暂时无法获取建议，可按回车继续搜索。"
@@ -732,8 +1073,17 @@ msgstr "整理结论、限制与后续阅读方向。"
 msgid "Summary and next steps"
 msgstr "总结与下一步"
 
+msgid "Switch to %s"
+msgstr "切换为%s"
+
 msgid "System font"
 msgstr "系统字体"
+
+msgid "System font stack"
+msgstr "系统字体栈"
+
+msgid "Table"
+msgstr "表格"
 
 msgid "Table of contents"
 msgstr "本文目录"
@@ -756,20 +1106,59 @@ msgstr "设置文件过大或格式无效。"
 msgid "The site introduction is always shown. Lower order numbers appear first; ties keep the default order. Disabling a module hides it while preserving settings and content."
 msgstr "站点介绍始终保留。模块顺序数值越小越靠前；相同时使用默认顺序。停用仅隐藏展示，保留配置和内容。"
 
+msgid "The source page has too many blocks. Use at most 200 blocks."
+msgstr "来源页面区块过多，最多支持 200 个区块。"
+
+msgid "The source page has too many nested blocks. Use at most 16 levels."
+msgstr "来源页面嵌套过深，最多支持 16 层区块。"
+
+msgid "The source page is too large. Keep its saved content within 64 KiB."
+msgstr "来源页面过大，请将已保存内容控制在 64 KiB 以内。"
+
+msgid "The source page or one of its parents is unavailable."
+msgstr "来源页面或其父级页面不可用。"
+
 msgid "Theme settings"
 msgstr "栖页配置"
+
+msgid "This WordPress version does not provide the native Font Library. System font stacks remain available."
+msgstr "当前 WordPress 版本不提供原生字体库，将继续使用系统字体栈。"
 
 msgid "This article requires a password."
 msgstr "这篇文章需要密码才能阅读。"
 
+msgid "This region layout is not supported. Use default groups, rows or stacks with alignment and wrapping, or grids with automatic columns or 1–12 columns. Custom widths, child positioning and responsive overrides are not supported."
+msgstr "此内容区不支持该布局。请使用默认分组、可对齐和换行的横排或堆叠，或采用自动列数或 1–12 列的网格。不支持自定义宽度、子项定位和响应式覆盖。"
+
+msgid "Three-column grid"
+msgstr "三列网格"
+
 msgid "Title, keywords…"
 msgstr "标题、关键词…"
+
+msgid "Tool page layout"
+msgstr "工具页面布局"
+
+msgid "Tool workspace"
+msgstr "工具工作区"
 
 msgid "Topic %1$d · %2$s"
 msgstr "专题 %1$d · %2$s"
 
+msgid "Topic guide"
+msgstr "专题导览"
+
 msgid "Topic introduction"
 msgstr "专题介绍"
+
+msgid "Topic or information page"
+msgstr "专题或信息页面"
+
+msgid "Topic overview"
+msgstr "专题概览"
+
+msgid "Topic page layout"
+msgstr "专题页面布局"
 
 msgid "Topics"
 msgstr "专题"
@@ -783,6 +1172,12 @@ msgstr "迁移视觉设置"
 msgid "Try another keyword or return to the home page to keep browsing."
 msgstr "试试其他关键词，或者返回首页继续浏览。"
 
+msgid "Two-column grid"
+msgstr "两列网格"
+
+msgid "Two-row header"
+msgstr "两行页眉"
+
 msgid "Up to seven authors. Clear a name to hide its entry without changing the site account."
 msgstr "最多七位；清空姓名即可隐藏该项，不影响网站账号。"
 
@@ -795,17 +1190,38 @@ msgstr "更新于 "
 msgid "Upload image"
 msgstr "上传图片"
 
+msgid "Use only static paragraphs, headings, lists, groups, columns, buttons, images, separators, spacers and supported Details blocks. HTML, shortcodes, reusable patterns and dynamic blocks are not supported."
+msgstr "请仅使用静态段落、标题、列表、分组、分栏、按钮、图片、分隔线、间隔及受支持的详细信息区块。不支持 HTML、短代码、同步样板和动态区块。"
+
+msgid "Use site layout default"
+msgstr "使用站点布局默认值"
+
 msgid "Versions, interfaces and asset integrity"
 msgstr "版本、接口与资源完整性"
 
 msgid "Warm paper"
 msgstr "暖纸"
 
+msgid "Welcome. Contact the site administrator if you need help."
+msgstr "欢迎登录。如需帮助，请联系本站管理员。"
+
 msgid "Welcome. You can register with your email address. Contact the site administrator if you need help."
 msgstr "欢迎登录。你可以使用邮箱注册；如需帮助，请联系本站管理员。"
 
+msgid "What should I know first?"
+msgstr "开始前需要了解什么？"
+
 msgid "Wide"
 msgstr "舒展"
+
+msgid "Wide article"
+msgstr "宽版文章"
+
+msgid "Wide page"
+msgstr "宽版页面"
+
+msgid "Wrap lines"
+msgstr "自动折行"
 
 msgid "Write and share"
 msgstr "记录与分享"
@@ -822,391 +1238,14 @@ msgstr "你的评论正在等待审核。"
 msgid "← Previous page"
 msgstr "← 上一页"
 
-msgid "Welcome. Contact the site administrator if you need help."
-msgstr "欢迎登录。如需帮助，请联系本站管理员。"
-
-msgid "All categories"
-msgstr "全部分类"
-
-msgid "Category"
-msgstr "分类"
-
-msgid "Relevance"
-msgstr "相关度"
-
-msgid "Series"
-msgstr "系列"
-
-msgid "Sort"
-msgstr "排序"
-
-msgid "Subscribe via RSS"
-msgstr "通过 RSS 订阅"
-
-msgid "Appearance"
-msgstr "外观"
-
-msgid "Appearance preference saved in this browser."
-msgstr "外观偏好已保存在此浏览器。"
-
-msgid "Article layout"
-msgstr "文章布局"
-
-msgid "Automatic"
-msgstr "自动识别"
-
-msgid "Compact tool"
-msgstr "紧凑工具"
-
-msgid "Default site color mode"
-msgstr "全站默认明暗模式"
-
-msgid "Focused reading"
+msgid "Focus on code"
 msgstr "专注阅读"
 
-msgid "Follow system"
-msgstr "跟随系统"
+msgid "Copy code"
+msgstr "复制代码"
 
-msgid "Layout affects presentation only and never enables a tool or changes access. Invalid combinations use the standard layout."
-msgstr "布局仅影响展示，不会启用工具或改变访问权限。不适用的组合使用标准布局。"
+msgid "Copied"
+msgstr "已复制"
 
-msgid "Layout preset"
-msgstr "布局预设"
-
-msgid "Light"
-msgstr "浅色"
-
-msgid "Page layouts"
-msgstr "页面布局"
-
-msgid "Page purpose"
-msgstr "页面用途"
-
-msgid "PageNest layout"
-msgstr "PageNest 布局"
-
-msgid "Presets change presentation only. Existing content, tool permissions and reading controls are preserved."
-msgstr "预设仅改变展示，保留已有正文、工具权限与阅读控件。"
-
-msgid "Standard"
-msgstr "标准"
-
-msgid "Tool page layout"
-msgstr "工具页面布局"
-
-msgid "Tool workspace"
-msgstr "工具工作区"
-
-msgid "Topic or information page"
-msgstr "专题或信息页面"
-
-msgid "Topic overview"
-msgstr "专题概览"
-
-msgid "Topic page layout"
-msgstr "专题页面布局"
-
-msgid "Use site layout default"
-msgstr "使用站点布局默认值"
-
-msgid "Wide article"
-msgstr "宽版文章"
-
-msgid "Wide page"
-msgstr "宽版页面"
-
-msgid "Subscribe to this category via RSS"
-msgstr "通过 RSS 订阅此分类"
-
-msgid "Series contents"
-msgstr "系列目录"
-
-msgid "Return to contents"
-msgstr "返回目录"
-
-msgid "More filters"
-msgstr "更多筛选"
-
-msgid "%s · Layout"
-msgstr "%s · 布局"
-
-msgid "%s · Sidebar"
-msgstr "%s · 侧栏"
-
-msgid "Archives"
-msgstr "归档"
-
-msgid "Blog listing"
-msgstr "博客文章列表"
-
-msgid "Footer navigation"
-msgstr "页脚导航"
-
-msgid "Hide sidebar"
-msgstr "隐藏侧栏"
-
-msgid "Inherit (show sidebar)"
-msgstr "继承（显示侧栏）"
-
-
-msgid "Inherit list style"
-msgstr "继承列表样式"
-
-
-msgid "Search results"
-msgstr "搜索结果"
-
-msgid "Show sidebar"
-msgstr "显示侧栏"
-
-msgid "Three-column grid"
-msgstr "三列网格"
-
-msgid "Two-column grid"
-msgstr "两列网格"
-
-msgid "By default, listings inherit the list style and show the sidebar. Grids adapt to the available width and use one column on narrow screens."
-msgstr "未单独设置时沿用列表样式并显示侧栏；网格随可用宽度调整列数，窄屏单列。"
-
-msgid "1. Build the foundations"
-msgstr "1. 建立基础"
-
-msgid "2. Work through an example"
-msgstr "2. 实践一个示例"
-
-msgid "3. Review and continue"
-msgstr "3. 回顾与继续"
-
-msgid "A three-step reading path"
-msgstr "三个步骤的阅读路线"
-
-msgid "Continue with examples and further reading."
-msgstr "通过示例与延伸阅读继续探索。"
-
-msgid "Describe who this topic is for and what readers can learn. Replace the groups below with your own themes and add links in the editor."
-msgstr "说明本专题适合谁、读者能学到什么。将下方分组替换为自己的主题，并在编辑器添加链接。"
-
-msgid "Explain the suggested pace, exercises and how to choose the next step."
-msgstr "说明建议的阅读节奏、练习方式，以及如何选择下一步。"
-
-msgid "Foundations"
-msgstr "基础概念"
-
-msgid "Frequently asked questions"
-msgstr "常见问题"
-
-msgid "Group practical examples and further reading, then add your own links."
-msgstr "整理实践示例与延伸阅读，并添加自己的链接。"
-
-msgid "How should I use this guide?"
-msgstr "如何使用这份导览？"
-
-msgid "In the block editor, open Patterns → PageNest and choose an example below. Replace the placeholders; content is created only when you insert and save it."
-msgstr "在区块编辑器打开「区块样板 → PageNest」，选择下方示例。请替换占位内容；只有插入并保存时才会创建正文。"
-
-msgid "Inherit archive layout"
-msgstr "继承归档布局"
-
-msgid "Inherit archive sidebar"
-msgstr "继承归档侧栏"
-
-msgid "Introduce the essential concepts and link to a useful starting point."
-msgstr "介绍必要的基础概念，并链接到合适的入门内容。"
-
-msgid "List layout"
-msgstr "列表布局"
-
-msgid "Name a practical reading and suggest one task readers can try themselves."
-msgstr "填写一篇实践文章，并建议一个读者可以亲手尝试的任务。"
-
-msgid "Name the first reading and explain the concepts to understand before continuing."
-msgstr "填写第一篇阅读内容，并说明继续前需要理解的概念。"
-
-msgid "Only this category archive changes. Inherit uses the archive settings; child categories keep their own settings. Content and ordering are unchanged."
-msgstr "仅影响当前分类归档。继承时使用归档设置，子分类继续使用各自设置；内容与排序保持不变。"
-
-msgid "PageNest display"
-msgstr "PageNest 展示"
-
-msgid "Practice and exploration"
-msgstr "实践与探索"
-
-msgid "Questions before you begin"
-msgstr "开始前的常见问题"
-
-msgid "Reading steps"
-msgstr "分步阅读"
-
-msgid "Replace these steps with your own reading order. Add article links and any prerequisites using the editor."
-msgstr "将这些步骤替换为自己的阅读顺序，并在编辑器中添加文章链接与先修要求。"
-
-msgid "Replace this answer with the prerequisites and any helpful introductory reading."
-msgstr "将此答案替换为先修要求，以及有帮助的入门阅读。"
-
-msgid "Sidebar"
-msgstr "侧栏"
-
-msgid "Start exploring this topic"
-msgstr "开始探索这个专题"
-
-msgid "Start with the essential concepts."
-msgstr "从必要的基础概念开始。"
-
-msgid "Suggest how readers can check their understanding and choose the next reading."
-msgstr "建议读者如何检查理解程度，并选择下一篇阅读内容。"
-
-msgid "Topic guide"
-msgstr "专题导览"
-
-msgid "What should I know first?"
-msgstr "开始前需要了解什么？"
-
-msgid "%s · Show on"
-msgstr "%s · 显示范围"
-
-msgid "%s · Source page"
-msgstr "%s · 来源页面"
-
-msgid "After the header"
-msgstr "页眉之后"
-
-msgid "All public pages and listings"
-msgstr "全部公开页面与列表"
-
-msgid "Available"
-msgstr "可用"
-
-msgid "Before the footer"
-msgstr "页脚之前"
-
-msgid "Choose a public, password-free page and maintain its content in the block editor. Regions support static blocks and are visible to everyone on the selected page types."
-msgstr "选择公开、无密码的页面，在区块编辑器中维护内容。内容区支持静态区块，在所选页面类型中对所有访客可见。"
-
-msgid "Choose a published page without a password whose parent pages are also public."
-msgstr "请选择已发布、无密码的页面，其父级页面也必须公开且无密码。"
-
-msgid "Choose a source page or clear the selection."
-msgstr "请选择来源页面，或清空选择。"
-
-msgid "Choose a source page."
-msgstr "请选择来源页面。"
-
-msgid "Choose layouts and maintain public static regions with ordinary pages."
-msgstr "选择页眉页脚布局，并用普通页面维护公开静态内容区。"
-
-msgid "Custom HTML anchors are not supported in content regions. Remove the block anchors and HTML id attributes from the source page."
-msgstr "内容区不支持自定义 HTML 锚点。请移除来源页面的区块锚点和 HTML id 属性。"
-
-msgid "Data bindings are not supported in public content regions."
-msgstr "公开内容区不支持动态数据绑定。"
-
-msgid "Edit source page"
-msgstr "编辑来源页面"
-
-msgid "Footer layout"
-msgstr "页脚布局"
-
-msgid "Front page"
-msgstr "首页"
-
-msgid "Header layout"
-msgstr "页眉布局"
-
-msgid "Header, footer and public regions"
-msgstr "页眉、页脚与公开内容区"
-
-msgid "Manage source pages"
-msgstr "管理来源页面"
-
-msgid "Off"
-msgstr "关闭"
-
-msgid "Posts"
-msgstr "文章"
-
-msgid "Source unavailable"
-msgstr "来源不可用"
-
-msgid "Stacked footer"
-msgstr "纵向页脚"
-
-msgid "The source page has too many blocks. Use at most 200 blocks."
-msgstr "来源页面区块过多，最多支持 200 个区块。"
-
-msgid "The source page has too many nested blocks. Use at most 16 levels."
-msgstr "来源页面嵌套过深，最多支持 16 层区块。"
-
-msgid "The source page is too large. Keep its saved content within 64 KiB."
-msgstr "来源页面过大，请将已保存内容控制在 64 KiB 以内。"
-
-msgid "The source page or one of its parents is unavailable."
-msgstr "来源页面或其父级页面不可用。"
-
-msgid "Two-row header"
-msgstr "两行页眉"
-
-msgid "Use only static paragraphs, headings, lists, groups, columns, buttons, images, separators, spacers and supported Details blocks. HTML, shortcodes, reusable patterns and dynamic blocks are not supported."
-msgstr "请仅使用静态段落、标题、列表、分组、分栏、按钮、图片、分隔线、间隔及受支持的详细信息区块。不支持 HTML、短代码、同步样板和动态区块。"
-
-msgid "Body font"
-msgstr "正文字体"
-
-msgid "Choose an installed local Font Library family. Missing files fall back to system fonts. Install and manage fonts in WordPress; the theme never downloads fonts."
-msgstr "选择字体库中已安装的本地字体；文件失效时回退系统字体。请在 WordPress 安装与管理字体，主题不会下载字体。"
-
-msgid "Heading font"
-msgstr "标题字体"
-
-msgid "Manage installed fonts"
-msgstr "管理已安装字体"
-
-msgid "Next page"
-msgstr "下一页"
-
-msgid "Previous page"
-msgstr "上一页"
-
-msgid "System font stack"
-msgstr "系统字体栈"
-
-msgid "This WordPress version does not provide the native Font Library. System font stacks remain available."
-msgstr "当前 WordPress 版本不提供原生字体库，将继续使用系统字体栈。"
-
-msgid "This region layout is not supported. Use default groups, rows or stacks with alignment and wrapping, or grids with automatic columns or 1–12 columns. Custom widths, child positioning and responsive overrides are not supported."
-msgstr "此内容区不支持该布局。请使用默认分组、可对齐和换行的横排或堆叠，或采用自动列数或 1–12 列的网格。不支持自定义宽度、子项定位和响应式覆盖。"
-
-msgid "Child positioning is not supported in public content regions."
-msgstr "公开内容区不支持子项定位。"
-
-msgid "My space"
-msgstr "我的"
-
-msgid "Switch to %s"
-msgstr "切换为%s"
-
-msgid "Close"
-msgstr "关闭"
-
-msgid "Show navigation"
-msgstr "显示导航"
-
-msgid "Contents"
-msgstr "目录"
-
-msgid "Discussion"
-msgstr "讨论"
-
-msgid "Reading and more"
-msgstr "阅读与更多"
-
-msgid "Share article"
-msgstr "分享文章"
-
-msgid "Back to reading"
-msgstr "回到跳转前"
-
-msgid "Site tools"
-msgstr "网站工具"
-
-msgid "Back to search results"
-msgstr "返回搜索结果"
+msgid "Code selected. Copy manually."
+msgstr "已选中代码，请手动复制。"

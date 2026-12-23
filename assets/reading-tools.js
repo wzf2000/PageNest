@@ -3,7 +3,12 @@
     'use strict';
     const article = document.querySelector('.pagenest-reading-grid .pagenest-article');
     const overlays = window.PageNestOverlays;
-    if (!article || !overlays) return;
+    if (
+      !article ||
+      !overlays ||
+      article.matches('.pagenest-page,.pagenest-tool-page,.post-password-required')
+    )
+      return;
     const t = {
       contents: 'Contents',
       discussion: 'Discussion',
@@ -12,6 +17,13 @@
       share: 'Share article',
       close: 'Close',
       returnToReading: 'Back to reading',
+      foldReturn: 'Move return shortcut to Reading and more',
+      table: 'Table',
+      panTable: 'Scroll sideways',
+      left: 'Scroll left',
+      right: 'Scroll right',
+      expandTable: 'Expand table',
+      backToArticle: 'Back to article',
       ...window.pagenestReadingToolsL10n,
     };
     const element = (tag, cls, text) => {
@@ -28,6 +40,9 @@
       share: 'M12 16V3m-5 5 5-5 5 5M5 13v8h14v-8',
       close: 'm6 6 12 12M18 6 6 18',
       returnToReading: 'm9 5-6 6 6 6M3 11h11a7 7 0 0 1 7 7v1',
+      left: 'm15 5-7 7 7 7',
+      right: 'm9 5 7 7-7 7',
+      expandTable: 'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7',
     };
     function button(label, kind, action) {
       const node = element('button', 'pagenest-reading-tool');
@@ -111,6 +126,8 @@
       );
       more.body.append(control);
     }
+    const plainClick = (e) =>
+      !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
     const toc = document.querySelector('.pagenest-toc');
     if (toc) {
       const contents = panel(t.contents);
@@ -147,7 +164,7 @@
         document.dispatchEvent(new Event('pagenest-toc-place-request')),
       );
       place();
-      // One transient position for a native directory jump. Never rewrite the
+      // One transient position for a native article jump. Never rewrite the
       // fragment or the browser's own back/forward entries.
       const body = article.querySelector('.pagenest-article-body');
       const readingLine = () =>
@@ -155,12 +172,22 @@
           getComputedStyle(document.documentElement).getPropertyValue('--pagenest-anchor-top'),
         ) || 100;
       let origin = null;
+      let pending = null;
       const clear = () => {
         origin = null;
         back.remove();
+        fold.remove();
+      };
+      const focusText = (point) => {
+        if (!point.hasAttribute('tabindex') && point.tabIndex < 0) {
+          point.setAttribute('tabindex', '-1');
+          point.addEventListener('blur', () => point.removeAttribute('tabindex'), { once: true });
+        }
+        point.focus({ preventScroll: true });
       };
       const back = button(t.returnToReading, 'returnToReading', () => {
         if (!origin) return;
+        if (more.dialog.open) overlays.close(more.dialog);
         const { node, offset, y } = origin;
         clear();
         let point = node;
@@ -175,26 +202,36 @@
         if (point && article.contains(point) && !point.getClientRects().length)
           window.MarkBridgeTeaching?.revealTarget?.(point);
         const visible = point && article.contains(point) && point.getClientRects().length;
-        const top = visible
-          ? scrollY +
-            point.getBoundingClientRect().top -
-            readingLine() -
-            (point === node ? offset : 0)
-          : y;
-        scrollTo({ top, behavior: 'instant' });
-        const focus = visible ? point : article;
-        if (!focus.hasAttribute('tabindex') && focus.tabIndex < 0) {
-          focus.setAttribute('tabindex', '-1');
-          focus.addEventListener('blur', () => focus.removeAttribute('tabindex'), { once: true });
+        let top = y;
+        if (visible) {
+          const rect = point.getBoundingClientRect();
+          const line = readingLine();
+          let desired = line + (point === node ? offset : 0);
+          // Keep a returning reference out from under the header and phone bar
+          // when the viewport or text size has changed.
+          if (point instanceof HTMLAnchorElement) {
+            const bottom = mobile.matches ? toolbar.getBoundingClientRect().top : innerHeight;
+            if (desired < line - 16 || desired + rect.height > bottom - 4)
+              desired = Math.max(line, Math.min(desired, bottom - rect.height - 8));
+          }
+          top = scrollY + rect.top - desired;
         }
-        focus.focus({ preventScroll: true });
+        scrollTo({ top, behavior: 'instant' });
+        focusText(visible ? point : article);
       });
       back.classList.add('pagenest-reading-return');
-      const remember = (link, event) => {
+      const fold = button(t.foldReturn, 'close', () => {
+        more.body.prepend(back);
+        fold.remove();
+        moreButton.focus({ preventScroll: true });
+      });
+      fold.classList.add('pagenest-return-fold');
+      fold.title = t.foldReturn;
+      const remember = (link, event, inline = false) => {
         if (
           !body ||
           body.offsetHeight < innerHeight * 2 ||
-          toc.querySelectorAll('.pagenest-toc-row a').length < 2
+          (!inline && toc.querySelectorAll('.pagenest-toc-row a').length < 2)
         )
           return;
         let id;
@@ -204,7 +241,7 @@
           return;
         }
         const target = document.getElementById(id);
-        if (!target || !body.contains(target)) return;
+        if (!target || !body.contains(target) || target === link || toc.contains(target)) return;
         const line = readingLine();
         if (target.getClientRects().length) {
           const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || line;
@@ -217,17 +254,19 @@
         }
         // Probe the text and nearby whitespace only on activation. A paragraph
         // reference survives text resizing and content expanding above the reader.
-        const rect = body.getBoundingClientRect();
-        let node;
-        for (const dy of [2, 44, 88]) {
-          const item = document
-            .elementFromPoint(rect.left + rect.width / 2, line + dy)
-            ?.closest('h1,h2,h3,h4,h5,h6,p,li,pre,blockquote,summary,figure,table');
-          if (item && article.contains(item) && !toc.contains(item)) {
-            node = item;
-            // Prefer the next block over a clipped last line beneath the header.
-            const bounds = item.getBoundingClientRect();
-            if (bounds.top >= line - 4 || bounds.bottom >= line + 32) break;
+        let node = inline ? link : null;
+        if (!inline) {
+          const rect = body.getBoundingClientRect();
+          for (const dy of [2, 44, 88]) {
+            const item = document
+              .elementFromPoint(rect.left + rect.width / 2, line + dy)
+              ?.closest('h1,h2,h3,h4,h5,h6,p,li,pre,blockquote,summary,figure,table');
+            if (item && article.contains(item) && !toc.contains(item)) {
+              node = item;
+              // Prefer the next block over a clipped last line beneath the header.
+              const bounds = item.getBoundingClientRect();
+              if (bounds.top >= line - 4 || bounds.bottom >= line + 32) break;
+            }
           }
         }
         const spot = {
@@ -236,30 +275,59 @@
           y: scrollY,
           hash: link.hash,
         };
+        pending = spot;
         requestAnimationFrame(() => {
+          if (pending !== spot) return;
+          pending = null;
           if (event.defaultPrevented || location.hash !== spot.hash) return;
           origin = spot;
-          if (!back.isConnected) control.after(back);
+          if (!toolbar.contains(back)) control.after(back, fold);
+          if (
+            inline &&
+            event.detail === 0 &&
+            document.activeElement !== target &&
+            target.isConnected &&
+            target.getClientRects().length
+          )
+            focusText(target);
         });
       };
-      addEventListener('pagehide', clear);
-      addEventListener('hashchange', () => {
+      // Back and Forward can both run before the click's first animation frame.
+      // Discard a pending jump as soon as the browser leaves its fragment.
+      const followHistory = () => {
+        if (pending && location.hash !== pending.hash) pending = null;
         if (origin && location.hash !== origin.hash) clear();
+      };
+      addEventListener('popstate', followHistory);
+      addEventListener('hashchange', followHistory);
+      addEventListener('pagehide', () => {
+        pending = null;
+        clear();
+      });
+      body?.addEventListener('click', (event) => {
+        if (!plainClick(event)) return;
+        const link = event.target.closest('a[href]');
+        if (
+          !(link instanceof HTMLAnchorElement) ||
+          !link.hash ||
+          link.href.split('#', 1)[0] !== location.href.split('#', 1)[0] ||
+          link.hasAttribute('download') ||
+          (link.target && link.target.toLowerCase() !== '_self') ||
+          link.isContentEditable ||
+          link.closest(
+            '.pagenest-toc,[data-pagenest-generated],[data-mbb-generated],.pagenest-tool-host,[role="button"]',
+          ) ||
+          link.closest('.mbb-footnote-backrefs,.footnote-backref,[role="doc-backlink"]') ||
+          link.matches('.wp-block-footnotes a[href$="-link"]')
+        )
+          return;
+        remember(link, event, true);
       });
       toc.addEventListener(
         'click',
         (e) => {
           const link = e.target.closest('.pagenest-toc-row a[href^="#"]');
-          if (
-            !link ||
-            e.defaultPrevented ||
-            e.button !== 0 ||
-            e.metaKey ||
-            e.ctrlKey ||
-            e.shiftKey ||
-            e.altKey
-          )
-            return;
+          if (!link || !plainClick(e)) return;
           // Close first so the phone's sticky header and reading position are
           // restored, then capture before the target's teaching fold opens.
           if (contents.dialog.open) overlays.close(contents.dialog);
@@ -290,6 +358,183 @@
     attachComments();
     document.addEventListener('pagenest-pc-ready', attachComments);
     document.body.classList.add('pagenest-has-reading-tools');
+    if (
+      article.matches('.type-post.status-publish:not(.post-password-protected)') &&
+      window.ResizeObserver &&
+      window.HTMLDialogElement?.prototype.showModal
+    ) {
+      const tables = article.querySelectorAll(
+        ':scope > .pagenest-article-body .pagenest-table-scroll > table',
+      );
+      if (tables.length) tableReaders(tables);
+    }
+
+    function tableReaders(tables) {
+      const readers = new WeakMap();
+      const pending = new Set();
+      const resize = new ResizeObserver((entries) => {
+        // A new control row changes the height observed by the reading rail.
+        // Wait until the resize delivery has finished before changing layout.
+        if (!pending.size)
+          requestAnimationFrame(() => {
+            for (const update of pending) update();
+            pending.clear();
+          });
+        for (const { target } of entries) pending.add(readers.get(target));
+      });
+      for (const table of tables) {
+        const box = table.parentElement;
+        // Keep live widgets, nested grids and generated content in their original context.
+        if (
+          box.closest(
+            'table,dialog,.pagenest-tool-host,[data-mbb-teaching],[data-mbb-generated],[data-pagenest-generated],[contenteditable]',
+          ) ||
+          table.querySelector(
+            'table,form,button,input,select,textarea,iframe,embed,object,video,audio,canvas,pre,[contenteditable],[data-mbb-teaching],.pagenest-tool-host',
+          )
+        )
+          continue;
+        let inline, expanded, max, rtl;
+        function pan(direction) {
+          const step = Math.max(48, box.clientWidth * 0.75 - (expanded?.pinned || 0));
+          box.scrollLeft += direction * step;
+        }
+        function controls(full) {
+          const bar = element('div', 'pagenest-table-tools');
+          bar.dataset.pagenestGenerated = '';
+          const arrows = element('div', 'pagenest-table-pan');
+          const left = button(t.left, 'left', () => pan(-1));
+          const right = button(t.right, 'right', () => pan(1));
+          left.title = t.left;
+          right.title = t.right;
+          const action = full
+            ? button(t.backToArticle, 'close', close)
+            : button(t.expandTable, 'expandTable', open);
+          if (full) action.dataset.pagenestDialogClose = '';
+          else action.setAttribute('aria-haspopup', 'dialog');
+          arrows.append(left, element('span', '', t.panTable), right);
+          bar.append(arrows);
+          if (full) bar.append(element('strong', '', t.table));
+          bar.append(action);
+          return { bar, arrows, left, right, action };
+        }
+        function edges() {
+          const active = expanded || inline;
+          if (!active || max <= 1) return;
+          const x = box.scrollLeft + (rtl ? max : 0);
+          const edge = x <= 1 ? -1 : x >= max - 1 ? 1 : 0;
+          if (active.edge === edge) return;
+          active.edge = edge;
+          active.left.setAttribute('aria-disabled', String(edge < 0));
+          active.right.setAttribute('aria-disabled', String(edge > 0));
+        }
+        function update() {
+          // Closed details can retain their last layout without a resize notification.
+          if (!expanded && box.closest('details:not([open])')) {
+            inline?.bar.remove();
+            return;
+          }
+          max = box.scrollWidth - box.clientWidth;
+          const overflow = box.clientWidth && max > 1;
+          if (overflow) rtl = getComputedStyle(box).direction === 'rtl';
+          if (expanded) {
+            expanded.arrows.hidden = !overflow;
+            const first = table.tBodies[0]?.rows[0]?.cells[0];
+            const pin =
+              overflow &&
+              first?.matches('th[scope="row"]:not([colspan])') &&
+              first.offsetWidth <= box.clientWidth * 0.38 &&
+              !table.querySelector('th[rowspan],td[rowspan],thead th[colspan]');
+            expanded.pinned = pin ? first.offsetWidth : 0;
+            expanded.dialog.classList.toggle('pagenest-table-pin', !!pin);
+          } else if (!overflow) {
+            if (inline?.bar.contains(document.activeElement)) box.focus({ preventScroll: true });
+            inline?.bar.remove();
+            return;
+          } else {
+            inline ??= controls(false);
+            if (!inline.bar.isConnected) box.before(inline.bar);
+          }
+          edges();
+        }
+        function close() {
+          if (expanded) overlays.close(expanded.dialog);
+        }
+        function open() {
+          const { action } = inline;
+          const top = action.getBoundingClientRect().top;
+          const left = box.scrollLeft;
+          const spacer = element('div', 'pagenest-table-scroll');
+          spacer.style.height = box.getBoundingClientRect().height + 'px';
+          spacer.setAttribute('aria-hidden', 'true');
+          spacer.dataset.pagenestGenerated = '';
+          const dialog = element('dialog', 'pagenest-reading-dialog pagenest-table-dialog');
+          dialog.setAttribute('aria-label', table.caption?.textContent.trim() || t.table);
+          expanded = { ...controls(true), dialog };
+          dialog.append(expanded.bar);
+          box.after(dialog);
+          dialog.addEventListener('cancel', (e) => {
+            e.preventDefault();
+            close();
+          });
+          dialog.addEventListener('click', (e) => {
+            if (e.target === dialog || (e.target.closest('a[href]') && plainClick(e))) close();
+          });
+          addEventListener('pagehide', close);
+          addEventListener('popstate', close);
+          overlays.open(dialog, {
+            trigger: action,
+            onClose() {
+              removeEventListener('pagehide', close);
+              removeEventListener('popstate', close);
+              if (spacer.isConnected) spacer.replaceWith(box);
+              dialog.remove();
+              expanded = null;
+              box.scrollTop = 0;
+              box.scrollLeft = left;
+              const delta = action.getBoundingClientRect().top - top;
+              if (Math.abs(delta) >= 1) scrollBy({ top: delta, behavior: 'instant' });
+              update();
+            },
+          });
+          // Reuse the same table, labels and listeners. Leave the article's height intact.
+          box.before(spacer);
+          dialog.append(box);
+          box.scrollLeft = left;
+          update();
+          expanded.action.focus({ preventScroll: true });
+        }
+        box.addEventListener('scroll', edges, { passive: true });
+        box.addEventListener('keydown', (e) => {
+          if (
+            e.target !== box ||
+            e.defaultPrevented ||
+            e.isComposing ||
+            e.shiftKey ||
+            e.ctrlKey ||
+            e.altKey ||
+            e.metaKey ||
+            !['ArrowLeft', 'ArrowRight'].includes(e.key) ||
+            window.getSelection()?.isCollapsed === false
+          )
+            return;
+          const previous = box.scrollLeft;
+          box.scrollLeft += e.key === 'ArrowLeft' ? -48 : 48;
+          if (previous !== box.scrollLeft) e.preventDefault();
+        });
+        for (const node of [table, box]) {
+          readers.set(node, update);
+          resize.observe(node);
+        }
+        for (
+          let fold = box.closest('details');
+          fold;
+          fold = fold.parentElement?.closest('details')
+        ) {
+          fold.addEventListener('toggle', update);
+        }
+      }
+    }
   };
   if (document.readyState === 'loading')
     document.addEventListener('DOMContentLoaded', initialize, { once: true });

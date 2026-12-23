@@ -275,6 +275,7 @@ function pagenest_archives()
             esc_html(get_the_date('m/d', $p)) .
             '</time><a href="' .
             esc_url(pagenest_url(get_permalink($p))) .
+            ($show_index ? '" data-archive-post="' . (int) $p->ID : '') .
             '">' .
             esc_html($p->post_title) .
             '</a></li>';
@@ -282,6 +283,84 @@ function pagenest_archives()
     if ($started) {
         echo '</ul></section>';
     }
+    if ($show_index) {
+        pagenest_archive_return();
+    }
+}
+
+/** Only the long archive needs to resume a post row after leaving a month fragment. */
+function pagenest_archive_return(): void
+{
+    $script = <<<'JS'
+    (() => {
+      'use strict';
+      const list = document.currentScript?.closest('.pagenest-page .pagenest-article-body');
+      const menu = list?.querySelector('.pagenest-archive-jump');
+      if (!menu || self !== top) return;
+      let pending, frame;
+      const clear = () => {
+        pending = null;
+        cancelAnimationFrame(frame);
+      };
+      addEventListener('hashchange', clear);
+      addEventListener('wheel', clear, { passive: true });
+      addEventListener('keydown', clear, true);
+      addEventListener('pointerdown', clear, true);
+      addEventListener('click', (event) => {
+        clear();
+        if (!event.isTrusted || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+            event.ctrlKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
+        const link = event.target.closest('a[data-archive-post][href]');
+        if (!link || !list.contains(link) || link.origin !== location.origin ||
+            link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+        pending = { event, post: Number(link.dataset.archivePost),
+          y: Math.round(link.getBoundingClientRect().top), open: menu.open };
+      });
+      // Only the departing history entry owns this one-use hint. Never replace another owner's state.
+      addEventListener('pagehide', () => {
+        const hit = pending;
+        clear();
+        if (!hit || hit.event.defaultPrevented || history.state !== null) return;
+        const { post, y, open } = hit;
+        try {
+          history.replaceState({ pagenestArchive: { post, y, open } }, '');
+        } catch {}
+      });
+      addEventListener('pageshow', (event) => {
+        const state = history.state;
+        const hit = state?.pagenestArchive;
+        if (!Number.isSafeInteger(hit?.post) || !Number.isFinite(hit.y) ||
+            typeof hit.open !== 'boolean' || Object.keys(state).length !== 1) return;
+        try {
+          history.replaceState(null, '');
+        } catch { return; }
+        if (!event.persisted && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') return;
+        const link = list.querySelector('a[data-archive-post="' + hit.post + '"]');
+        if (!link) return;
+        const ready = () => {
+          const active = document.activeElement;
+          return link.isConnected && (active === document.body || active === link ||
+            active?.matches('.pagenest-archive-month h2:target, #pagenest-archive-index:target'));
+        };
+        if (!ready()) return;
+        menu.open = hit.open;
+        // Let WebKit finish its fragment scroll and reflow the expanded index before aligning.
+        frame = requestAnimationFrame(() => {
+          frame = requestAnimationFrame(restore);
+        });
+        function restore() {
+          if (!ready()) return;
+          const header = document.querySelector('.pagenest-header');
+          const top = Math.max(0, header?.getBoundingClientRect().bottom || 0) + 12;
+          const box = link.getBoundingClientRect();
+          const y = Math.max(top, Math.min(hit.y, innerHeight - box.height - 12));
+          link.focus({ preventScroll: true });
+          scrollTo({ top: scrollY + box.top - y, behavior: 'instant' });
+        }
+      });
+    })();
+    JS;
+    wp_print_inline_script_tag($script, ['id' => 'pagenest-archive-return']);
 }
 function pagenest_comment($comment, $args, $depth)
 {

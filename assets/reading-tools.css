@@ -54,6 +54,9 @@ html.pagenest-overlay-open {
 .pagenest-site .pagenest-reading-tools > button:focus-visible {
   outline-offset: -3px;
 }
+.pagenest-has-reading-tools .pagenest-article-body :where([id]):target {
+  scroll-margin-top: var(--pagenest-anchor-top, 100px);
+}
 /* Reuse the existing row; a jump must not add another overlay or change its height. */
 .pagenest-reading-tools:has(.pagenest-reading-return) {
   gap: 4px;
@@ -70,6 +73,45 @@ html.pagenest-overlay-open {
   background: var(--pagenest-soft);
   color: var(--pagenest-accent);
   font-weight: 600;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.pagenest-reading-tools:has(.pagenest-reading-return) > .pagenest-return-fold {
+  flex: 0 0 44px;
+  background: var(--pagenest-soft);
+  margin-inline-start: -4px;
+  border-inline-start: 1px solid var(--pagenest-border);
+  border-radius: 0;
+  border-start-end-radius: 6px;
+  border-end-end-radius: 6px;
+}
+.pagenest-return-fold svg {
+  width: 17px;
+  height: 17px;
+}
+.pagenest-reading-tools:has(.pagenest-reading-return) > .pagenest-reading-return {
+  min-width: 0;
+  padding: 2px 3px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.pagenest-reading-tools:not(:lang(zh)) .pagenest-reading-return svg {
+  display: none;
+}
+@media (min-width: 1024px), (max-width: 359px) {
+  .pagenest-reading-tools:lang(zh):has(.pagenest-reading-return) > .pagenest-reading-return svg {
+    width: 16px;
+  }
+  .pagenest-reading-tools:lang(zh):has(.pagenest-reading-return)
+    > button:not(.pagenest-reading-return, .pagenest-return-fold, :last-child)
+    svg {
+    display: none;
+  }
+  .pagenest-reading-tools:lang(zh):has(.pagenest-reading-return)
+    > button:not(.pagenest-reading-return) {
+    flex: 0 0 44px;
+  }
 }
 [dir='rtl'] .pagenest-reading-return svg {
   transform: scaleX(-1);
@@ -79,6 +121,7 @@ html.pagenest-overlay-open {
   > button:not(.pagenest-reading-return) {
   flex: 0 0 44px;
 }
+.pagenest-return-fold span,
 .pagenest-reading-tools:has(.pagenest-reading-return) > button:last-child span,
 .pagenest-reading-tools:has(.pagenest-reading-return):not(:lang(zh))
   > button:not(.pagenest-reading-return)
@@ -500,4 +543,139 @@ html.pagenest-overlay-open {
 }
 .pagenest-toc-finding nav a {
   scroll-margin-block-start: calc(var(--pagenest-rail-actions-height, 0px) + 112px);
+}
+
+/* Wide post tables keep their original, selectable cells in both views. */
+.pagenest-table-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 1em 0 4px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--pagenest-text);
+}
+.pagenest-article-body .pagenest-table-tools + .pagenest-table-scroll {
+  margin: 0 0 1.6em;
+  scroll-margin-top: var(--pagenest-anchor-top, 100px);
+}
+.pagenest-table-pan:not([hidden]) {
+  display: flex;
+  align-items: center;
+  direction: ltr;
+}
+.pagenest-table-pan:not([hidden]) + strong {
+  display: none;
+}
+.pagenest-table-tools strong {
+  padding-inline: 8px;
+  font-size: 16px;
+}
+.pagenest-table-pan button {
+  width: 44px;
+  padding: 0;
+}
+.pagenest-table-pan button[aria-disabled='true'] {
+  opacity: 0.38;
+  cursor: default;
+}
+.pagenest-table-pan button span {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.pagenest-table-tools > button {
+  margin-inline-start: auto;
+  background: var(--pagenest-soft);
+  padding: 6px 10px;
+}
+.pagenest-table-tools button:focus-visible,
+.pagenest-table-dialog .pagenest-table-scroll:focus-visible {
+  outline: 2px solid var(--pagenest-accent);
+  outline-offset: -3px;
+}
+.pagenest-table-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(96vw, 1440px);
+  max-height: 94vh;
+  max-height: 94dvh;
+  padding: 0 12px 12px;
+  margin: auto;
+  overflow: hidden;
+}
+.pagenest-table-dialog > .pagenest-table-tools {
+  flex: none;
+  margin: 8px 0;
+}
+.pagenest-article-body .pagenest-table-dialog > .pagenest-table-scroll {
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.pagenest-table-dialog thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.pagenest-table-pin :is(thead th, tbody th[scope='row']):first-child:not([colspan]) {
+  position: sticky;
+  inset-inline-start: 0;
+  box-shadow: 0 0 0 1px var(--pagenest-border);
+}
+@media (max-width: 767px) {
+  .pagenest-table-dialog[open] {
+    width: 100%;
+    max-height: 100dvh;
+    padding: env(safe-area-inset-top) 4px max(4px, env(safe-area-inset-bottom));
+    border-radius: 0;
+  }
+  .pagenest-table-dialog .pagenest-table-tools {
+    margin-inline: 6px;
+  }
+}
+@media print {
+  .pagenest-table-tools {
+    display: none;
+  }
+}
+@media (max-width: 389px) {
+  .pagenest-table-tools:not(:lang(zh)) .pagenest-table-pan > span {
+    display: none;
+  }
+}
+
+/* Let short code cells claim their natural width, but keep long tokens breakable. */
+@media (max-width: 480px) {
+  .pagenest-reading-grid
+    .pagenest-article.type-post:is(.status-publish, .status-draft):not(
+      .pagenest-page,
+      .pagenest-tool-page,
+      .post-password-protected,
+      .post-password-required
+    )
+    > .pagenest-article-body
+    figure.wp-block-table:not(
+      .pagenest-tool-host *,
+      [data-pagenest-generated] *,
+      [data-mbb-generated] *,
+      .wp-block-mbb-component *,
+      [data-mbb-teaching='component'] *
+    )
+    table:not(table *):has(> tbody > tr > td > code:only-child) {
+    & > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+      padding: 10px 2vw !important;
+    }
+    & > tbody > tr > td > code:only-child {
+      display: inline-block;
+      inline-size: max-content;
+      max-inline-size: min(16ch, 45vw);
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+  }
 }

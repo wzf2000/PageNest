@@ -1,8 +1,8 @@
 # PageNest 文档
 
-本文档适用于 **PageNest 1.8.13**。本版更新见[更新记录](../CHANGELOG.md)，安装包与发行状态以仓库 **Releases** 为准。
+本文档适用于 **PageNest 1.8.14**。本版更新见[更新记录](../CHANGELOG.md)，安装包与发行状态以仓库 **Releases** 为准。
 
-[中文安装指南](USAGE.md#安装与首次启用) · [Installation and changes in English](USAGE.md#installation)
+[中文安装指南](USAGE.md#安装与首次启用) · [专注阅读代码与宽表](USAGE.md#专注阅读代码与宽表) · [Installation](USAGE.md#installation) · [Reading tools in English](USAGE.md#reading-tools)
 
 ## 使用与配置
 

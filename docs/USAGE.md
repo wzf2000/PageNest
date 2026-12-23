@@ -4,7 +4,7 @@
 
 要求 WordPress 6.0+、PHP 8.0+。
 
-1. 从仓库 **Releases** 选择已发布的版本。1.8.13 对应的主题安装包为 `pagenest-1.8.13.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
+1. 从仓库 **Releases** 选择已发布的版本。1.8.14 对应的主题安装包为 `pagenest-1.8.14.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
 2. 在 WordPress 后台打开 “外观 → 主题 → 安装主题 → 上传主题”，上传 ZIP，安装并启用。
 3. 在 “外观 → 菜单” 分配 “全站主导航”。站点标题与 Logo 在 “外观 → 自定义 → 站点身份” 配置。
 4. 在 “外观 → 自定义 → PageNest 外观设计” 配置首页内容，发布后检查桌面和手机显示。
@@ -13,11 +13,23 @@
 
 手机上可以从底部工具栏打开目录，或在 “阅读与更多” 里调整阅读设置。网速较慢时，正文会先显示。若工具栏加载失败，已就绪的目录和设置会直接显示在页面里。
 
+[专注阅读代码与宽表](#专注阅读代码与宽表) · [阅读与评论](#阅读与评论) · [Installation in English](#installation)
+
 ## Installation
 
-PageNest 1.8.13 requires WordPress 6.0 or later and PHP 8.0 or later. Check **Releases** for available versions. The installable archive for this version is `pagenest-1.8.13.zip`. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
+PageNest 1.8.14 requires WordPress 6.0 or later and PHP 8.0 or later. Check **Releases** for available versions. The installable archive for this version is `pagenest-1.8.14.zip`. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
+
+[Reading tools](#reading-tools) · [中文安装指南](#安装与首次启用)
+
+## Reading tools
 
 On phones, open **Contents** or choose **Reading and more** to adjust your reading settings. On slow connections you can start reading while the controls load. If the toolbar fails to load, the available controls appear in the page.
+
+Choose **Focus on code** beside a long example in a public post. Use **Wrap lines** to fit the code to the window. **Copy code** keeps the source indentation and line breaks without the displayed line numbers. If clipboard access fails, copy the selected text manually. Standalone MarkBridge examples can offer this view. Interactive examples keep their own controls.
+
+For a wide table, use the arrows or choose **Expand table**. The header stays visible as you scroll. A narrow first column marked as row headings can also stay in view. In either reading view, **Back to article** or Escape returns to your place.
+
+On a home page with several entries, select **Compact list** to scan the same links without previews. Search results may offer **Filter by category** based on public posts on the current page. If you open a post from a monthly archive index, use your browser’s Back button to find the same row again.
 
 In an article with at least 13 nonempty table of contents entries and at least two different heading labels, open the table of contents and choose **Find headings**. Enter part of a heading. Use the up and down arrows to review matches in context. Press Enter, choose **Go** or follow a heading link to jump. **Cancel** or Escape restores your place in the table of contents and its collapsed branches. PageNest searches only this page’s heading labels and does not send or save the search text. The control requires JavaScript and is unavailable on password-protected articles.
 
@@ -25,7 +37,7 @@ Choose **Wrap lines** above an overflowing native code block in an eligible publ
 
 On the home page, **Latest articles** jumps to the list on the same page. **Browse articles** still opens the posts page. In an archive with at least six distinct months, choose a month to see links to neighboring months with posts and **Return to contents**. On a filtered results page, choose the × next to a filter to drop just that condition. Keyboard navigation and search also work better on small screens with enlarged text.
 
-After jumping to another section in a long article, choose **Back to reading** to return to the paragraph you left. Only the latest jump is kept. If you open a public post in the same tab from search results, supported browsers offer **Back to search results** to restore the filters and focus the post title. You can still use the browser’s Back button.
+After following a heading, a footnote or a link within a long article, choose **Back to reading** to return to the paragraph or link you left. The × button moves this shortcut to **Reading and more**. Only the latest jump is kept. If you open a public post in the same tab from search results, supported browsers offer **Back to search results** to restore the filters and focus the post title. You can still use the browser’s Back button.
 
 On phones, nested menus share one scrolling area. Press Escape to close one level at a time. A missing page offers search and a link home, plus a link to the posts page when it has a separate address. Sign-in options adapt to the space available on narrow screens.
 
@@ -66,6 +78,8 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 
 在 “文章归档” 模板中，文章分布在至少 6 个不同月份时，展开 “按年月直达”，按年份选择月份即可跳到该月的文章。选中月份的标题旁会显示相邻月份和 “返回目录” 链接。没有文章的月份会跳过，列表首尾只显示可去的方向。即使关闭 JavaScript 也能使用这些链接。
 
+从带年月目录的归档在当前标签页打开文章后，按浏览器后退键可以回到原来的文章标题。这个功能需要 JavaScript，只在离开时借用当前归档页的历史条目保存一次位置。如果其他功能正在使用该条目，主题会保留原有状态。
+
 启用第三方登录时，登录按钮会根据可用宽度自动换行。登录外观设置不会开启网站注册。是否允许注册仍由 WordPress 设置控制。邮箱登录与第三方账号入口分组显示，验证码与邮箱登录提交控件保持在一起。
 
 ## 统一视觉设置与搜索
@@ -75,6 +89,8 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 顶栏 “搜索” 可直接输入关键词，并筛选文章或页面；Escape 关闭并返回触发按钮，点击外部也会关闭。分类、排序、系列与首页专题快捷入口位于 “更多筛选”。当结果页在表单下方列出已生效的筛选条件时，“更多筛选” 默认收起。点击某项旁的 × 可移除这一项，保留关键词和其他可用条件，并从第一页开始查看结果。搜索和 404 页面保留完整搜索表单；关闭 JavaScript 后仍可提交原生 GET 搜索。
 
 如果按内容类型、分类或系列筛选后第一页没有结果，点击 “清除筛选，用原关键词再搜” 即可保留关键词并恢复默认搜索。只改变排序时不显示这个入口。
+
+当前结果中有多个可区分的文章分类时，“按分类筛选” 最多列出三个快捷入口。选择一个分类可保留关键词及其余有效条件，从第一页查看结果。已选分类或分类信息不足时，可继续用 “更多筛选”。
 
 仅改变排序时不会单独列出筛选项。空结果页若只剩一个条件，直接使用清除筛选的重搜入口。
 
@@ -87,6 +103,8 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 在 “PageNest 外观设计 → 模块与内容编排” 选择显示的模块，并填写 0–99 的顺序值；较小的排在前，相同值使用默认顺序。默认仍为专题、最新文章、作者，站点介绍始终保留。精选文章、最近更新、内容导览默认关闭。关闭模块保留设置与内容，只有专题模块已开启且至少有一个有效专题链接时，介绍区才显示 “探索专题”。
 
 “最新文章” 模块开启且有公开、无密码的文章时，介绍区会显示同名入口。点击即可跳到本页的最新文章，按 Tab 可继续浏览该区块。“浏览文章” 仍打开文章列表，“探索专题” 仍跳到本页专题。
+
+在支持该布局的浏览器里，首页专题或文章模块有多个条目时，可勾选 “紧凑列表” 暂时隐藏图片、摘要和专题简介，按原顺序浏览标题。取消勾选即可恢复，无需 JavaScript，也不会更改站长的布局设置。
 
 精选文章可按顺序选择四篇现有文章；内容导览可选四个现有页面，适合系列、专题和工具入口。选项包含最近更新的 100 条公开无密码内容及之前的有效选择；也可在 “内容 ID” 填写编辑页面地址中 `post=` 后的数字，选择更早的内容而无需修改文章。页面使用现有标题和手写摘要，不复制正文或自动生成工具登记。导览为空时不显示；取消公开或加密后自动移出推荐。最近更新按 WordPress 修改时间排序，修改标题等操作也会影响顺序；精选内容可与最新／更新列表重复，表示不同入口。专题设置可追加简介和状态说明，状态由站长维护，不从章节数量推断。
 
@@ -104,11 +122,19 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 
 该功能适用于主题能识别的原生代码块。已自行折行的代码、分页文章、受保护文章、页面、工具以及由 MarkBridge 管理的内容沿用原有展示。关闭 JavaScript 或缺少所需的浏览器、WordPress 解析能力时，仍可按原方式阅读代码。
 
+## 专注阅读代码与宽表
+
+公开文章里的长代码或过长的单行代码旁会出现 “专注阅读”。可以在阅读窗口里单独切换 “自动折行”。若站点允许复制，选择 “复制代码” 会保留原文缩进及换行，不带显示用的行号。浏览器不允许直接写入剪贴板时，可以手动复制选中的原文。主题也支持可识别的独立 MarkBridge 代码示例。代码对比、标签页和交互组件仍使用各自的操作。
+
+普通数据表放不下时，可左右滑动、点击箭头或聚焦表格后使用左右键。选择 “展开表格” 可以边滚动边看表头。当首列标明行标题、宽度合适且没有干扰定位的合并单元格时，横向滚动也能看到行标题。
+
+选择 “回到正文” 或按 Esc 会关闭阅读窗口，回到原代码或表格的位置。以上入口需要 JavaScript 和浏览器的原生对话框支持。
+
 ## 阅读与评论
 
 正文目录根据 h1–h6 生成层级，可展开或收起分支，也可展开全部或收起全部。手机从底部 “目录” 打开浮层时，当前章节或包含它的折叠分支会进入视野。平板布局使用正文顶部的折叠目录。没有小标题时显示 “正文” 入口。桌面长目录会在章节变化时跟随当前项，操作右栏时不会抢占滚动；锚点跳转会展开相应祖先分支，键盘跳转后可从目标标题继续阅读。
 
-正文至少有两屏高且目录中至少有两个条目时，从目录跳到另一节后，可在阅读工具栏选择 “回到跳转前”。连续跳转时只记住上一次的起点。若原段落所在的折叠区已经收起，会回到折叠区标题。返回后按钮消失，离开页面也会清除这个临时位置。浏览器的前进和后退按原方式工作。
+正文至少有两屏高时，点开脚注或正文里的同页链接后，选择 “回到跳转前” 可以回到刚才点击的链接。目录至少有两个条目时，从目录跳到另一节也可以回到原段落。点击 × 可将入口收进 “阅读与更多”。连续跳转只记住上一次的起点。若原段落所在的折叠区已经收起，会回到折叠区标题。返回或离开页面后清除这个临时位置。浏览器的前进和后退按原方式工作。
 
 文章页的 “阅读设置” 可直接点击分段选项调整，配色附有小预览；提供默认／18／20／22 字号、默认／紧凑／舒展正文宽度及默认／暖纸／暗色阅读配色；手机入口在底部 “阅读与更多” 中，点击后打开独立浮层；桌面从文章阅读操作进入。调整字号或宽度后关闭浮层，会保留原先可见段落的位置；短视口滚动浮层时仍可直接关闭。配色仅作用于文章面板，评论、插件面板和图片保持原样；不是全站暗色模式。本机偏好保存在当前浏览器的本地存储，不保存文章 URL、阅读记录或账户数据；主题自身不进行跨设备同步。恢复默认会清除偏好并使用站长设置；存储被禁用时仅本页生效，无 JavaScript 时保留默认阅读。密码文章与普通页面不提供该控件。
 

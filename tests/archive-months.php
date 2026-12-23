@@ -43,6 +43,10 @@ function number_format_i18n($value)
 {
     return number_format($value);
 }
+function wp_print_inline_script_tag($script, $attributes)
+{
+    echo '<script id="' . esc_attr($attributes['id']) . '">' . $script . '</script>';
+}
 function wp_tag_cloud($args)
 {
     echo '<a href="/topic/">Topic</a>';
@@ -95,6 +99,14 @@ archive_check(
 $long = archive_fixture($dates);
 archive_check(substr_count($long, '<summary') === 1 && str_contains($long, '按年月直达'), 'Index');
 archive_check(substr_count($long, '<strong>') === 4, 'Year groups');
+archive_check(
+    substr_count($long, 'id="pagenest-archive-return"') === 1 &&
+        substr_count($long, ' data-archive-post="') === count($dates) &&
+        !str_contains($short, 'data-archive-post') &&
+        !str_contains($short, '<script') &&
+        !str_contains($empty, '<script'),
+    'Only indexed archives have row identifiers and a single return handler',
+);
 $index_html = strstr($long, '</details>', true);
 $months = array_values(array_unique($dates));
 archive_check(
