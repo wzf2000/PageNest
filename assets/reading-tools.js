@@ -126,6 +126,17 @@
       );
       more.body.append(control);
     }
+    const readingLine = () =>
+      parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--pagenest-anchor-top'),
+      ) || 100;
+    const focusText = (point) => {
+      if (!point.hasAttribute('tabindex') && point.tabIndex < 0) {
+        point.setAttribute('tabindex', '-1');
+        point.addEventListener('blur', () => point.removeAttribute('tabindex'), { once: true });
+      }
+      point.focus({ preventScroll: true });
+    };
     const plainClick = (e) =>
       !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
     const toc = document.querySelector('.pagenest-toc');
@@ -167,23 +178,12 @@
       // One transient position for a native article jump. Never rewrite the
       // fragment or the browser's own back/forward entries.
       const body = article.querySelector('.pagenest-article-body');
-      const readingLine = () =>
-        parseFloat(
-          getComputedStyle(document.documentElement).getPropertyValue('--pagenest-anchor-top'),
-        ) || 100;
       let origin = null;
       let pending = null;
       const clear = () => {
         origin = null;
         back.remove();
         fold.remove();
-      };
-      const focusText = (point) => {
-        if (!point.hasAttribute('tabindex') && point.tabIndex < 0) {
-          point.setAttribute('tabindex', '-1');
-          point.addEventListener('blur', () => point.removeAttribute('tabindex'), { once: true });
-        }
-        point.focus({ preventScroll: true });
       };
       const back = button(t.returnToReading, 'returnToReading', () => {
         if (!origin) return;
@@ -218,6 +218,13 @@
         }
         scrollTo({ top, behavior: 'instant' });
         focusText(visible ? point : article);
+        // A pending smooth jump can deliver one last scroll after a quick return.
+        if (visible && point.matches('td a[href]') && point.closest('.pagenest-table-keyed')) {
+          requestAnimationFrame(() => {
+            if (document.activeElement === point && Math.abs(scrollY - top) >= 1)
+              scrollTo({ top, behavior: 'instant' });
+          });
+        }
       });
       back.classList.add('pagenest-reading-return');
       const fold = button(t.foldReturn, 'close', () => {
@@ -370,6 +377,255 @@
     }
 
     function tableReaders(tables) {
+      // Keep the readout outside the table. Native selection, find and printing
+      // must see only the original cells, never a duplicate header or button.
+      let active;
+      const excluded =
+        '[hidden],[inert],[aria-hidden="true"],[data-pagenest-private],[data-mbb-private],[data-pn-private],[data-private],.pagenest-exercise-hint,.private-note,.screen-reader-text,.sr-only,[contenteditable]';
+      function readable(node) {
+        return (
+          node?.getClientRects().length &&
+          !node.closest(excluded) &&
+          !node.querySelector(
+            excluded + ',script,style,math,mjx-container,.MathJax,.katex,.mbb-math',
+          ) &&
+          getComputedStyle(node).visibility === 'visible'
+        );
+      }
+      const labelOf = (node) => {
+        if (!readable(node)) return '';
+        const value = node.innerText.trim().replace(/\s+/g, ' ');
+        return value.length <= 100 ? value : '';
+      };
+
+      function explain(table, box, cell, name, dialog) {
+        const same = active?.cell === cell;
+        active?.stop();
+        if (
+          same ||
+          !window.AbortController ||
+          !readable(cell) ||
+          cell.colSpan !== 1 ||
+          cell.rowSpan !== 1 ||
+          window.getSelection()?.isCollapsed === false
+        )
+          return;
+
+        // Column geometry accounts for grouped headings and repeated names
+        // without flattening the grid or changing rowspan/colspan.
+        const rect = cell.getBoundingClientRect();
+        const x = (rect.left + rect.right) / 2;
+        const headers = [];
+        for (const row of table.tHead?.rows || []) {
+          const head = [...row.cells].find((th) => {
+            // A pinned first header can cover the centre of a partly
+            // visible neighbour. It never labels a data cell to its side.
+            if (!th.cellIndex && cell.cellIndex && getComputedStyle(th).position === 'sticky')
+              return false;
+            const b = th.getBoundingClientRect();
+            return th.tagName === 'TH' && b.left <= x && x < b.right;
+          });
+          const label = labelOf(head);
+          if (label) headers.push(label);
+        }
+        if (!headers.length) return;
+        const heading = cell.parentElement.querySelector(':scope > th[scope="row"]');
+        const row = labelOf(heading);
+        const title = [labelOf(table.caption) || name, row].filter(Boolean).join(' · ');
+        const note = element('div', 'pagenest-table-context tex2jax_ignore');
+        note.dataset.pagenestGenerated = '';
+        const meta = element('div');
+        meta.setAttribute('role', 'status');
+        const copy = element('button', 'pagenest-table-copy', t.tableCopy || 'Copy cell');
+        copy.type = 'button';
+        note.append(meta, copy);
+        box.after(note);
+        meta.append(element('span', '', title), element('strong', '', headers.join(' › ')));
+
+        const events = new AbortController();
+        const { signal } = events;
+        const highlights = window.Highlight && window.CSS?.highlights;
+        if (highlights) {
+          const value = document.createRange();
+          value.selectNodeContents(cell);
+          highlights.set('pagenest-table-value', new Highlight(value));
+        }
+        const changes = new MutationObserver(stop);
+        changes.observe(table, {
+          subtree: true,
+          childList: true,
+          characterData: true,
+          attributes: true,
+          attributeFilter: [
+            'hidden',
+            'inert',
+            'aria-hidden',
+            'class',
+            'style',
+            'data-private',
+            'data-mbb-private',
+            'data-pn-private',
+            'data-pagenest-private',
+          ],
+        });
+        let frame;
+        let away = false;
+        let keyboard = false;
+        function stop() {
+          if (highlights) highlights.delete('pagenest-table-value');
+          changes.disconnect();
+          cancelAnimationFrame(frame);
+          events.abort();
+          note.remove();
+          active = null;
+        }
+        function place() {
+          frame = 0;
+          if (!cell.isConnected || !cell.getClientRects().length) return stop();
+          const b = box.getBoundingClientRect();
+          const c = cell.getBoundingClientRect();
+          const top = dialog
+            ? Math.max(b.top, table.tHead?.getBoundingClientRect().bottom || 0)
+            : readingLine();
+          const bottom = dialog
+            ? b.bottom
+            : matchMedia('(max-width:767px)').matches ||
+                getComputedStyle(toolbar).position === 'fixed'
+              ? toolbar.getBoundingClientRect().top
+              : innerHeight;
+          const left = Math.max(b.left, c.left, 8);
+          const right = Math.min(b.right, c.right, innerWidth - 8);
+          const focus = document.activeElement;
+          const link = table.contains(focus) && focus.closest('a[href]')?.getBoundingClientRect();
+          away = left >= right || c.bottom <= top || c.top >= bottom;
+          if (away && !link) return stop();
+          if (note.style.maxWidth) note.style.removeProperty('max-width');
+          let { width, height } = note.getBoundingClientRect();
+          const above = c.top - height - 6;
+          let y = above >= top ? above : c.bottom + 6;
+          let start = Math.max(8, Math.min((left + right - width) / 2, innerWidth - width - 8));
+          if (away) {
+            // Keep the named action in document order while tabbing to a distant
+            // link. Reveal its source again only when the action gets focus.
+            y = link.top - top > bottom - link.bottom ? top : bottom - height;
+          } else if (y + height > bottom) {
+            // A tall cell and the fixed return bar can fill a landscape screen.
+            // Use a free side of this row without covering its key or the hit.
+            const pin =
+              heading &&
+              getComputedStyle(heading).position === 'sticky' &&
+              heading.getBoundingClientRect();
+            const before = left - (pin && pin.right <= left ? pin.right : Math.max(b.left, 8)) - 12;
+            const after =
+              (pin && pin.left >= right ? pin.left : Math.min(b.right, innerWidth - 8)) -
+              right -
+              12;
+            const room = Math.max(before, after);
+            if (room < 180) return stop();
+            if (width > room) {
+              note.style.maxWidth = room + 'px';
+              ({ width, height } = note.getBoundingClientRect());
+            }
+            if (height > bottom - top) return stop();
+            start = before >= after ? left - width - 6 : right + 6;
+            y = Math.max(top, Math.min(bottom - height, (c.top + c.bottom - height) / 2));
+          }
+          if (
+            link &&
+            start < link.right &&
+            start + width > link.left &&
+            y < link.bottom + 3 &&
+            y + height > link.top - 3
+          ) {
+            const below = Math.max(link.bottom, c.bottom) + 6;
+            const upper = Math.min(link.top, c.top) - height - 6;
+            if (below + height <= bottom) y = below;
+            else if (upper >= top) y = upper;
+          }
+          note.style.left = start + 'px';
+          note.style.top = y + 'px';
+        }
+        function restoreCell() {
+          if (away) cell.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+          place();
+        }
+        active = { cell, stop };
+        copy.addEventListener('click', async (event) => {
+          if (!event.detail) keyboard = true;
+          if (away) restoreCell();
+          if (!readable(cell)) return stop();
+          const text = cell.innerText;
+          try {
+            await navigator.clipboard.writeText(text);
+            if (signal.aborted) return;
+            copy.textContent = t.tableCopied || 'Copied';
+            place();
+          } catch {
+            if (signal.aborted || !readable(cell) || cell.innerText !== text) return;
+            const manual = element('textarea');
+            manual.readOnly = true;
+            manual.value = text;
+            const help = t.tableManual || 'Copy the text below manually.';
+            manual.setAttribute('aria-label', help);
+            meta.textContent = help;
+            copy.replaceWith(manual);
+            place();
+            manual.focus({ preventScroll: true });
+            manual.select();
+          }
+        });
+        // Keep the note beside its cell when the viewport changes.
+        const reposition = () => {
+          if (!frame) frame = requestAnimationFrame(place);
+        };
+        document.addEventListener('scroll', reposition, { capture: true, passive: true, signal });
+        addEventListener('resize', reposition, { signal });
+        window.visualViewport?.addEventListener('resize', reposition, { signal });
+        table.addEventListener(
+          'click',
+          (event) => {
+            if (event.target.closest('a[href]')) stop();
+          },
+          { signal },
+        );
+        for (const event of ['pointerdown', 'focusin']) {
+          document.addEventListener(
+            event,
+            (e) => {
+              if (event === 'focusin') {
+                if (away && note.contains(e.target)) return restoreCell();
+                if (table.contains(e.target) && e.target.closest('a[href]')) return reposition();
+              }
+              if (!cell.contains(e.target) && !note.contains(e.target) && e.target !== box) stop();
+            },
+            { capture: true, signal },
+          );
+        }
+        document.addEventListener(
+          'selectionchange',
+          () => {
+            if (!note.contains(document.activeElement) && !window.getSelection()?.isCollapsed)
+              stop();
+          },
+          { signal },
+        );
+        document.addEventListener(
+          'keydown',
+          (event) => {
+            if (event.key !== 'Escape') return;
+            if (note.contains(document.activeElement)) {
+              event.preventDefault();
+              if (keyboard) focusText(cell);
+              else box.focus({ preventScroll: true });
+            }
+            stop();
+          },
+          { signal },
+        );
+        for (const event of ['pagehide', 'beforeprint']) addEventListener(event, stop, { signal });
+        place();
+      }
+
       const readers = new WeakMap();
       const pending = new Set();
       const resize = new ResizeObserver((entries) => {
@@ -382,7 +638,7 @@
           });
         for (const { target } of entries) pending.add(readers.get(target));
       });
-      for (const table of tables) {
+      for (const [index, table] of tables.entries()) {
         const box = table.parentElement;
         // Keep live widgets, nested grids and generated content in their original context.
         if (
@@ -394,14 +650,63 @@
           )
         )
           continue;
-        let inline, expanded, max, rtl;
+        let inline,
+          expanded,
+          max,
+          rtl,
+          pinned = 0;
+        const name = t.table + ' ' + (index + 1);
+        const label = labelOf(table.caption) || name;
+        if (!box.hasAttribute('aria-description')) box.setAttribute('aria-description', label);
+        function revealColumn(node) {
+          const bounds = box.getBoundingClientRect();
+          const left = bounds.left + (rtl ? 0 : pinned);
+          const right = bounds.right - (rtl ? pinned : 0);
+          const rect = node.getBoundingClientRect();
+          // A tap can land on the exposed end of a cell behind a sticky
+          // heading. Move only the obscured edge, preserving the row position.
+          if (rect.width > right - left) return;
+          const gap = Math.max(0, Math.min(8, (right - left - rect.width) / 2));
+          if (rect.left < left) box.scrollLeft += rect.left - left - gap;
+          else if (rect.right > right) box.scrollLeft += rect.right - right + gap;
+        }
+        function revealCell(cell) {
+          if (
+            (!expanded && !max && table.offsetHeight <= innerHeight) ||
+            window.getSelection()?.isCollapsed === false
+          )
+            return;
+          revealColumn(cell);
+          explain(table, box, cell, name, expanded?.dialog);
+        }
+        box.addEventListener('focusin', (event) => {
+          // An author link can have native focus behind the sticky row header.
+          const link = event.target.closest('td a[href]');
+          if (link && link.closest('table') === table) revealColumn(link);
+        });
+        box.addEventListener('click', (event) => {
+          const cell = event.target.closest('td');
+          if (
+            !plainClick(event) ||
+            !cell ||
+            cell.closest('table') !== table ||
+            event.target.closest(
+              'a,button,label,input,textarea,select,summary,[role="button"],[contenteditable]',
+            ) ||
+            !readable(cell)
+          )
+            return;
+          revealCell(cell);
+        });
         function pan(direction) {
-          const step = Math.max(48, box.clientWidth * 0.75 - (expanded?.pinned || 0));
+          const step = Math.max(48, box.clientWidth * 0.75 - pinned);
           box.scrollLeft += direction * step;
         }
         function controls(full) {
           const bar = element('div', 'pagenest-table-tools');
           bar.dataset.pagenestGenerated = '';
+          bar.setAttribute('role', 'group');
+          bar.setAttribute('aria-label', label);
           const arrows = element('div', 'pagenest-table-pan');
           const left = button(t.left, 'left', () => pan(-1));
           const right = button(t.right, 'right', () => pan(1));
@@ -412,7 +717,12 @@
             : button(t.expandTable, 'expandTable', open);
           if (full) action.dataset.pagenestDialogClose = '';
           else action.setAttribute('aria-haspopup', 'dialog');
-          arrows.append(left, element('span', '', t.panTable), right);
+          arrows.append(
+            left,
+            element('span', 'pagenest-table-pan-long', t.panTable),
+            element('span', 'pagenest-table-pan-short', t.panTableShort || t.panTable),
+            right,
+          );
           bar.append(arrows);
           if (full) bar.append(element('strong', '', t.table));
           bar.append(action);
@@ -437,15 +747,19 @@
           max = box.scrollWidth - box.clientWidth;
           const overflow = box.clientWidth && max > 1;
           if (overflow) rtl = getComputedStyle(box).direction === 'rtl';
+          const first = table.tBodies[0]?.rows[0]?.cells[0];
+          const pin =
+            overflow &&
+            first?.matches('th[scope="row"]:not([colspan])') &&
+            first.offsetWidth <= box.clientWidth * 0.38 &&
+            !table.querySelector('th[rowspan],td[rowspan],thead th[colspan]');
+          const simple =
+            pin &&
+            !table.querySelector('tbody tr > :first-child:not(th[scope="row"]),tbody [colspan]');
+          pinned = (expanded ? pin : simple) ? first.offsetWidth : 0;
+          box.classList.toggle('pagenest-table-keyed', !!simple && !expanded);
           if (expanded) {
             expanded.arrows.hidden = !overflow;
-            const first = table.tBodies[0]?.rows[0]?.cells[0];
-            const pin =
-              overflow &&
-              first?.matches('th[scope="row"]:not([colspan])') &&
-              first.offsetWidth <= box.clientWidth * 0.38 &&
-              !table.querySelector('th[rowspan],td[rowspan],thead th[colspan]');
-            expanded.pinned = pin ? first.offsetWidth : 0;
             expanded.dialog.classList.toggle('pagenest-table-pin', !!pin);
           } else if (!overflow) {
             if (inline?.bar.contains(document.activeElement)) box.focus({ preventScroll: true });
@@ -461,6 +775,7 @@
           if (expanded) overlays.close(expanded.dialog);
         }
         function open() {
+          active?.stop();
           const { action } = inline;
           const top = action.getBoundingClientRect().top;
           const left = box.scrollLeft;
@@ -480,13 +795,17 @@
           dialog.addEventListener('click', (e) => {
             if (e.target === dialog || (e.target.closest('a[href]') && plainClick(e))) close();
           });
+          // Print the one original table in its article, never the modal or its spacer.
+          addEventListener('beforeprint', close);
           addEventListener('pagehide', close);
           addEventListener('popstate', close);
           overlays.open(dialog, {
             trigger: action,
             onClose() {
+              removeEventListener('beforeprint', close);
               removeEventListener('pagehide', close);
               removeEventListener('popstate', close);
+              active?.stop();
               if (spacer.isConnected) spacer.replaceWith(box);
               dialog.remove();
               expanded = null;

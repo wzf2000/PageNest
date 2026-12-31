@@ -263,7 +263,7 @@ msgstr ""
 msgid "Available"
 msgstr ""
 
-#: reader-preferences.php:217 reading-tools.php:67
+#: reader-preferences.php:219 reading-tools.php:71
 msgid "Back to article"
 msgstr ""
 
@@ -399,7 +399,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: reader-preferences.php:220
+#: reader-preferences.php:222
 msgid "Code selected. Copy manually."
 msgstr ""
 
@@ -513,12 +513,20 @@ msgstr ""
 msgid "Continuously updated"
 msgstr ""
 
-#: reader-preferences.php:219
+#: reader-preferences.php:221 reading-tools.php:66
 msgid "Copied"
 msgstr ""
 
-#: reader-preferences.php:218
+#: reading-tools.php:65
+msgid "Copy cell"
+msgstr ""
+
+#: reader-preferences.php:220
 msgid "Copy code"
+msgstr ""
+
+#: reading-tools.php:67
+msgid "Copy the text below manually."
 msgstr ""
 
 #: customizer.php:97
@@ -634,7 +642,7 @@ msgstr ""
 msgid "Expand or collapse: %s"
 msgstr ""
 
-#: reading-tools.php:66
+#: reading-tools.php:70
 msgid "Expand table"
 msgstr ""
 
@@ -686,7 +694,7 @@ msgstr ""
 msgid "Finish the site details"
 msgstr ""
 
-#: reader-preferences.php:216
+#: reader-preferences.php:218
 msgid "Focus on code"
 msgstr ""
 
@@ -1236,10 +1244,14 @@ msgid "Room for your next idea"
 msgstr ""
 
 #: reading-tools.php:64
+msgid "Scroll"
+msgstr ""
+
+#: reading-tools.php:68
 msgid "Scroll left"
 msgstr ""
 
-#: reading-tools.php:65
+#: reading-tools.php:69
 msgid "Scroll right"
 msgstr ""
 
@@ -1666,7 +1678,7 @@ msgstr ""
 msgid "Wide page"
 msgstr ""
 
-#: reader-preferences.php:215
+#: reader-preferences.php:217
 msgid "Wrap lines"
 msgstr ""
 

@@ -356,3 +356,60 @@ test('block tables on a standalone gallery page keep the existing sizing', async
   await expect(page.locator('td code')).toHaveCSS('display', 'inline');
   await expect(page.locator(tools)).toHaveCount(0);
 });
+
+test('opening print puts the original expanded table back in the article', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await render(page, text + wide + text);
+  const table = page.locator('#sample');
+  const original = await table.elementHandle();
+  const html = await original.evaluate((t) => t.outerHTML);
+  const box = page.locator('.pagenest-table-scroll:has(> #sample)');
+  await box.evaluate((n) => (n.scrollLeft = 68));
+  const expand = page.getByRole('button', { name: 'Expand table' });
+  await expand.click();
+  await expect(page.locator(panel + ' table')).toHaveCount(1);
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await expect(page.locator(panel)).toHaveCount(0);
+  await expect(expand).toBeFocused();
+  expect(await original.evaluate((t) => t.isConnected && t.outerHTML)).toBe(html);
+  await expect(table.locator('td')).toHaveCount(360);
+  expect(await box.evaluate((n) => n.scrollLeft)).toBe(68);
+  await expand.click();
+  await page.keyboard.press('Escape');
+  await expect(expand).toBeFocused();
+});
+
+test('a table cell shows its own headings and leaves the source text alone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await render(page, text + wide + text);
+  const cell = page.locator('#sample td').first();
+  await cell.evaluate((c) => c.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await cell.click();
+  const note = page.locator('.pagenest-table-context');
+  await expect(note).toContainText('Weekly totals');
+  await expect(note).toContainText('Measurement 1');
+  await expect(note.getByRole('button', { name: 'Copy cell' })).toBeVisible();
+  await expect(cell).toHaveText('1.1');
+  await page.keyboard.press('Escape');
+  await expect(note).toHaveCount(0);
+  await cell.click();
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await expect(note).toHaveCount(0);
+});
+
+test('print media hides site navigation on a public article and wraps long code', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await render(page, text + '<pre><code>' + 'measurement'.repeat(24) + '</code></pre>');
+  const header = page.locator('.pagenest-header').first();
+  const pre = page.locator('.pagenest-article-body pre').first();
+  await expect(header).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  await expect(header).toBeHidden();
+  await expect(pre).toHaveCSS('white-space', 'pre-wrap');
+  await expect(pre).toHaveCSS('overflow-wrap', 'anywhere');
+  expect(await pre.evaluate((n) => n.scrollWidth <= n.clientWidth + 1)).toBe(true);
+  await page.emulateMedia({ media: 'screen' });
+  await expect(header).toBeVisible();
+});

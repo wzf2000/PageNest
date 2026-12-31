@@ -294,3 +294,161 @@
   border-radius: calc(var(--pagenest-radius, 12px) * 6 / 12) 0 0
     calc(var(--pagenest-radius, 12px) * 6 / 12);
 }
+
+@media print {
+  /* Keep site navigation off the printed tool. Each tool owns its print content. */
+  body.pagenest-site:has(
+      > .pagenest-main > .pagenest-page-column > .pagenest-article-column > .pagenest-tool-page
+    )
+    > :is(.pagenest-skip, .pagenest-header) {
+    display: none !important;
+  }
+
+  /* The account sheet can also be opened over a password prompt. */
+  .pagenest-site
+    :is(
+      .pn-reading,
+      .pn-reading-dialog,
+      .pn-notifications-dialog,
+      .pagenest-paragraph-dialog,
+      .pagenest-paragraph-panel
+    ) {
+    display: none !important;
+  }
+
+  /* Use the paper's margins. Keep the screen layout and access gates untouched. */
+  body.pagenest-site:has(
+      > .pagenest-main
+        > :is(.pagenest-reading-grid, .pagenest-page-column)
+        > .pagenest-article-column
+        > .pagenest-article.status-publish:is(.type-post, .type-page):not(
+          .pagenest-tool-page,
+          .post-password-protected,
+          .post-password-required
+        )
+    ) {
+    background: white !important;
+    margin: 0;
+
+    :is(
+      #wpadminbar,
+      #MathJax_Message,
+      .pagenest-skip,
+      .pagenest-header,
+      .pagenest-footer,
+      .pagenest-region,
+      .pagenest-sidebar,
+      .pagenest-entry-labels,
+      .pagenest-article-footer,
+      .pagenest-adjacent,
+      .pagenest-comments,
+      .pagenest-paragraph-bubble,
+      .pagenest-reading-tools,
+      .pagenest-reader-preferences,
+      .pagenest-mobile-toc,
+      .pagenest-content-nav,
+      .pagenest-social-share,
+      .pn-reading-article,
+      dialog
+    ),
+    dialog::backdrop {
+      display: none !important;
+    }
+
+    .pagenest-reading-grid {
+      display: block;
+    }
+    :is(.pagenest-main, .pagenest-article-header, .pagenest-article-body) {
+      padding: 0;
+      max-width: none;
+    }
+    .pagenest-article {
+      --pagenest-surface: white;
+      --pagenest-heading: #18251f;
+      --pagenest-content-heading: #18251f;
+      --pagenest-content-link: #24523e;
+      --pagenest-text: #212a25;
+      --pagenest-muted: #48534d;
+      --pagenest-border: #b7c1bc;
+      --pagenest-soft: #f2f5f3;
+      --pagenest-code-background: #f6f7f6;
+      --pagenest-code-text: #212a25;
+      --pagenest-quote-background: #f6f7f6;
+      --pagenest-reading-size: 11pt;
+      --pagenest-reading-line-height: 1.55;
+      color-scheme: light;
+      border: 0;
+      overflow: visible;
+    }
+    .pagenest-article-header {
+      margin-bottom: 1em;
+      break-after: avoid;
+    }
+    .pagenest-article-body {
+      /* A white-on-white exercise hint would still be extractable in a PDF. */
+      :is(
+        .pagenest-exercise-hint,
+        [data-mbb-teaching] [hidden],
+        .wp-block-mbb-collapse:has(> .mbb-teaching-body[hidden]),
+        .code-toolbar > .toolbar,
+        .line-numbers-rows
+      ) {
+        display: none !important;
+      }
+      :is(h1, h2, h3, h4, h5, h6) {
+        break-after: avoid;
+        margin-block: 0.85em 0.4em;
+      }
+      p {
+        margin-bottom: 0.8em;
+      }
+      .mbb-footnotes {
+        margin-top: 1em;
+        padding-top: 0.5em;
+      }
+      :is(tr, .mbb-footnotes li, figure:has(> img), .wp-block-mbb-math) {
+        break-inside: avoid;
+      }
+      img {
+        max-height: 65vh;
+        object-fit: contain;
+      }
+      :is(.pagenest-table-scroll, .wp-block-table, pre, mjx-container[display='true']) {
+        overflow: visible;
+      }
+      table {
+        font-size: 9pt !important;
+        line-height: 1.4 !important;
+      }
+      :is(th, td) {
+        padding: 3pt !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+      }
+      /* Let long code continue across sheets. Wrapped lines cannot use Prism's screen gutter. */
+      .code-toolbar {
+        display: block;
+      }
+      pre:not(.wp-block-mbb-math) {
+        font-size: 9.5pt !important;
+        line-height: 1.4 !important;
+        padding: 0.65em !important;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      pre > code {
+        inline-size: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      pre :is(code, .token) {
+        color: var(--pagenest-code-text) !important;
+        background: transparent !important;
+        text-shadow: none !important;
+      }
+      .wp-block-mbb-math > .mbb-typeset {
+        font-size: 9.5pt;
+      }
+    }
+  }
+}

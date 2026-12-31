@@ -1249,3 +1249,12 @@ msgstr "已复制"
 
 msgid "Code selected. Copy manually."
 msgstr "已选中代码，请手动复制。"
+
+msgid "Scroll"
+msgstr "左右查看"
+
+msgid "Copy cell"
+msgstr "复制本格"
+
+msgid "Copy the text below manually."
+msgstr "无法自动复制，请手动复制下方文字。"

@@ -4,7 +4,7 @@
 
 要求 WordPress 6.0+、PHP 8.0+。
 
-1. 从仓库 **Releases** 选择已发布的版本。1.8.14 对应的主题安装包为 `pagenest-1.8.14.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
+1. 从仓库 **Releases** 选择已发布的版本。1.8.15 对应的主题安装包为 `pagenest-1.8.15.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
 2. 在 WordPress 后台打开 “外观 → 主题 → 安装主题 → 上传主题”，上传 ZIP，安装并启用。
 3. 在 “外观 → 菜单” 分配 “全站主导航”。站点标题与 Logo 在 “外观 → 自定义 → 站点身份” 配置。
 4. 在 “外观 → 自定义 → PageNest 外观设计” 配置首页内容，发布后检查桌面和手机显示。
@@ -17,7 +17,7 @@
 
 ## Installation
 
-PageNest 1.8.14 requires WordPress 6.0 or later and PHP 8.0 or later. Check **Releases** for available versions. The installable archive for this version is `pagenest-1.8.14.zip`. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
+PageNest 1.8.15 requires WordPress 6.0 or later and PHP 8.0 or later. Check **Releases** for available versions. The installable archive for this version is `pagenest-1.8.15.zip`. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
 
 [Reading tools](#reading-tools) · [中文安装指南](#安装与首次启用)
 
@@ -28,6 +28,10 @@ On phones, open **Contents** or choose **Reading and more** to adjust your readi
 Choose **Focus on code** beside a long example in a public post. Use **Wrap lines** to fit the code to the window. **Copy code** keeps the source indentation and line breaks without the displayed line numbers. If clipboard access fails, copy the selected text manually. Standalone MarkBridge examples can offer this view. Interactive examples keep their own controls.
 
 For a wide table, use the arrows or choose **Expand table**. The header stays visible as you scroll. A narrow first column marked as row headings can also stay in view. In either reading view, **Back to article** or Escape returns to your place.
+
+In a long or wide table on a public post, tap a data cell to check its row and column headings. **Copy cell** keeps line breaks. If clipboard access fails, copy the selected text manually. Tap the cell again or press Escape to close the panel.
+
+Printing a public post returns an expanded table to the article, hides navigation and reading controls, and lets long code wrap. Check the table and final notes in print preview. Page breaks depend on the paper, margins, fonts and browser.
 
 On a home page with several entries, select **Compact list** to scan the same links without previews. Search results may offer **Filter by category** based on public posts on the current page. If you open a post from a monthly archive index, use your browser’s Back button to find the same row again.
 
@@ -127,6 +131,10 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 公开文章里的长代码或过长的单行代码旁会出现 “专注阅读”。可以在阅读窗口里单独切换 “自动折行”。若站点允许复制，选择 “复制代码” 会保留原文缩进及换行，不带显示用的行号。浏览器不允许直接写入剪贴板时，可以手动复制选中的原文。主题也支持可识别的独立 MarkBridge 代码示例。代码对比、标签页和交互组件仍使用各自的操作。
 
 普通数据表放不下时，可左右滑动、点击箭头或聚焦表格后使用左右键。选择 “展开表格” 可以边滚动边看表头。当首列标明行标题、宽度合适且没有干扰定位的合并单元格时，横向滚动也能看到行标题。
+
+在公开文章的长表或宽表中，轻触数据格可核对表名、行标题和对应的列标题。选择 “复制本格” 保留格内换行。如果浏览器不允许直接复制，可在选区中手动复制。再次轻触同一格或按 Esc 收起。选中文字和打开链接仍按浏览器原有方式操作。
+
+打印公开文章时，已展开的表格会先回到正文。主题会隐藏导航和阅读栏，允许长代码换行。请在预览中确认表格和尾注完整。实际分页取决于纸张、边距、字体和浏览器。
 
 选择 “回到正文” 或按 Esc 会关闭阅读窗口，回到原代码或表格的位置。以上入口需要 JavaScript 和浏览器的原生对话框支持。
 

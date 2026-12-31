@@ -12,6 +12,8 @@ for (const [file, source] of Object.entries(styles)) {
     charset: 'utf8',
     legalComments: 'inline',
     minifyWhitespace: true,
+    // Flatten article print rules so WebKit applies descendants of the guarded body selector.
+    ...(file === 'content.css' ? { supported: { nesting: false } } : {}),
   });
   if (result.warnings.length) throw new Error(`Check CSS warnings in ${file}`);
   styles[file] = result.code;

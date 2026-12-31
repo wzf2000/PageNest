@@ -643,8 +643,137 @@ html.pagenest-overlay-open {
     display: none;
   }
 }
+/* Keep the compact row header in view without changing the table grid. */
+@media screen {
+  /* Finish the browser's focus scroll before a rapid return to the article.
+     Keep normal anchor navigation outside active table controls unchanged. */
+  html:has(.pagenest-table-scroll:focus-within + .pagenest-table-context) {
+    scroll-behavior: auto;
+  }
+  ::highlight(pagenest-table-value) {
+    background: var(--pagenest-accent);
+    color: var(--pagenest-on-accent, white);
+  }
+  /* Keep the link in normal flow. Only a two-line anchor can produce
+     a positive gap. Unsupported or missing anchor sizes leave no box. */
+  @supports (anchor-scope: --pn-cell-link) and (width: anchor-size(width)) {
+    .pagenest-table-keyed
+      > table
+      > tbody
+      > tr
+      > td:has(
+        > a[href^='#']:only-child:not(
+            [href='#'],
+            [class],
+            [style],
+            [role],
+            [target],
+            [download],
+            [aria-hidden]
+          )
+      ) {
+      position: relative;
+      anchor-scope: --pn-cell-link;
+      & > a:not(:has(*)) {
+        anchor-name: --pn-cell-link;
+        &::after {
+          content: '';
+          position: absolute;
+          position-anchor: --pn-cell-link;
+          top: anchor(center);
+          left: calc(anchor(left) + 2px);
+          width: max(0px, anchor-size(width, 0px) - 4px);
+          height: max(0px, min(anchor-size(height, 0px) - 1lh, 2lh - anchor-size(height, 0px)));
+          translate: 0 -50%;
+        }
+      }
+    }
+  }
+  .pagenest-table-keyed > table > :is(thead, tbody) > tr > th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    box-shadow: 0 0 0 1px var(--pagenest-border);
+  }
+}
+.pagenest-table-context {
+  position: fixed;
+  z-index: 10;
+  box-sizing: border-box;
+  max-width: min(26rem, calc(100vw - 16px));
+  padding: 7px 12px;
+  border: 1px solid var(--pagenest-border);
+  border-inline-start: 3px solid var(--pagenest-accent);
+  border-radius: 8px;
+  background: var(--pagenest-surface);
+  color: var(--pagenest-text);
+  box-shadow: 0 3px 12px #0002;
+  font: 14px/1.45 var(--pagenest-body-font, sans-serif);
+  overflow-wrap: anywhere;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  user-select: none;
+}
+.pagenest-table-context span,
+.pagenest-table-context strong {
+  display: block;
+}
+.pagenest-table-context span {
+  color: var(--pagenest-muted);
+}
+.pagenest-table-context button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 0;
+  color: var(--pagenest-on-accent, white);
+  background: var(--pagenest-accent);
+  font: inherit;
+  cursor: pointer;
+}
+.pagenest-table-context button:focus-visible {
+  outline: 2px solid var(--pagenest-text);
+  outline-offset: 2px;
+}
+/* Size the prompt and the selection against the panel, including when
+   it sits beside a tall cell. Keep two lines in the copy action's height. */
+.pagenest-table-context:has(> textarea) {
+  width: 100%;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  padding-block: 3px;
+}
+.pagenest-table-context:has(> textarea) > [role='status'] {
+  flex: 1 1 8.75rem;
+}
+.pagenest-table-context textarea {
+  box-sizing: border-box;
+  flex: 1 1 14.5rem;
+  min-width: 0;
+  min-height: 48px;
+  font-size: 16px;
+  user-select: text;
+  outline-offset: 0;
+}
+.pagenest-table-tools .pagenest-table-pan-short {
+  display: none;
+}
 @media (max-width: 389px) {
-  .pagenest-table-tools:not(:lang(zh)) .pagenest-table-pan > span {
+  .pagenest-table-tools .pagenest-table-pan-long {
+    display: none;
+  }
+  .pagenest-table-tools .pagenest-table-pan-short {
+    display: inline;
+  }
+  .pagenest-table-tools > button {
+    padding-inline: 6px;
+  }
+}
+@media print {
+  .pagenest-table-context {
     display: none;
   }
 }
@@ -677,5 +806,21 @@ html.pagenest-overlay-open {
       vertical-align: top;
       overflow-wrap: anywhere;
     }
+  }
+}
+
+/* The mobile reading bar is hidden by the public article print layout. */
+@media print and (max-width: 767px) {
+  body.single-post.pagenest-has-reading-tools:has(
+      > .pagenest-main
+        > .pagenest-reading-grid
+        > .pagenest-article-column
+        > .pagenest-article.type-post.status-publish:not(
+          .pagenest-tool-page,
+          .post-password-protected,
+          .post-password-required
+        )
+    ) {
+    padding-bottom: 0;
   }
 }

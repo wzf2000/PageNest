@@ -160,7 +160,8 @@
     .code-toolbar:has(> pre[data-pagenest-code], > .toolbar > .pagenest-code-open)
     > .toolbar,
   .pagenest-article-body :is(.pagenest-code-wrap, .pagenest-code-open, .pagenest-code-dialog) {
-    display: none;
+    /* Override the more specific button and open-dialog screen rules. */
+    display: none !important;
   }
 }
 
