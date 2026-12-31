@@ -111,6 +111,9 @@ $allow_copy = true;
 foreach (
     [
         ['native', $native, true],
+        ['indented', "<pre><code>\n  \twater_level[1] = 12;</code></pre>", true],
+        ['spaces', "<pre><code>  \t\n </code></pre>", false],
+        ['nested', "<pre><code>  \n<span>Level</span></code></pre>", false],
         ['managed', $long, true],
         ['fold', '<!-- wp:mbb/collapse -->' . $long . '<!-- /wp:mbb/collapse -->', true],
         ['tabs', '<!-- wp:mbb/code-tabs -->' . $long . '<!-- /wp:mbb/code-tabs -->', false],
@@ -172,5 +175,5 @@ unset($attrs['id']);
 if (($argv[1] ?? '') === 'labels') {
     echo json_encode($attrs, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
 } else {
-    echo "15 code asset scopes, translation tag and copy preference passed\n";
+    echo "18 code asset scopes, translation tag and copy preference passed\n";
 }

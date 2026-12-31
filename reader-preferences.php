@@ -153,12 +153,14 @@ function pagenest_has_native_code(array $blocks, bool $managed = false): bool
                 $tags->matches_breadcrumbs(['PRE', 'CODE']) &&
                 !$tags->has_class('mbb-tex') &&
                 $tags->get_attribute('data-mbb-code-lines') === null &&
-                $tags->get_attribute('contenteditable') === null &&
-                $tags->next_token() &&
-                $tags->get_token_type() === '#text' &&
-                trim($tags->get_modifiable_text()) !== ''
+                $tags->get_attribute('contenteditable') === null
             ) {
-                return true;
+                // WordPress can expose indentation as a separate leading text token.
+                while ($tags->next_token() && $tags->get_token_type() === '#text') {
+                    if (trim($tags->get_modifiable_text()) !== '') {
+                        return true;
+                    }
+                }
             }
         }
     }

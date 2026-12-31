@@ -1246,3 +1246,12 @@ msgstr "已複製"
 
 msgid "Code selected. Copy manually."
 msgstr "已選取程式碼，請手動複製。"
+
+msgid "Scroll"
+msgstr "左右查看"
+
+msgid "Copy cell"
+msgstr "複製此格"
+
+msgid "Copy the text below manually."
+msgstr "無法自動複製，請手動複製下方文字。"
