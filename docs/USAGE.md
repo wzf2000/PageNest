@@ -4,7 +4,7 @@
 
 要求 WordPress 6.0+、PHP 8.0+。
 
-1. 从仓库 **Releases** 选择已发布的版本。1.8.15 对应的主题安装包为 `pagenest-1.8.15.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
+1. 从仓库 **Releases** 选择已发布的版本。1.8.16 对应的主题安装包为 `pagenest-1.8.16.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
 2. 在 WordPress 后台打开 “外观 → 主题 → 安装主题 → 上传主题”，上传 ZIP，安装并启用。
 3. 在 “外观 → 菜单” 分配 “全站主导航”。站点标题与 Logo 在 “外观 → 自定义 → 站点身份” 配置。
 4. 在 “外观 → 自定义 → PageNest 外观设计” 配置首页内容，发布后检查桌面和手机显示。
@@ -17,7 +17,7 @@
 
 ## Installation
 
-PageNest 1.8.15 requires WordPress 6.0 or later and PHP 8.0 or later. Check **Releases** for available versions. The installable archive for this version is `pagenest-1.8.15.zip`. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
+PageNest 1.8.16 requires WordPress 6.0 or later and PHP 8.0 or later. Check **Releases** for available versions. The installable archive for this version is `pagenest-1.8.16.zip`. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
 
 [Reading tools](#reading-tools) · [中文安装指南](#安装与首次启用)
 
@@ -42,6 +42,10 @@ Choose **Wrap lines** above an overflowing native code block in an eligible publ
 On the home page, **Latest articles** jumps to the list on the same page. **Browse articles** still opens the posts page. In an archive with at least six distinct months, choose a month to see links to neighboring months with posts and **Return to contents**. On a filtered results page, choose the × next to a filter to drop just that condition. Keyboard navigation and search also work better on small screens with enlarged text.
 
 After following a heading, a footnote or a link within a long article, choose **Back to reading** to return to the paragraph or link you left. The × button moves this shortcut to **Reading and more**. Only the latest jump is kept. If you open a public post in the same tab from search results, supported browsers offer **Back to search results** to restore the filters and focus the post title. You can still use the browser’s Back button.
+
+In a staged lesson, following a heading can hide the step containing the linked code. **Back to reading** can show that step again. If you moved on before using the table of contents, the shortcut favors your more recent reading position.
+
+If you follow a MarkBridge code link and use the table of contents while the first selected line is in view, **Back to reading** shows **Keeps section URL**. The button returns you to your place. Reloading the section URL can reset the code tab and selection. To reopen the line link after that jump, use your browser’s Back button.
 
 On phones, nested menus share one scrolling area. Press Escape to close one level at a time. A missing page offers search and a link home, plus a link to the posts page when it has a separate address. Sign-in options adapt to the space available on narrow screens.
 
@@ -143,6 +147,10 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 正文目录根据 h1–h6 生成层级，可展开或收起分支，也可展开全部或收起全部。手机从底部 “目录” 打开浮层时，当前章节或包含它的折叠分支会进入视野。平板布局使用正文顶部的折叠目录。没有小标题时显示 “正文” 入口。桌面长目录会在章节变化时跟随当前项，操作右栏时不会抢占滚动；锚点跳转会展开相应祖先分支，键盘跳转后可从目标标题继续阅读。
 
 正文至少有两屏高时，点开脚注或正文里的同页链接后，选择 “回到跳转前” 可以回到刚才点击的链接。目录至少有两个条目时，从目录跳到另一节也可以回到原段落。点击 × 可将入口收进 “阅读与更多”。连续跳转只记住上一次的起点。若原段落所在的折叠区已经收起，会回到折叠区标题。返回或离开页面后清除这个临时位置。浏览器的前进和后退按原方式工作。
+
+在分步文章里，如果目录跳转让刚才的代码行隐藏了，选择 “回到跳转前” 可以再次显示原步骤。自己滚到别处后再跳转，会优先回到后来读到的位置。
+
+从 MarkBridge 代码行链接打开文章，在选区首行可见时通过目录跳转，“回到跳转前” 会提示 “地址仍指向章节”。点击后可以接着读，刷新时用的仍是章节地址，原代码页签和选区可能消失。若刚从行链接跳到章节，可用浏览器后退重新打开行链接。
 
 文章页的 “阅读设置” 可直接点击分段选项调整，配色附有小预览；提供默认／18／20／22 字号、默认／紧凑／舒展正文宽度及默认／暖纸／暗色阅读配色；手机入口在底部 “阅读与更多” 中，点击后打开独立浮层；桌面从文章阅读操作进入。调整字号或宽度后关闭浮层，会保留原先可见段落的位置；短视口滚动浮层时仍可直接关闭。配色仅作用于文章面板，评论、插件面板和图片保持原样；不是全站暗色模式。本机偏好保存在当前浏览器的本地存储，不保存文章 URL、阅读记录或账户数据；主题自身不进行跨设备同步。恢复默认会清除偏好并使用站长设置；存储被禁用时仅本页生效，无 JavaScript 时保留默认阅读。密码文章与普通页面不提供该控件。
 

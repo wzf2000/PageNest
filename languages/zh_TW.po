@@ -1255,3 +1255,6 @@ msgstr "複製此格"
 
 msgid "Copy the text below manually."
 msgstr "無法自動複製，請手動複製下方文字。"
+
+msgid "Keeps section URL"
+msgstr "網址仍指向章節"

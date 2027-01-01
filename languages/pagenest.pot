@@ -263,7 +263,7 @@ msgstr ""
 msgid "Available"
 msgstr ""
 
-#: reader-preferences.php:219 reading-tools.php:71
+#: reader-preferences.php:219 reading-tools.php:72
 msgid "Back to article"
 msgstr ""
 
@@ -513,11 +513,11 @@ msgstr ""
 msgid "Continuously updated"
 msgstr ""
 
-#: reader-preferences.php:221 reading-tools.php:66
+#: reader-preferences.php:221 reading-tools.php:67
 msgid "Copied"
 msgstr ""
 
-#: reading-tools.php:65
+#: reading-tools.php:66
 msgid "Copy cell"
 msgstr ""
 
@@ -525,7 +525,7 @@ msgstr ""
 msgid "Copy code"
 msgstr ""
 
-#: reading-tools.php:67
+#: reading-tools.php:68
 msgid "Copy the text below manually."
 msgstr ""
 
@@ -642,7 +642,7 @@ msgstr ""
 msgid "Expand or collapse: %s"
 msgstr ""
 
-#: reading-tools.php:70
+#: reading-tools.php:71
 msgid "Expand table"
 msgstr ""
 
@@ -870,6 +870,10 @@ msgstr ""
 msgid "Keep a copy"
 msgstr ""
 
+#: reading-tools.php:61
+msgid "Keeps section URL"
+msgstr ""
+
 #: browsing.php:344 browsing.php:9 front-page.php:40
 msgid "Latest articles"
 msgstr ""
@@ -974,7 +978,7 @@ msgstr ""
 msgid "More filters"
 msgstr ""
 
-#: reading-tools.php:61
+#: reading-tools.php:62
 msgid "Move return shortcut to Reading and more"
 msgstr ""
 
@@ -1243,19 +1247,19 @@ msgstr ""
 msgid "Room for your next idea"
 msgstr ""
 
-#: reading-tools.php:64
+#: reading-tools.php:65
 msgid "Scroll"
 msgstr ""
 
-#: reading-tools.php:68
+#: reading-tools.php:69
 msgid "Scroll left"
 msgstr ""
 
-#: reading-tools.php:69
+#: reading-tools.php:70
 msgid "Scroll right"
 msgstr ""
 
-#: reading-tools.php:63
+#: reading-tools.php:64
 msgid "Scroll sideways"
 msgstr ""
 
@@ -1493,7 +1497,7 @@ msgstr ""
 msgid "System font stack"
 msgstr ""
 
-#: reading-tools.php:62
+#: reading-tools.php:63
 msgid "Table"
 msgstr ""
 
