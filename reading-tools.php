@@ -58,6 +58,7 @@ add_action(
             'share' => __('Share article', 'pagenest'),
             'close' => __('Close', 'pagenest'),
             'returnToReading' => __('Back to reading', 'pagenest'),
+            'sectionAddress' => __('Keeps section URL', 'pagenest'),
             'foldReturn' => __('Move return shortcut to Reading and more', 'pagenest'),
             'table' => __('Table', 'pagenest'),
             'panTable' => __('Scroll sideways', 'pagenest'),

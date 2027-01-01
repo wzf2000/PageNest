@@ -87,8 +87,8 @@ return [
     ],
     'reading_tools_js' => [
         'reading-tools.js',
-        'e2a5ed8b14a926cc9a8f01921312ef24730c0ffa1b3012f3b83ee99e8d8f9ff7',
-        'e2a5ed8b14a926cc9a8f01921312ef24730c0ffa1b3012f3b83ee99e8d8f9ff7',
+        'e516c594298ab6768d25f4452beff8e0b7881b7541238508cdbe427f6089a8f7',
+        'e516c594298ab6768d25f4452beff8e0b7881b7541238508cdbe427f6089a8f7',
     ],
     'reading_tools_css' => [
         'reading-tools.css',

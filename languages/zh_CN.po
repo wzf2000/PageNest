@@ -1258,3 +1258,6 @@ msgstr "复制本格"
 
 msgid "Copy the text below manually."
 msgstr "无法自动复制，请手动复制下方文字。"
+
+msgid "Keeps section URL"
+msgstr "地址仍指向章节"

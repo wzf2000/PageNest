@@ -244,3 +244,80 @@ test('a body link can return while cancelled and modified clicks and reload leav
   await expect(page.locator(back)).toHaveCount(0);
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
 });
+
+test('a visible linked code range explains the section address only for that jump', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const range = '#mbb-code/example/steps/L7-L8';
+  await fixture(
+    page,
+    `<a href="${range}">Read the example</a>${sample}
+     <h2 id="example-heading">Example</h2>
+     <div id="example"><div role="tabpanel" class="mbb-code-tab" id="steps">
+       <pre><span class="mbb-code-line" data-mbb-selected data-line="7">Seven</span>\n<span class="mbb-code-line" data-mbb-selected data-line="8">Eight</span></pre>
+     </div></div>${chapters}`,
+  );
+  await page.getByRole('link', { name: 'Read the example' }).click();
+  await expect(page).toHaveURL(/#mbb-code\/example\/steps\/L7-L8$/);
+  await atLine(page.locator('#example-heading'));
+  await link(page, 'sec-6').click();
+  await landed(page, 'sec-6');
+  const shortcut = page.locator(back);
+  await expect(shortcut).toHaveAccessibleName('Back to reading');
+  await expect(shortcut).toHaveAccessibleDescription('Keeps section URL');
+  await expect(shortcut.locator('small')).toBeVisible();
+  await link(page, 'sec-2').click();
+  await landed(page, 'sec-2');
+  await expect(shortcut.locator('small')).toHaveCount(0);
+  await expect(shortcut).not.toHaveAttribute('aria-describedby');
+  await shortcut.click();
+  await expect(page).toHaveURL(/#sec-2$/);
+  await expect(page.locator('#sec-6')).toBeInViewport();
+});
+
+test('a linked pre remains reachable across sibling teaching steps when controls occupy the reading line', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 860 });
+  await fixture(
+    page,
+    `<a href="#mbb-code/guide/sheet/L10">Selected line</a>${sample}
+    <div data-mbb-teaching="steps"><section id="from" data-mbb-teaching="step">
+      <div id="controls" style="height:150px">Stage controls</div>
+      <div id="guide"><div role="tabpanel" class="mbb-code-tab" id="sheet">
+        <pre id="original"><span class="mbb-code-line" data-line="10" data-mbb-selected>Ten</span></pre>
+      </div></div>
+    </section>
+    <section id="other" data-mbb-teaching="step" hidden><h2 id="destination">Other step</h2>${sample}</section>
+    </div>${chapters}`,
+  );
+  await page.evaluate(() => {
+    const from = document.getElementById('from');
+    const other = document.getElementById('other');
+    window.MarkBridgeTeaching = {
+      revealTarget(target) {
+        from.hidden = other.contains(target);
+        other.hidden = !from.hidden;
+        document.dispatchEvent(new Event('mbb:teaching-change'));
+      },
+    };
+  });
+  await page.getByRole('link', { name: 'Selected line' }).click();
+  await expect(page).toHaveURL(/#mbb-code\/guide\/sheet\/L10$/);
+  await page.locator('#controls').evaluate((el) => {
+    const top = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue('--pagenest-anchor-top'),
+    );
+    scrollBy({ top: el.getBoundingClientRect().top - top, behavior: 'instant' });
+  });
+  const code = page.locator('#original');
+  const y = (await code.boundingBox()).y;
+  await link(page, 'destination').click();
+  await landed(page, 'destination');
+  await expect(code).toBeHidden();
+  await page.locator(back).click();
+  await expect(code).toBeFocused();
+  expect(Math.abs((await code.boundingBox()).y - y)).toBeLessThan(2);
+  await expect(page).toHaveURL(/#destination$/);
+});

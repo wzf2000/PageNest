@@ -188,7 +188,7 @@
       const back = button(t.returnToReading, 'returnToReading', () => {
         if (!origin) return;
         if (more.dialog.open) overlays.close(more.dialog);
-        const { node, offset, y } = origin;
+        const { node, offset, y, stage } = origin;
         clear();
         let point = node;
         // Respect a disclosure the reader closed since leaving this paragraph.
@@ -199,8 +199,11 @@
         ) {
           if (!fold.open) point = fold.querySelector('summary');
         }
-        if (point && article.contains(point) && !point.getClientRects().length)
-          window.MarkBridgeTeaching?.revealTarget?.(point);
+        if (point && article.contains(point) && !point.getClientRects().length) {
+          // Reveal only the stage. Reopening the code panel could undo a later manual fold.
+          if (!stage || (stage.hidden && stage.contains(point)))
+            window.MarkBridgeTeaching?.revealTarget?.(stage || point);
+        }
         const visible = point && article.contains(point) && point.getClientRects().length;
         let top = y;
         if (visible) {
@@ -227,7 +230,36 @@
         }
       });
       back.classList.add('pagenest-reading-return');
+      // The shortcut restores a reading position. A heading URL cannot reopen a code range.
+      const caption = t.sectionAddress || 'Keeps section URL';
+      const note = element('small', 'pagenest-return-address');
+      note.id = 'pagenest-return-address';
+      while (document.getElementById(note.id)) note.id += '-hint';
+      function visibleLinkedLine() {
+        const [kind, group, tab, lines, extra] = location.hash.split('/');
+        if (kind !== '#mbb-code' || !tab || !lines || extra !== undefined) return null;
+        const panel = document.getElementById(tab);
+        if (
+          !panel?.matches('.mbb-code-tab[role="tabpanel"]:not([hidden])') ||
+          panel.parentElement?.id !== group ||
+          !body.contains(panel)
+        )
+          return null;
+        const rows = panel.querySelectorAll('.mbb-code-line[data-mbb-selected]');
+        if (!rows.length) return null;
+        const first = rows[0].dataset.line;
+        const last = rows[rows.length - 1].dataset.line;
+        if (lines !== (first === last ? 'L' + first : 'L' + first + '-L' + last)) return null;
+        const r = rows[0].getBoundingClientRect();
+        const bottom = mobile.matches ? toolbar.getBoundingClientRect().top : innerHeight;
+        if (!r.height || r.top < readingLine() || r.bottom > bottom) return null;
+        const x = (Math.max(0, r.left) + Math.min(innerWidth, r.right)) / 2;
+        const hit = document.elementFromPoint(x, r.top + r.height / 2);
+        return rows[0].contains(hit) ? rows[0] : null;
+      }
       const fold = button(t.foldReturn, 'close', () => {
+        // The dialog has room for a single line. Keep its original button height.
+        if (note.isConnected) note.replaceChildren('\u2002', caption);
         more.body.prepend(back);
         fold.remove();
         moreButton.focus({ preventScroll: true });
@@ -276,11 +308,25 @@
             }
           }
         }
+        const linked = inline ? null : visibleLinkedLine();
+        let stage = null;
+        // Sticky stage and line controls can occupy all three sample points.
+        // Keep the real source block only for a jump between sibling stages.
+        if (linked && (!node || node.contains(linked))) {
+          const from = linked.closest('[data-mbb-teaching="step"]');
+          const to = target.closest('[data-mbb-teaching="step"]');
+          if (from && to && from !== to && from.parentElement === to.parentElement) {
+            if (!node) node = linked.closest('pre');
+            if (node && from.contains(node)) stage = from;
+          }
+        }
         const spot = {
+          stage,
           node,
           offset: node ? node.getBoundingClientRect().top - line : 0,
           y: scrollY,
           hash: link.hash,
+          addressNote: !!linked,
         };
         pending = spot;
         requestAnimationFrame(() => {
@@ -288,6 +334,16 @@
           pending = null;
           if (event.defaultPrevented || location.hash !== spot.hash) return;
           origin = spot;
+          if (spot.addressNote) {
+            note.replaceChildren(element('br'), caption);
+            back.querySelector('span').append(note);
+            back.setAttribute('aria-label', t.returnToReading);
+            back.setAttribute('aria-describedby', note.id);
+          } else {
+            note.remove();
+            back.removeAttribute('aria-label');
+            back.removeAttribute('aria-describedby');
+          }
           if (!toolbar.contains(back)) control.after(back, fold);
           if (
             inline &&
