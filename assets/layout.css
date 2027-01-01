@@ -2585,6 +2585,17 @@ summary {
     )
   ) !important;
 }
+@media screen and (max-width: 767px) {
+  .pagenest-article-body
+    .wp-block-mbb-steps[data-mbb-enhanced]
+    [data-mbb-teaching='step']
+    :is(h1, h2, h3, h4, h5, h6)[id] {
+    scroll-margin-top: calc(
+      max(var(--pagenest-anchor-top, 0px), var(--mbb-teaching-effective-offset, 0px) + 0.75rem) +
+        var(--mbb-teaching-controls-height, 0px)
+    ) !important;
+  }
+}
 .pagenest-article-body .wp-block-mbb-steps[data-mbb-enhanced] {
   scroll-margin-top: max(
     var(--pagenest-anchor-top, 100px),

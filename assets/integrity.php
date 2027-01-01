@@ -2,8 +2,8 @@
 return [
     'css' => [
         'layout.css',
-        'c190c88e765daf3766499599af4ca0ebdc3965fcd824bc55d489f1e4a0eb682b',
-        '7a35e6f1de09ae9d3400c6fb99e4c5c2f6d26de2053a085031ffc70c15550d26',
+        '3db9a7137d48e3c112f064387b9d507437475d46170293a2c54c9fa9d2e6f337',
+        'c1e0d0f562831e01e656a34924081a7e5ebd3ead2b448744a16393dcbe9e9afa',
     ],
     'editorial' => [
         'editorial.css',
@@ -87,8 +87,8 @@ return [
     ],
     'reading_tools_js' => [
         'reading-tools.js',
-        'e516c594298ab6768d25f4452beff8e0b7881b7541238508cdbe427f6089a8f7',
-        'e516c594298ab6768d25f4452beff8e0b7881b7541238508cdbe427f6089a8f7',
+        '6a411d627403b00c752a45fe3bf208a286fbc1f6e396fb58ac5ae97eefb7e760',
+        '6a411d627403b00c752a45fe3bf208a286fbc1f6e396fb58ac5ae97eefb7e760',
     ],
     'reading_tools_css' => [
         'reading-tools.css',

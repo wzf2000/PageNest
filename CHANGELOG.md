@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.17
+
+- 在窄屏手机上，点目录跳到分步教程中的小节时，标题会为上方的步骤栏留出空间。
+- On narrow phones, section headings inside a step leave room for the step controls when you jump from Contents.
+- 横屏或在平板上读长文时，可以直接从页头打开目录。跳到另一节后，点 “回到跳转前” 即可接着读，不用再翻到文末找按钮。
+- On tablets and short landscape screens, open **Contents** in the header. After a jump, choose **Back to reading** to return to the passage you left.
+
 ## 1.8.16
 
 - 在分步文章中，从选中的代码行跳到另一节，再用 “回到跳转前” 时，即使步骤栏和行号工具占住了阅读位置，也能回到刚才的步骤和代码。
