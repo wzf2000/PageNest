@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.18
+
+- 点目录换章节后，点 “回到跳转前” 可回到当时能辨认的步骤。页面还在滚动时也能返回，之后的滚动和改选会保留。屏外的代码行不会自动移入视野。
+- After choosing a heading, use Back to reading to return to the step you were reading when it can be identified. You can return while the page is still scrolling. Further scrolling and new choices take priority. Offscreen code lines stay offscreen.
+
 ## 1.8.17
 
 - 在窄屏手机上，点目录跳到分步教程中的小节时，标题会为上方的步骤栏留出空间。

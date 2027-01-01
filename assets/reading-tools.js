@@ -230,9 +230,16 @@
       const back = button(t.returnToReading, 'returnToReading', () => {
         if (!origin) return;
         if (more.dialog.open) overlays.close(more.dialog);
-        const { node, offset, y, stage } = origin;
+        const { node, canRevealOrigin, offset, y, stage } = origin;
+        // Sample the outgoing section before revealing a different step can hide it.
+        const section = origin.hash === location.hash && document.querySelector(':target');
+        const remaining =
+          section && section.getClientRects().length
+            ? section.getBoundingClientRect().top -
+              (parseFloat(getComputedStyle(section).scrollMarginTop) || readingLine())
+            : 0;
         clear();
-        let point = node;
+        let point = canRevealOrigin && !canRevealOrigin() ? null : node;
         // Respect a disclosure the reader closed since leaving this paragraph.
         for (
           let fold = node?.closest('details');
@@ -263,13 +270,62 @@
         }
         scrollTo({ top, behavior: 'instant' });
         focusText(visible ? point : article);
-        // A pending smooth jump can deliver one last scroll after a quick return.
-        if (visible && point.matches('td a[href]') && point.closest('.pagenest-table-keyed')) {
-          requestAnimationFrame(() => {
-            if (document.activeElement === point && Math.abs(scrollY - top) >= 1)
-              scrollTo({ top, behavior: 'instant' });
-          });
-        }
+        // A canceled native jump can deliver one last delta before the next paint.
+        // Yield to any newer intent, including input that leaves the same element focused.
+        const tableLink =
+          visible && point.matches('td a[href]') && point.closest('.pagenest-table-keyed');
+        if (
+          !point ||
+          document.activeElement !== point ||
+          document.hidden ||
+          (!tableLink && Math.abs(remaining) < 1)
+        )
+          return;
+        const landed = scrollY;
+        if (!tableLink && Math.abs(landed - top) >= 1) return;
+        const pageTop = point.getBoundingClientRect().top + landed;
+        const address = location.href;
+        const events = [
+          'wheel',
+          'keydown',
+          'touchstart',
+          'pointerdown',
+          'click',
+          'focusin',
+          'focusout',
+          'hashchange',
+          'popstate',
+          'pagehide',
+          'visibilitychange',
+          'resize',
+        ];
+        let pending = true;
+        const release = () => {
+          pending = false;
+          for (const type of events) window.removeEventListener(type, release, true);
+        };
+        for (const type of events)
+          window.addEventListener(type, release, { capture: true, passive: true });
+        requestAnimationFrame(() => {
+          if (!pending) return;
+          release();
+          if (
+            document.hidden ||
+            location.href !== address ||
+            document.activeElement !== point ||
+            !point.getClientRects().length
+          )
+            return;
+          const drift = scrollY - landed;
+          if (
+            !tableLink &&
+            (drift * remaining <= 0 ||
+              Math.abs(drift) > Math.abs(remaining) + 1 ||
+              Math.abs(point.getBoundingClientRect().top + scrollY - pageTop) >= 1)
+          )
+            return;
+          if (Math.abs(scrollY - top) >= 1) scrollTo({ top, behavior: 'instant' });
+        });
       });
       back.classList.add('pagenest-reading-return');
       // The shortcut restores a reading position. A heading URL cannot reopen a code range.
@@ -336,14 +392,18 @@
         // Probe the text and nearby whitespace only on activation. A paragraph
         // reference survives text resizing and content expanding above the reader.
         let node = inline ? link : null;
+        let stepSurface;
         if (!inline) {
           const rect = body.getBoundingClientRect();
           const x = rect.left + rect.width / 2;
           const offsets = [2, 44, 88];
           for (const dy of offsets) {
-            const item = document
-              .elementFromPoint(x, line + dy)
-              ?.closest('h1,h2,h3,h4,h5,h6,p,li,pre,blockquote,summary,figure,table');
+            const hit = document.elementFromPoint(x, line + dy);
+            const item = hit?.closest('h1,h2,h3,h4,h5,h6,p,li,pre,blockquote,summary,figure,table');
+            if (!node && !item && !stepSurface)
+              stepSurface = hit?.closest(
+                '.wp-block-mbb-code-tabs, [data-mbb-teaching="step"] > .mbb-teaching-body',
+              );
             // On a short viewport a sticky in-article control can cover all three probes.
             // Sample the text just below it, without moving the reader or changing the control.
             if (!node && !item && dy === 88 && useHeader()) {
@@ -364,6 +424,104 @@
           }
         }
         const linked = inline ? null : visibleLinkedLine();
+        let canRevealOrigin;
+        const surface = node ? node.closest('.wp-block-mbb-code-tabs') : stepSurface;
+        if (!inline && !linked && surface && useHeader() && innerWidth > innerHeight) {
+          const step = '[data-mbb-teaching="step"]';
+          const source = surface.closest(step);
+          const destination = target?.closest(step);
+          const lesson = source?.closest('.wp-block-mbb-steps[data-mbb-enhanced]');
+          const [tab, other] = surface.querySelectorAll('[role="tab"][aria-selected="true"]');
+          const tabs = tab?.closest('.wp-block-mbb-code-tabs');
+          if (
+            lesson &&
+            destination &&
+            destination !== source &&
+            destination.closest('.wp-block-mbb-steps') === lesson &&
+            tabs &&
+            !other &&
+            source.contains(tabs)
+          ) {
+            // A gap in the step is unambiguous only when the active tab is actually in view.
+            const rect = tab.getBoundingClientRect();
+            if (
+              surface === tabs ||
+              tab.contains(
+                document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2),
+              )
+            ) {
+              // Keep the reading point, not a line that reflow has put offscreen.
+              if (!node) node = tabs;
+              canRevealOrigin = () =>
+                destination.getClientRects().length > 0 &&
+                source.contains(tab) &&
+                tab.getAttribute('aria-selected') === 'true' &&
+                !tabs.closest('details:not([open])');
+            }
+          }
+        }
+        // A sticky control can cover the reading line while a paragraph remains in view.
+        // Accept only visible text from a single outgoing step in this same lesson.
+        if (!node && !inline && !linked && useHeader() && innerWidth > innerHeight) {
+          const step = '[data-mbb-teaching="step"]';
+          const stages = '.wp-block-mbb-steps[data-mbb-enhanced]';
+          const destination = target?.closest(step);
+          const lesson = destination?.closest(stages);
+          if (lesson && !destination.getClientRects().length) {
+            const visible = Array.from(lesson.querySelectorAll(step)).filter(
+              (el) => el.closest(stages) === lesson && el.getClientRects().length,
+            );
+            if (visible.length === 1) {
+              const source = visible[0];
+              const range = document.createRange();
+              for (const paragraph of source.querySelectorAll('p')) {
+                const box = paragraph.getBoundingClientRect();
+                if (
+                  !box.height ||
+                  box.bottom <= 0 ||
+                  box.top >= innerHeight ||
+                  paragraph.closest(step) !== source ||
+                  paragraph.closest(
+                    'button, summary, nav, pre, [aria-hidden="true"], [role="toolbar"], .mbb-teaching-controls, .mbb-code-line-navigation',
+                  )
+                )
+                  continue;
+                const text = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+                while (text.nextNode()) {
+                  if (!text.currentNode.textContent.trim()) continue;
+                  range.selectNodeContents(text.currentNode);
+                  if (
+                    Array.from(range.getClientRects()).some((rect) => {
+                      const x = rect.left + rect.width / 2;
+                      const y = rect.top + rect.height / 2;
+                      return (
+                        rect.width > 0 &&
+                        rect.height > 0 &&
+                        y > 0 &&
+                        y < innerHeight &&
+                        paragraph.contains(document.elementFromPoint(x, y))
+                      );
+                    })
+                  ) {
+                    node = paragraph;
+                    canRevealOrigin = () => {
+                      const hidden = paragraph.closest(
+                        '[hidden], [inert], [aria-hidden="true"], details:not([open])',
+                      );
+                      return (
+                        destination.getClientRects().length > 0 &&
+                        source.contains(paragraph) &&
+                        (!hidden || hidden === source)
+                      );
+                    };
+                    break;
+                  }
+                }
+                if (node) break;
+              }
+            }
+          }
+        }
         let stage = null;
         // Sticky stage and line controls can occupy all three sample points.
         // Keep the real source block only for a jump between sibling stages.
@@ -378,6 +536,7 @@
         const spot = {
           stage,
           node,
+          canRevealOrigin,
           offset: node ? node.getBoundingClientRect().top - line : 0,
           y: scrollY,
           hash: link.hash,
