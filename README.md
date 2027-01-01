@@ -10,9 +10,9 @@
 
 <p align="center"><a href="#开始使用">开始使用</a> · <a href="docs/SHOWCASE.md">效果与设计</a> · <a href="docs/index.md">文档</a> · <a href="docs/USAGE.md">安装指南</a> · <a href="CHANGELOG.md">更新记录</a></p>
 
-> **PageNest 1.8.16** 在分步文章中，从代码行跳到另一节后，“回到跳转前” 可以带你回到原步骤，并提醒你地址仍指向章节。[阅读指南](docs/USAGE.md#阅读与评论) · [安装指南](docs/USAGE.md#安装与首次启用) · [更新记录](CHANGELOG.md#1816)
+> **PageNest 1.8.17** 横屏或在平板上读长文时，可从页头打开目录。跳到另一节后，用 “回到跳转前” 接着读。在窄屏手机上，点目录跳到分步教程中的小节时，标题会为上方的步骤栏留出空间。[阅读指南](docs/USAGE.md#阅读与评论) · [安装指南](docs/USAGE.md#安装与首次启用) · [更新记录](CHANGELOG.md#1817)
 >
-> **PageNest 1.8.16** In a staged lesson, **Back to reading** can return you to the step with your linked code lines. The address still points to the section you visited. [Reading tools in English](docs/USAGE.md#reading-tools) · [Installation](docs/USAGE.md#installation)
+> **PageNest 1.8.17** On tablets and short landscape screens, open **Contents** in the header and use **Back to reading** to pick up where you left off. On narrow phones, section headings inside a step leave room for the step controls when you jump from Contents. [Reading tools in English](docs/USAGE.md#reading-tools) · [Installation](docs/USAGE.md#installation)
 
 Companion 提供统一系列目录关系，阅读侧栏显示明确的目录入口；已有章节顶部返回入口时保留其位置。
 
@@ -45,7 +45,7 @@ _合成内容的首页预览。更多阅读界面、明暗模式与设计说明�
 
 需要 **WordPress 6.0+、PHP 8.0+**。
 
-1. 在仓库的 **Releases** 查看可用版本。1.8.16 的主题安装包名为 `pagenest-1.8.16.zip`。
+1. 在仓库的 **Releases** 查看可用版本。1.8.17 的主题安装包名为 `pagenest-1.8.17.zip`。
 2. 在后台 **外观 → 主题 → 安装主题 → 上传主题** 安装并启用。
 3. 在 **外观 → 菜单** 分配 “全站主导航”，在 “站点身份” 设置标题与 Logo。
 4. 打开 **外观 → PageNest**，进入自定义器配置首页、专题、作者与视觉，预览后发布设置。

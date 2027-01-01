@@ -7,7 +7,7 @@ const assets = Object.fromEntries(
   [...manifest.matchAll(/'([^']+)' => '([^']+)'/g)].map((m) => [m[1], m[2]]),
 );
 
-async function openArticle(page) {
+async function openArticle(page, { headerActions = true } = {}) {
   const sections = Array.from(
     { length: 36 },
     (_, n) =>
@@ -56,7 +56,10 @@ async function openArticle(page) {
           .map((key) => '<script src="/assets/' + assets[key] + '"></script>')
           .join('') + '</body>',
       );
-    await route.fulfill({ response, body: html });
+    await route.fulfill({
+      response,
+      body: headerActions ? html : html.replace('data-pagenest-header-actions', 'data-test-header'),
+    });
   });
   await page.goto('/article-public.html');
   await page.locator('#chapter-28').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
@@ -165,7 +168,67 @@ test('desktop reading actions stay reachable at depth and keep the paragraph on 
   expect(Math.abs((await chapter.boundingBox()).y - top)).toBeLessThan(2);
   await expect(page.locator('.pagenest-toc a[aria-current]')).toBeInViewport({ ratio: 1 });
   await page.setViewportSize({ width: 900, height: 800 });
+  const headerTools = page.locator(
+    '.pagenest-header [data-pagenest-header-actions] .pagenest-reading-tools',
+  );
+  await expect(headerTools).toHaveCount(1);
+  await expect(page.locator('.pagenest-reading-tools')).toHaveCount(1);
+  await expect(headerTools.locator('button').last()).toBeFocused();
+  await expect(headerTools.getByRole('button', { name: 'Contents', exact: true })).toBeInViewport({
+    ratio: 1,
+  });
+  await page.setViewportSize({ width: 767, height: 800 });
   await expect(page.locator('.pagenest-article-footer .pagenest-reading-tools')).toHaveCount(1);
+  await expect(page.locator('.pagenest-reading-tools button').last()).toBeFocused();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(more).toBeFocused();
+  await expect(more).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.pagenest-reading-tools')).toHaveCount(1);
+});
+
+test('a tablet without a header action slot keeps the footer tools and inline outline', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 900, height: 800 });
+  await openArticle(page, { headerActions: false });
+  await expect(page.locator('.pagenest-header [data-pagenest-header-actions]')).toHaveCount(0);
+  await expect(page.locator('.pagenest-article-footer .pagenest-reading-tools')).toHaveCount(1);
+  await expect(page.locator('.pagenest-reading-tools')).toHaveCount(1);
+  await expect(page.locator('.pagenest-article-body .pagenest-toc > summary')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Contents', exact: true })).toHaveCount(0);
+});
+
+test('phone jumps reserve the step controls only for headings within a step', async ({ page }) => {
+  await page.setViewportSize({ width: 767, height: 390 });
+  await openArticle(page);
+  await page.locator('.pagenest-article-body').evaluate((body) => {
+    const lesson = document.createElement('div');
+    lesson.className = 'wp-block-mbb-steps';
+    lesson.setAttribute('data-mbb-enhanced', 'true');
+    lesson.style.setProperty('--pagenest-anchor-top', '120px');
+    lesson.style.setProperty('--mbb-teaching-effective-offset', '0px');
+    lesson.style.setProperty('--mbb-teaching-controls-height', '72px');
+    lesson.innerHTML =
+      '<h2 id="before-steps">Overview</h2><section data-mbb-teaching="step">' +
+      '<h2 id="inside-step">A measured example</h2><span id="inside-line">Line 10</span></section>';
+    body.append(lesson);
+  });
+  const margins = () =>
+    page.evaluate(() =>
+      ['before-steps', 'inside-step', 'inside-line'].map(
+        (id) => getComputedStyle(document.getElementById(id)).scrollMarginTop,
+      ),
+    );
+  await expect.poll(margins).toEqual(['120px', '192px', '120px']);
+  await page.setViewportSize({ width: 768, height: 320 });
+  await expect.poll(margins).toEqual(['120px', '120px', '120px']);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(margins).toEqual(['120px', '192px', '120px']);
+  await page
+    .locator('.wp-block-mbb-steps')
+    .last()
+    .evaluate((lesson) => lesson.removeAttribute('data-mbb-enhanced'));
+  await expect.poll(async () => (await margins()).slice(0, 2)).toEqual(['120px', '120px']);
 });
 
 test('scrolling within a chapter leaves the outline alone and collapsed branches still track position', async ({

@@ -140,14 +140,51 @@
     const plainClick = (e) =>
       !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
     const toc = document.querySelector('.pagenest-toc');
+    const mobile = matchMedia('(max-width:767px)');
+    const desktop = matchMedia('(min-width:1024px)');
+    const headerActions = document.querySelector('.pagenest-header [data-pagenest-header-actions]');
+    const desktopActions = article
+      .closest('.pagenest-reading-grid')
+      .querySelector('[data-pagenest-reading-actions]');
+    const useHeader = () =>
+      toc &&
+      headerActions &&
+      !mobile.matches &&
+      (!desktop.matches || desktopActions?.closest('.pagenest-reading-short'));
+    let syncContents;
     if (toc) {
       const contents = panel(t.contents);
-      const mobile = matchMedia('(max-width:767px)');
+      // Lend the existing outline to the dialog. Reserve its exact space so finding
+      // a heading never changes the reading position captured on activation.
+      function lendOutline() {
+        if (mobile.matches) return;
+        const expanded = toc.open;
+        const slot = element(
+          'div',
+          toc.classList.contains('pagenest-mobile-toc') ? 'pagenest-mobile-toc' : '',
+        );
+        slot.style.visibility = 'hidden';
+        slot.style.boxSizing = 'border-box';
+        slot.setAttribute('aria-hidden', 'true');
+        slot.style.height = toc.getBoundingClientRect().height + 'px';
+        slot.style.margin = getComputedStyle(toc).margin;
+        toc.before(slot);
+        contents.body.append(toc);
+        toc.classList.add('pagenest-mobile-toc');
+        return () => {
+          if (toc.parentElement === contents.body && !mobile.matches) {
+            toc.classList.toggle('pagenest-mobile-toc', !desktop.matches);
+            toc.open = expanded;
+            slot.replaceWith(toc);
+          }
+          slot.remove();
+        };
+      }
       const control = button(t.contents, 'contents', () => {
         const { dialog } = contents;
-        // The discussion panel closes inline directories, including this one.
+        const onClose = lendOutline();
         toc.open = true;
-        overlays.open(dialog, { trigger: control });
+        overlays.open(dialog, { trigger: control, onClose });
         // Follow the current row once on open, without expanding a collapsed branch,
         // moving focus off Close or scrolling the article behind the sheet.
         const current = toc
@@ -163,17 +200,22 @@
           dialog.scrollTop += row.top - top - Math.max(0, (bottom - top - row.height) / 2);
       });
       toolbar.append(control);
+      syncContents = () => {
+        control.hidden = !mobile.matches && !useHeader();
+        if (control.hidden) overlays.close(contents.dialog);
+      };
       const place = () => {
-        control.hidden = !mobile.matches;
+        syncContents();
         if (mobile.matches) {
           contents.body.append(toc);
           toc.open = true;
         } else overlays.close(contents.dialog);
       };
       document.addEventListener('pagenest-toc-placed', place);
-      mobile.addEventListener('change', () =>
-        document.dispatchEvent(new Event('pagenest-toc-place-request')),
-      );
+      mobile.addEventListener('change', () => {
+        overlays.close(contents.dialog);
+        document.dispatchEvent(new Event('pagenest-toc-place-request'));
+      });
       place();
       // One transient position for a native article jump. Never rewrite the
       // fragment or the browser's own back/forward entries.
@@ -296,10 +338,23 @@
         let node = inline ? link : null;
         if (!inline) {
           const rect = body.getBoundingClientRect();
-          for (const dy of [2, 44, 88]) {
+          const x = rect.left + rect.width / 2;
+          const offsets = [2, 44, 88];
+          for (const dy of offsets) {
             const item = document
-              .elementFromPoint(rect.left + rect.width / 2, line + dy)
+              .elementFromPoint(x, line + dy)
               ?.closest('h1,h2,h3,h4,h5,h6,p,li,pre,blockquote,summary,figure,table');
+            // On a short viewport a sticky in-article control can cover all three probes.
+            // Sample the text just below it, without moving the reader or changing the control.
+            if (!node && !item && dy === 88 && useHeader()) {
+              const bar = document
+                .elementsFromPoint(x, line + dy)
+                .find((n) => body.contains(n) && getComputedStyle(n).position === 'sticky');
+              if (bar) {
+                const y = bar.getBoundingClientRect().bottom + 6;
+                if (y > line + dy && y < innerHeight) offsets.push(y - line);
+              }
+            }
             if (item && article.contains(item) && !toc.contains(item)) {
               node = item;
               // Prefer the next block over a clipped last line beneath the header.
@@ -408,16 +463,23 @@
       toolbar.insertBefore(opener, moreButton);
     }
     toolbar.append(moreButton);
-    const desktopActions = article
-      .closest('.pagenest-reading-grid')
-      .querySelector('[data-pagenest-reading-actions]');
     const articleFooter = article.querySelector('.pagenest-article-footer');
-    const desktop = matchMedia('(min-width:1024px)');
     const placeToolbar = () => {
-      (desktop.matches && desktopActions ? desktopActions : articleFooter)?.append(toolbar);
+      const host = useHeader()
+        ? headerActions
+        : desktop.matches && desktopActions
+          ? desktopActions
+          : articleFooter;
+      const focused = document.activeElement;
+      if (host && toolbar.parentElement !== host) host.append(toolbar);
+      syncContents?.();
+      if (toolbar.contains(focused) && focused !== document.activeElement)
+        (focused.hidden ? toc?.querySelector('summary') : focused)?.focus({ preventScroll: true });
     };
     placeToolbar();
     desktop.addEventListener('change', placeToolbar);
+    mobile.addEventListener('change', placeToolbar);
+    document.addEventListener('pagenest-reading-layout', placeToolbar);
     attachComments();
     document.addEventListener('pagenest-pc-ready', attachComments);
     document.body.classList.add('pagenest-has-reading-tools');

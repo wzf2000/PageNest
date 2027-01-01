@@ -4,26 +4,26 @@
 
 要求 WordPress 6.0+、PHP 8.0+。
 
-1. 从仓库 **Releases** 选择已发布的版本。1.8.16 对应的主题安装包为 `pagenest-1.8.16.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
+1. 从仓库 **Releases** 选择已发布的版本。1.8.17 对应的主题安装包为 `pagenest-1.8.17.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
 2. 在 WordPress 后台打开 “外观 → 主题 → 安装主题 → 上传主题”，上传 ZIP，安装并启用。
 3. 在 “外观 → 菜单” 分配 “全站主导航”。站点标题与 Logo 在 “外观 → 自定义 → 站点身份” 配置。
 4. 在 “外观 → 自定义 → PageNest 外观设计” 配置首页内容，发布后检查桌面和手机显示。
 
 主题是独立经典主题，无需安装父主题。未配置专题或作者时不会自动导入示例文章；预览图是合成演示内容。站点图片由使用者上传，并确认使用权。
 
-手机上可以从底部工具栏打开目录，或在 “阅读与更多” 里调整阅读设置。网速较慢时，正文会先显示。若工具栏加载失败，已就绪的目录和设置会直接显示在页面里。
+竖屏手机通常可以从底部工具栏打开目录，或在 “阅读与更多” 里调整阅读设置。网速较慢时，正文会先显示。若工具栏加载失败，已就绪的目录和设置会直接显示在页面里。
 
 [专注阅读代码与宽表](#专注阅读代码与宽表) · [阅读与评论](#阅读与评论) · [Installation in English](#installation)
 
 ## Installation
 
-PageNest 1.8.16 requires WordPress 6.0 or later and PHP 8.0 or later. Check **Releases** for available versions. The installable archive for this version is `pagenest-1.8.16.zip`. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
+PageNest 1.8.17 requires WordPress 6.0 or later and PHP 8.0 or later. Check **Releases** for available versions. The installable archive for this version is `pagenest-1.8.17.zip`. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
 
 [Reading tools](#reading-tools) · [中文安装指南](#安装与首次启用)
 
 ## Reading tools
 
-On phones, open **Contents** or choose **Reading and more** to adjust your reading settings. On slow connections you can start reading while the controls load. If the toolbar fails to load, the available controls appear in the page.
+On narrow screens, open **Contents** or choose **Reading and more** to adjust your reading settings. On slow connections you can start reading while the controls load. If the toolbar fails to load, the available controls appear in the page.
 
 Choose **Focus on code** beside a long example in a public post. Use **Wrap lines** to fit the code to the window. **Copy code** keeps the source indentation and line breaks without the displayed line numbers. If clipboard access fails, copy the selected text manually. Standalone MarkBridge examples can offer this view. Interactive examples keep their own controls.
 
@@ -40,6 +40,10 @@ In an article with at least 13 nonempty table of contents entries and at least t
 Choose **Wrap lines** above an overflowing native code block in an eligible public post. The setting applies to that block for this visit. Turning it off restores the previous horizontal position. Wrapping preserves the original text and line breaks. Without JavaScript or the required browser and WordPress features, the original block remains available.
 
 On the home page, **Latest articles** jumps to the list on the same page. **Browse articles** still opens the posts page. In an archive with at least six distinct months, choose a month to see links to neighboring months with posts and **Return to contents**. On a filtered results page, choose the × next to a filter to drop just that condition. Keyboard navigation and search also work better on small screens with enlarged text.
+
+On a tablet or a short landscape screen, look for **Contents** in the header when the sidebar cannot stay in view. The outline in the article still works. If you scroll to another passage before opening the outline, **Back to reading** takes you to that more recent spot. Short posts may not need a return button.
+
+On narrow phones, section headings inside a step leave room for the step controls when you jump from Contents.
 
 After following a heading, a footnote or a link within a long article, choose **Back to reading** to return to the paragraph or link you left. The × button moves this shortcut to **Reading and more**. Only the latest jump is kept. If you open a public post in the same tab from search results, supported browsers offer **Back to search results** to restore the filters and focus the post title. You can still use the browser’s Back button.
 
@@ -145,6 +149,10 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 ## 阅读与评论
 
 正文目录根据 h1–h6 生成层级，可展开或收起分支，也可展开全部或收起全部。手机从底部 “目录” 打开浮层时，当前章节或包含它的折叠分支会进入视野。平板布局使用正文顶部的折叠目录。没有小标题时显示 “正文” 入口。桌面长目录会在章节变化时跟随当前项，操作右栏时不会抢占滚动；锚点跳转会展开相应祖先分支，键盘跳转后可从目标标题继续阅读。
+
+在平板或较矮的横屏窗口中，侧栏无法跟随正文时，可从页头打开 “目录”。正文里的折叠目录仍可使用。先滑到新的段落再打开目录，返回时会回到后来读到的位置。短文不一定出现返回按钮。
+
+在窄屏手机上，点目录跳到分步教程中的小节时，标题会为上方的步骤栏留出空间。
 
 正文至少有两屏高时，点开脚注或正文里的同页链接后，选择 “回到跳转前” 可以回到刚才点击的链接。目录至少有两个条目时，从目录跳到另一节也可以回到原段落。点击 × 可将入口收进 “阅读与更多”。连续跳转只记住上一次的起点。若原段落所在的折叠区已经收起，会回到折叠区标题。返回或离开页面后清除这个临时位置。浏览器的前进和后退按原方式工作。
 

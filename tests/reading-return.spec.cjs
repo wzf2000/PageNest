@@ -321,3 +321,57 @@ test('a linked pre remains reachable across sibling teaching steps when controls
   expect(Math.abs((await code.boundingBox()).y - y)).toBeLessThan(2);
   await expect(page).toHaveURL(/#destination$/);
 });
+
+test('the landscape outline keeps the reader in place and returns only the latest jump', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await fixture(page, chapters);
+  const tools = page.locator('.pagenest-header .pagenest-reading-tools');
+  const opener = tools.getByRole('button', { name: 'Contents', exact: true });
+  const summary = page.locator('.pagenest-article-body .pagenest-toc > summary');
+  const y = () => page.evaluate(() => scrollY);
+  await expect(summary).toHaveCount(1);
+  await atLine(page.locator('#sec-8'));
+  const start = await y();
+  await expect(opener).toBeInViewport({ ratio: 1 });
+  await opener.click();
+  await expect(page.locator('dialog[open] .pagenest-toc')).toHaveCount(1);
+  expect(Math.abs((await y()) - start)).toBeLessThan(2);
+  await link(page, 'sec-3').click();
+  await landed(page, 'sec-3');
+  const first = await y();
+  await expect(tools.locator(back)).toBeInViewport({ ratio: 1 });
+  await opener.press('Enter');
+  await page.keyboard.press('Escape');
+  await expect(opener).toBeFocused();
+  await expect(summary).toHaveCount(1);
+  expect(Math.abs((await y()) - first)).toBeLessThan(2);
+  await opener.press('Enter');
+  await link(page, 'sec-9').click();
+  await landed(page, 'sec-9');
+  await expect(tools.locator(back)).toBeInViewport({ ratio: 1 });
+  const count = await page.evaluate(() => history.length);
+  await tools.locator(back).click();
+  await expect(page.locator('#sec-3')).toBeFocused();
+  await expect(page).toHaveURL(/#sec-9$/);
+  expect(await page.evaluate(() => history.length)).toBe(count);
+  expect(Math.abs((await y()) - first)).toBeLessThan(2);
+  await expect(page.locator(back)).toHaveCount(0);
+});
+
+test('a short landscape article keeps its disclosure without an extra return shortcut', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await fixture(page, '<h2 id="intro">Intro</h2><p>Check the line.</p><h2 id="end">End</h2>');
+  const toc = page.locator(outline);
+  await expect(toc).not.toHaveAttribute('open');
+  await toc.locator('summary').click();
+  await expect(toc).toHaveAttribute('open');
+  await link(page, 'end').click();
+  await expect(page).toHaveURL(/#end$/);
+  await page.evaluate(() => new Promise(requestAnimationFrame));
+  await expect(page.locator(back)).toHaveCount(0);
+  await expect(toc).toHaveCount(1);
+});
