@@ -17,7 +17,7 @@ return [
     'overlays_js' => 'overlays-d6ec1080b976.js',
     'header_reading_js' => 'header-reading-d94e04be3db4.js',
     'header_reading_css' => 'header-reading-284877e3197a.css',
-    'reading_tools_js' => 'reading-tools-6a411d627403.js',
+    'reading_tools_js' => 'reading-tools-41e0de89acf5.js',
     'reading_tools_css' => 'reading-tools-fdb9a2e2cbc7.css',
     'reading' => 'reading-19821560248a.js',
     'login' => 'login-1f6859d43dc0.css',

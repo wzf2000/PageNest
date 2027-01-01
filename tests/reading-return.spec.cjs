@@ -375,3 +375,130 @@ test('a short landscape article keeps its disclosure without an extra return sho
   await expect(page.locator(back)).toHaveCount(0);
   await expect(toc).toHaveCount(1);
 });
+
+async function openSteppedArticle(page) {
+  await page.setViewportSize({ width: 900, height: 520 });
+  await fixture(
+    page,
+    [
+      '<div class="wp-block-mbb-steps" data-mbb-enhanced="true">',
+      '<section data-mbb-teaching="step" id="lesson-start"><h2 id="lesson-intro">Overview</h2><div style="height:300vh"></div></section>',
+      '<section data-mbb-teaching="step" id="lesson-choice"><h2 id="lesson-next">Practice</h2><div style="height:300vh"></div></section>',
+      '<section data-mbb-teaching="step" id="lesson-origin">',
+      '<h2 id="lesson-example">Examples</h2><div class="mbb-teaching-body">',
+      '<div style="height:160vh"></div><div id="lesson-gap" style="height:38vh"></div>',
+      '<p id="lesson-reading">Check both samples before continuing.</p>',
+      '<div class="wp-block-mbb-code-tabs"><button role="tab" aria-selected="true">First sample</button></div>',
+      '<div class="wp-block-mbb-code-tabs"><button role="tab" aria-selected="true">More samples</button></div>',
+      '<div style="height:250vh"></div></div></section></div>',
+    ].join(''),
+  );
+  await page.evaluate(() => {
+    window.MarkBridgeTeaching = {
+      revealTarget(node) {
+        const step = node.closest('[data-mbb-teaching="step"]');
+        if (!step) return;
+        for (const sibling of step.parentElement.children) sibling.hidden = sibling !== step;
+      },
+    };
+    window.MarkBridgeTeaching.revealTarget(document.getElementById('lesson-example'));
+  });
+  await atLine(page.locator('#lesson-gap'));
+  const paragraph = page.locator('#lesson-reading');
+  await expect(paragraph).toBeInViewport({ ratio: 1 });
+  const top = (await paragraph.boundingBox()).y;
+  await page.getByRole('button', { name: 'Contents', exact: true }).click();
+  await link(page, 'lesson-intro').click();
+  await expect(page).toHaveURL(/#lesson-intro$/);
+  await page.evaluate(() =>
+    window.MarkBridgeTeaching.revealTarget(document.getElementById('lesson-intro')),
+  );
+  await expect(paragraph).toBeHidden();
+  await landed(page, 'lesson-intro');
+  await expect(page.locator(back)).toBeVisible();
+  return top;
+}
+
+test('return finds the visible paragraph between lesson controls without claiming a linked line', async ({
+  page,
+}) => {
+  const top = await openSteppedArticle(page);
+  const count = await page.evaluate(() => history.length);
+  await expect(page.locator('.pagenest-return-address')).not.toBeVisible();
+  await page.locator(back).click();
+  const paragraph = page.locator('#lesson-reading');
+  await expect(paragraph).toBeFocused();
+  await expect.poll(async () => Math.abs((await paragraph.boundingBox()).y - top)).toBeLessThan(2);
+  await expect(page).toHaveURL(/#lesson-intro$/);
+  expect(await page.evaluate(() => history.length)).toBe(count);
+});
+
+test('a later step choice wins over the temporary paragraph return point', async ({ page }) => {
+  await openSteppedArticle(page);
+  await page.evaluate(() =>
+    window.MarkBridgeTeaching.revealTarget(document.getElementById('lesson-next')),
+  );
+  const count = await page.evaluate(() => history.length);
+  await page.locator(back).click();
+  await expect(page.locator(back)).toHaveCount(0);
+  await expect(page.locator('#lesson-choice')).toBeVisible();
+  await expect(page.locator('#lesson-origin')).toBeHidden();
+  expect(await page.evaluate(() => history.length)).toBe(count);
+});
+
+test('return during a chapter jump keeps the original paragraph in place', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 520 });
+  await fixture(
+    page,
+    [
+      '<h2 id="jump-start">Preparation</h2>',
+      '<p style="min-height:360vh">Read the instructions before moving on.</p>',
+      '<h2 id="jump-middle">Practice</h2>',
+      '<p id="jump-paragraph" style="min-height:16rem">Compare your notes with the previous example.</p>',
+      '<h2 id="jump-end">Review</h2>',
+      '<p style="min-height:150vh">Keep your notes for the next session.</p>',
+    ].join(''),
+  );
+  await page.addStyleTag({ content: 'html { scroll-behavior: smooth; }' });
+  const paragraph = page.locator('#jump-paragraph');
+  await atLine(paragraph);
+  await expect(paragraph).toBeInViewport({ ratio: 1 });
+  const top = (await paragraph.boundingBox()).y;
+  const startY = await page.evaluate(() => scrollY);
+  await page.getByRole('button', { name: 'Contents', exact: true }).click();
+  await link(page, 'jump-start').click();
+  await page.waitForFunction((y) => scrollY < y - 1, startY);
+  const button = page.locator(back);
+  await button.evaluate((node) => {
+    node.addEventListener(
+      'click',
+      () => {
+        const heading = document.getElementById('jump-start');
+        window.returnSample = {
+          y: scrollY,
+          heading: heading.getBoundingClientRect().bottom,
+          fragment: location.hash,
+          count: history.length,
+        };
+      },
+      { once: true, capture: true },
+    );
+  });
+  await button.click();
+  const click = await page.evaluate(() => window.returnSample);
+  expect(click.y).toBeLessThan(startY - 1);
+  expect(click.heading).toBeLessThan(0);
+  expect(click.fragment).toBe('#jump-start');
+  await expect(paragraph).toBeFocused();
+  const offsets = await paragraph.evaluate(async (node, origin) => {
+    const values = [];
+    for (let frame = 0; frame < 4; frame++) {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      values.push(Math.abs(node.getBoundingClientRect().top - origin));
+    }
+    return values;
+  }, top);
+  expect(Math.max(...offsets)).toBeLessThan(2);
+  await expect(page).toHaveURL(/#jump-start$/);
+  expect(await page.evaluate(() => history.length)).toBe(click.count);
+});

@@ -4,7 +4,7 @@
 
 要求 WordPress 6.0+、PHP 8.0+。
 
-1. 从仓库 **Releases** 选择已发布的版本。1.8.17 对应的主题安装包为 `pagenest-1.8.17.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
+1. 从仓库 **Releases** 选择已发布的版本。1.8.18 对应的主题安装包为 `pagenest-1.8.18.zip`。同名的 `.zip.sha256` 文件可用于核对下载内容。
 2. 在 WordPress 后台打开 “外观 → 主题 → 安装主题 → 上传主题”，上传 ZIP，安装并启用。
 3. 在 “外观 → 菜单” 分配 “全站主导航”。站点标题与 Logo 在 “外观 → 自定义 → 站点身份” 配置。
 4. 在 “外观 → 自定义 → PageNest 外观设计” 配置首页内容，发布后检查桌面和手机显示。
@@ -17,7 +17,7 @@
 
 ## Installation
 
-PageNest 1.8.17 requires WordPress 6.0 or later and PHP 8.0 or later. Check **Releases** for available versions. The installable archive for this version is `pagenest-1.8.17.zip`. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
+PageNest 1.8.18 requires WordPress 6.0 or later and PHP 8.0 or later. Check **Releases** for available versions. The installable archive for this version is `pagenest-1.8.18.zip`. Use the accompanying `.zip.sha256` file to verify the download. In WordPress, go to **Appearance → Themes → Add New Theme → Upload Theme**, select the ZIP and activate PageNest. Before upgrading, back up your files and database. Keep the existing `pagenest` directory name and settings.
 
 [Reading tools](#reading-tools) · [中文安装指南](#安装与首次启用)
 
@@ -48,6 +48,8 @@ On narrow phones, section headings inside a step leave room for the step control
 After following a heading, a footnote or a link within a long article, choose **Back to reading** to return to the paragraph or link you left. The × button moves this shortcut to **Reading and more**. Only the latest jump is kept. If you open a public post in the same tab from search results, supported browsers offer **Back to search results** to restore the filters and focus the post title. You can still use the browser’s Back button.
 
 In a staged lesson, following a heading can hide the step containing the linked code. **Back to reading** can show that step again. If you moved on before using the table of contents, the shortcut favors your more recent reading position.
+
+After choosing a heading, use Back to reading to return to the step you were reading when it can be identified. You can return while the page is still scrolling. Further scrolling and new choices take priority. Offscreen code lines stay offscreen.
 
 If you follow a MarkBridge code link and use the table of contents while the first selected line is in view, **Back to reading** shows **Keeps section URL**. The button returns you to your place. Reloading the section URL can reset the code tab and selection. To reopen the line link after that jump, use your browser’s Back button.
 
@@ -157,6 +159,8 @@ On phones, nested menus share one scrolling area. Press Escape to close one leve
 正文至少有两屏高时，点开脚注或正文里的同页链接后，选择 “回到跳转前” 可以回到刚才点击的链接。目录至少有两个条目时，从目录跳到另一节也可以回到原段落。点击 × 可将入口收进 “阅读与更多”。连续跳转只记住上一次的起点。若原段落所在的折叠区已经收起，会回到折叠区标题。返回或离开页面后清除这个临时位置。浏览器的前进和后退按原方式工作。
 
 在分步文章里，如果目录跳转让刚才的代码行隐藏了，选择 “回到跳转前” 可以再次显示原步骤。自己滚到别处后再跳转，会优先回到后来读到的位置。
+
+点目录换章节后，点 “回到跳转前” 可回到当时能辨认的步骤。页面还在滚动时也能返回，之后的滚动和改选会保留。屏外的代码行不会自动移入视野。
 
 从 MarkBridge 代码行链接打开文章，在选区首行可见时通过目录跳转，“回到跳转前” 会提示 “地址仍指向章节”。点击后可以接着读，刷新时用的仍是章节地址，原代码页签和选区可能消失。若刚从行链接跳到章节，可用浏览器后退重新打开行链接。
 
